@@ -1,5 +1,5 @@
 """
-Django settings for energie_ss project.
+Django settings for sinopec project.
 Pronto para produção no Render.com com domínio personalizado.
 """
 
@@ -80,7 +80,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'energie_ss.urls'
+ROOT_URLCONF = 'sinopec.urls'
 
 TEMPLATES = [
     {
@@ -98,7 +98,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'energie_ss.wsgi.application'
+WSGI_APPLICATION = 'sinopec.wsgi.application'
 
 # ======================================================================
 # DATABASE (PostgreSQL no Render / SQLite local)

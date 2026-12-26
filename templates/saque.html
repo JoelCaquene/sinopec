@@ -1,47 +1,56 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Saque | energie_ss{% endblock %}
+{% block title %}Withdrawal | Sinopec{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
     :root {
-        --solar-navy: #071324;
-        --solar-panel: rgba(10, 25, 47, 0.86);
-        --solar-gold: #f59e0b;
-        --solar-cyan: #00e5ff;
-        --accent-green: #10b981;
+        --oil-dark: #070b10;
+        --oil-panel: rgba(13, 21, 31, 0.90);
+        --oil-card-top: rgba(20, 32, 48, 0.96);
+        --oil-gold: #f59e0b;
+        --oil-amber: #fbbf24;
+        --oil-emerald: #10b981;
+        --oil-steel: #38bdf8;
         --text-light: #f8fafc;
-        --text-muted: #cbd5e1;
-        --border-solar: rgba(245, 158, 11, 0.35);
+        --text-muted: #94a3b8;
+        --border-oil: rgba(245, 158, 11, 0.34);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html { overflow-x: hidden; scrollbar-gutter: stable; }
+
     body {
         margin: 0;
         padding: 0;
-        background: var(--solar-navy) !important;
+        background: var(--oil-dark) !important;
         font-family: 'Poppins', sans-serif;
         color: var(--text-light);
         overflow-x: hidden;
         width: 100%;
     }
 
+    body.rtl-mode {
+        font-family: 'Cairo', 'Poppins', sans-serif;
+    }
+
     .magico-container {
         width: 100%;
-        min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
-        overflow-x: hidden;
+        overflow-x: clip;
         position: relative;
         background:
-            linear-gradient(180deg, rgba(7, 19, 36, 0.72) 0%, rgba(7, 19, 36, 0.92) 55%, rgba(4, 11, 22, 0.98) 100%),
-            url("https://static.vecteezy.com/system/resources/thumbnails/058/477/160/small_2x/solar-panels-glistening-under-a-golden-sunset-showcasing-renewable-energy-technology-in-a-serene-outdoor-setting-photo.jpeg") center / cover no-repeat fixed;
+            radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 48%),
+            linear-gradient(180deg, rgba(7, 11, 16, 0.78) 0%, rgba(7, 11, 16, 0.93) 55%, rgba(4, 7, 11, 0.99) 100%),
+            url("https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1080&q=80") center / cover no-repeat;
     }
 
     /* NAVBAR */
@@ -52,25 +61,28 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 20px;
-        background: rgba(7, 19, 36, 0.65);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        gap: 10px;
+        padding: 0 18px;
+        background: rgba(7, 11, 16, 0.78);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(245, 158, 11, 0.16);
     }
     .back-link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        color: var(--text-light);
+        color: var(--oil-amber);
         text-decoration: none;
         width: 40px;
         height: 40px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.08);
+        border-radius: 12px 4px 12px 4px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(245, 158, 11, 0.28);
+        flex-shrink: 0;
     }
     .back-link svg {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         fill: none;
         stroke: currentColor;
         stroke-width: 2.5;
@@ -78,84 +90,109 @@
         stroke-linejoin: round;
     }
 
-    /* BOTÃO HISTÓRICO CHAMATIVO */
-    .history-trigger-btn {
-        background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #00e5ff 140%);
-        border: none;
-        padding: 10px 18px;
-        border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 800;
-        color: #071324;
-        cursor: pointer;
+    .nav-actions {
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 6px 22px rgba(245, 158, 11, 0.42);
+    }
+
+    .lang-select {
+        border: 1px solid var(--border-oil);
+        background: var(--oil-panel);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 800;
+        color: #ffffff;
+        outline: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
+    .lang-select option {
+        background: #0d151f;
+        color: #ffffff;
+    }
+
+    .history-trigger-btn {
+        background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+        border: none;
+        padding: 10px 15px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #070b10;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
         transition: transform 0.18s ease, box-shadow 0.18s ease;
         text-transform: uppercase;
         letter-spacing: 0.4px;
+        white-space: nowrap;
     }
     .history-trigger-btn:hover {
         transform: translateY(-1px);
-        box-shadow: 0 8px 26px rgba(245, 158, 11, 0.58);
+        box-shadow: 0 8px 24px rgba(245, 158, 11, 0.5);
     }
 
     .scroll-content {
         flex: 1;
-        padding: 20px 20px 44px 20px;
+        padding: 20px 18px 46px 18px;
         width: 100%;
         max-width: 500px;
     }
 
-    /* 1. QUADRO DE SALDO DISPONÍVEL (SEM CARTÃO VISA) */
-    .solar-balance-frame {
+    /* 1. BALANCE FRAME */
+    .oil-balance-frame {
         width: 100%;
-        background: linear-gradient(135deg, rgba(14, 35, 66, 0.94) 0%, rgba(20, 52, 82, 0.92) 100%);
-        border: 1.5px solid var(--border-solar);
-        border-radius: 22px;
+        background: linear-gradient(135deg, var(--oil-card-top) 0%, rgba(11, 18, 28, 0.96) 100%);
+        border: 1.5px solid var(--border-oil);
+        border-radius: 22px 6px 22px 6px;
         padding: 20px 22px;
         color: #ffffff;
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(245, 158, 11, 0.08);
-        margin-bottom: 22px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(245, 158, 11, 0.08);
+        margin-bottom: 20px;
         position: relative;
         overflow: hidden;
     }
-    .solar-balance-frame::after {
+    .oil-balance-frame::after {
         content: "";
         position: absolute;
         top: -45px;
         right: -45px;
-        width: 130px;
-        height: 130px;
+        width: 135px;
+        height: 135px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.25), transparent 70%);
         pointer-events: none;
     }
     .balance-frame-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         margin-bottom: 10px;
     }
     .balance-frame-label {
         font-size: 11px;
-        font-weight: 700;
-        color: var(--solar-gold);
-        letter-spacing: 1.2px;
+        font-weight: 800;
+        color: var(--oil-amber);
+        letter-spacing: 1px;
         text-transform: uppercase;
         display: flex;
         align-items: center;
         gap: 7px;
     }
-    .balance-tag-solar {
+    .balance-tag-oil {
         font-size: 10px;
-        font-weight: 700;
-        color: var(--solar-cyan);
-        background: rgba(0, 229, 255, 0.12);
-        border: 1px solid rgba(0, 229, 255, 0.3);
+        font-weight: 800;
+        color: var(--oil-emerald);
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
         padding: 3px 10px;
         border-radius: 999px;
+        white-space: nowrap;
     }
     .balance-frame-row {
         display: flex;
@@ -164,23 +201,25 @@
         gap: 12px;
     }
     .balance-amount {
-        font-size: 28px;
+        font-size: clamp(22px, 6.2vw, 28px);
         font-weight: 800;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.4px;
         color: #ffffff;
+        direction: ltr;
     }
     .btn-toggle-visibility {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(245, 158, 11, 0.3);
         width: 38px;
         height: 38px;
         border-radius: 12px;
-        color: var(--solar-gold);
+        color: var(--oil-amber);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 14px;
+        flex-shrink: 0;
     }
     .balance-frame-sub {
         margin-top: 10px;
@@ -188,25 +227,26 @@
         color: var(--text-muted);
         display: flex;
         justify-content: space-between;
+        gap: 8px;
     }
 
-    /* 3. CAMPO DE DIGITAR VALOR BEM VISÍVEL */
+    /* 2. AMOUNT INPUT */
     .input-group-saque {
         position: relative;
         margin-bottom: 16px;
         width: 100%;
-        background: var(--solar-panel);
-        border: 1.5px solid rgba(0, 229, 255, 0.32);
-        border-radius: 20px;
+        background: var(--oil-panel);
+        border: 1.5px solid var(--border-oil);
+        border-radius: 20px 6px 20px 6px;
         padding: 16px 18px;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
     }
     .input-label-title {
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 800;
-        color: var(--solar-cyan);
+        color: var(--oil-amber);
         text-transform: uppercase;
-        letter-spacing: 0.7px;
+        letter-spacing: 0.6px;
         margin-bottom: 10px;
         display: flex;
         align-items: center;
@@ -215,61 +255,67 @@
     .input-field-wrap { position: relative; }
     .input-saque-field {
         width: 100%;
-        padding: 16px 60px 16px 18px;
-        border: 2px solid rgba(245, 158, 11, 0.55);
-        background: #050d1a;
-        border-radius: 15px;
+        padding: 15px 78px 15px 18px;
+        border: 2px solid rgba(245, 158, 11, 0.52);
+        background: #060a10;
+        border-radius: 14px;
         font-size: 20px;
         font-weight: 800;
         color: #ffffff;
         outline: none;
+        direction: ltr;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .input-saque-field::placeholder {
-        color: #94a3b8;
+        color: #64748b;
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 600;
     }
     .input-saque-field:focus {
-        border-color: var(--solar-gold);
-        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+        border-color: var(--oil-amber);
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
     }
     .currency-suffix {
         position: absolute;
-        right: 18px;
+        right: 16px;
         top: 50%;
         transform: translateY(-50%);
         font-weight: 800;
-        font-size: 15px;
-        color: var(--solar-gold);
+        font-size: 13px;
+        color: var(--oil-amber);
+        background: rgba(245, 158, 11, 0.12);
+        padding: 4px 8px;
+        border-radius: 8px;
+        direction: ltr;
     }
     .quick-amounts {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
         margin-top: 12px;
     }
     .quick-chip {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
         color: #f8fafc;
         border-radius: 10px;
         padding: 8px 4px;
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
+        direction: ltr;
     }
     .quick-chip:hover {
-        border-color: var(--solar-gold);
-        color: var(--solar-gold);
+        border-color: var(--oil-amber);
+        color: var(--oil-amber);
     }
 
-    /* PAINEL DE TAXAS */
+    /* FEE PANEL */
     .calc-panel {
-        background: var(--solar-panel);
+        background: var(--oil-panel);
         border-radius: 18px;
         padding: 16px 18px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.1);
         margin-bottom: 18px;
     }
     .calc-row {
@@ -278,10 +324,11 @@
         font-size: 12.5px;
         margin-bottom: 10px;
         color: var(--text-muted);
-        font-weight: 500;
+        font-weight: 600;
     }
+    .calc-row span:last-child { direction: ltr; }
     .main-result {
-        border-top: 1px dashed rgba(255, 255, 255, 0.18);
+        border-top: 1px dashed rgba(245, 158, 11, 0.25);
         padding-top: 12px;
         font-weight: 800;
         font-size: 15px;
@@ -289,13 +336,13 @@
         color: #ffffff;
     }
 
-    /* BOTÃO SOLICITAR */
+    /* SUBMIT BUTTON */
     .btn-saque-gold {
         width: 100%;
         padding: 17px;
         border-radius: 16px;
         font-weight: 800;
-        font-size: 14px;
+        font-size: 13.5px;
         border: none;
         cursor: pointer;
         transition: 0.2s;
@@ -303,41 +350,42 @@
         letter-spacing: 0.6px;
     }
     .btn-active {
-        background: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);
-        color: #05111e;
-        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.32);
+        background: linear-gradient(90deg, #d97706 0%, #fbbf24 55%, #10b981 135%);
+        color: #070b10;
+        box-shadow: 0 8px 24px rgba(245, 158, 11, 0.34);
     }
     .btn-locked {
-        background: rgba(148, 163, 184, 0.22);
+        background: rgba(148, 163, 184, 0.2);
         color: #cbd5e1;
         cursor: not-allowed;
         border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* 4. INFORMAÇÕES DE SAQUE */
-    .solar-rules-box {
+    /* RULES BOX */
+    .oil-rules-box {
         margin-top: 18px;
-        background: var(--solar-panel);
-        border: 1px solid var(--border-solar);
-        border-radius: 18px;
+        background: var(--oil-panel);
+        border: 1px solid var(--border-oil);
+        border-radius: 18px 6px 18px 6px;
         padding: 16px 18px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 11px;
     }
-    .solar-rule-line {
-        font-size: 12px;
+    .oil-rule-line {
+        font-size: 11.5px;
         font-weight: 700;
         color: #f8fafc;
         display: flex;
         align-items: center;
         gap: 10px;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.25px;
     }
-    .solar-rule-line i {
-        color: var(--solar-gold);
+    .oil-rule-line i {
+        color: var(--oil-amber);
         width: 16px;
         text-align: center;
+        flex-shrink: 0;
     }
     .info-badge-minimum {
         text-align: center;
@@ -347,14 +395,11 @@
         line-height: 1.5;
     }
 
-    /* MODAL HISTÓRICO */
+    /* HISTORY MODAL */
     .modal-history-overlay {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(4, 11, 22, 0.72);
+        inset: 0;
+        background: rgba(4, 7, 11, 0.78);
         backdrop-filter: blur(6px);
         display: none;
         align-items: center;
@@ -363,14 +408,14 @@
         padding: 20px;
     }
     .modal-history-box {
-        background: #0c1d36;
-        border: 1px solid var(--border-solar);
+        background: #0d151f;
+        border: 1px solid var(--border-oil);
         color: #fff;
         width: 100%;
         max-width: 420px;
-        border-radius: 24px;
+        border-radius: 22px 6px 22px 6px;
         padding: 24px;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
         animation: slideUp 0.25s ease;
     }
     .modal-history-header {
@@ -383,10 +428,10 @@
         margin: 0;
         font-size: 16px;
         font-weight: 800;
-        color: var(--solar-gold);
+        color: var(--oil-amber);
     }
     .close-history-btn {
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.1);
         border: none;
         width: 32px;
         height: 32px;
@@ -414,20 +459,20 @@
         padding: 14px;
         border-radius: 14px;
         border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.04);
         display: flex;
         justify-content: space-between;
         align-items: center;
         font-size: 12px;
     }
     .item-h-info { display: flex; flex-direction: column; gap: 4px; }
-    .item-h-info .h-date { font-size: 10px; color: var(--text-muted); }
-    .item-h-info .h-val { font-weight: 700; color: #fff; font-size: 13px; }
+    .item-h-info .h-date { font-size: 10px; color: var(--text-muted); direction: ltr; }
+    .item-h-info .h-val { font-weight: 800; color: #fff; font-size: 13px; direction: ltr; }
     .status-badge-inline {
         padding: 5px 12px;
         border-radius: 20px;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 800;
         text-transform: uppercase;
     }
     .status-badge-inline.aprovado, .status-badge-inline.approved, .status-badge-inline.sucesso {
@@ -443,14 +488,11 @@
         color: #fca5a5;
     }
 
-    /* MODAL RESPOSTA */
+    /* RESPONSE MODAL */
     .response-modal-overlay {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(4, 11, 22, 0.78);
+        inset: 0;
+        background: rgba(4, 7, 11, 0.82);
         backdrop-filter: blur(6px);
         display: none;
         align-items: center;
@@ -459,12 +501,12 @@
         padding: 20px;
     }
     .response-modal-box {
-        background: #0c1d36;
-        border: 1px solid var(--border-solar);
+        background: #0d151f;
+        border: 1px solid var(--border-oil);
         color: #fff;
         width: 100%;
         max-width: 400px;
-        border-radius: 28px;
+        border-radius: 24px 6px 24px 6px;
         padding: 30px 24px;
         text-align: center;
         animation: slideUp 0.3s ease;
@@ -472,7 +514,7 @@
     .response-icon-circle {
         width: 70px;
         height: 70px;
-        border-radius: 50%;
+        border-radius: 20px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -493,43 +535,53 @@
         cursor: pointer;
         text-transform: uppercase;
     }
-    .response-action-btn.success-btn { background: #10b981; color: #05111e; }
-    .response-action-btn.warning-btn { background: #f59e0b; color: #05111e; }
+    .response-action-btn.success-btn { background: #10b981; color: #070b10; }
+    .response-action-btn.warning-btn { background: #f59e0b; color: #070b10; }
 
-    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 </style>
 
 <div class="magico-container">
     <div class="casino-navbar">
-        <a href="{% url 'menu' %}" class="back-link" aria-label="Voltar ao menu">
+        <a href="{% url 'menu' %}" id="backLink" class="back-link" aria-label="Back to menu">
             <svg viewBox="0 0 24 24">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
                 <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
         </a>
-        <button type="button" class="history-trigger-btn" onclick="openHistoryModal()">
-            <i class="fas fa-bolt"></i> Histórico
-        </button>
+
+        <div class="nav-actions">
+            <select id="jsLangSelect" class="lang-select" aria-label="Language">
+                <option value="en" selected>EN</option>
+                <option value="ar">AR</option>
+            </select>
+
+            <button type="button" class="history-trigger-btn" onclick="openHistoryModal()">
+                <i class="fas fa-oil-well"></i>
+                <span data-i18n="btn_history">History</span>
+            </button>
+        </div>
     </div>
 
     <div class="scroll-content">
-        <!-- QUADRO DE SALDO DISPONÍVEL (SEM CARTÃO VISA) -->
-        <div class="solar-balance-frame">
+        <!-- AVAILABLE BALANCE FRAME -->
+        <div class="oil-balance-frame">
             <div class="balance-frame-top">
                 <span class="balance-frame-label">
-                    <i class="fas fa-solar-panel"></i> Saldo Disponível
+                    <i class="fas fa-fire-flame-simple"></i>
+                    <span data-i18n="lbl_available_balance">Available Balance</span>
                 </span>
-                <span class="balance-tag-solar">energie_ss SOLAR</span>
+                <span class="balance-tag-oil">SINOPEC USDT</span>
             </div>
             <div class="balance-frame-row">
-                <span class="balance-amount" id="txtBalanceValue" data-raw-balance="{{ user.available_balance }}">{{ user.available_balance }} Kz</span>
-                <button type="button" class="btn-toggle-visibility" onclick="toggleBalanceVisibility()" aria-label="Ocultar ou mostrar saldo">
+                <span class="balance-amount" id="txtBalanceValue" data-raw-balance="{{ user.available_balance }}">{{ user.available_balance }} USDT</span>
+                <button type="button" class="btn-toggle-visibility" onclick="toggleBalanceVisibility()" aria-label="Toggle balance visibility">
                     <i class="fas fa-eye" id="eyeIcon"></i>
                 </button>
             </div>
             <div class="balance-frame-sub">
-                <span>Conta #{% if user.id %}{{ user.id|stringformat:"04d" }}{% else %}0000{% endif %}</span>
-                <span>Reserva Energética Ativa</span>
+                <span><span data-i18n="lbl_account">Account</span> #{% if user.id %}{{ user.id|stringformat:"04d" }}{% else %}0000{% endif %}</span>
+                <span data-i18n="lbl_active_reserve">Crude & LNG Treasury Active</span>
             </div>
         </div>
 
@@ -537,64 +589,66 @@
             {% csrf_token %}
 
             <div class="input-group-saque">
-                <label class="input-label-title" for="inputAmountKz">
-                    <i class="fas fa-coins"></i> Digite o Valor para Retirada
+                <label class="input-label-title" for="inputAmount$">
+                    <i class="fas fa-coins"></i>
+                    <span data-i18n="lbl_enter_amount">Enter Withdrawal Amount</span>
                 </label>
                 <div class="input-field-wrap">
                     <input type="number"
                            name="amount"
-                           id="inputAmountKz"
+                           id="inputAmount$"
                            class="input-saque-field"
-                           placeholder="Ex: 1000"
-                           min="1000"
+                           placeholder="Min: 3 USDT"
+                           min="3"
                            step="any"
                            oninput="calculateSaqueFees(this.value)"
                            {% if has_withdrawn_today %}disabled{% endif %} required>
-                    <span class="currency-suffix">Kz</span>
+                    <span class="currency-suffix">USDT</span>
                 </div>
                 <div class="quick-amounts">
-                    <button type="button" class="quick-chip" onclick="setQuickAmount(1000)">1.000</button>
-                    <button type="button" class="quick-chip" onclick="setQuickAmount(5000)">5.000</button>
-                    <button type="button" class="quick-chip" onclick="setQuickAmount(10000)">10.000</button>
-                    <button type="button" class="quick-chip" onclick="setQuickAmount(25000)">25.000</button>
+                    <button type="button" class="quick-chip" onclick="setQuickAmount(3)">3</button>
+                    <button type="button" class="quick-chip" onclick="setQuickAmount(10)">10</button>
+                    <button type="button" class="quick-chip" onclick="setQuickAmount(25)">25</button>
+                    <button type="button" class="quick-chip" onclick="setQuickAmount(50)">50</button>
                 </div>
             </div>
 
             <div class="calc-panel">
                 <div class="calc-row">
-                    <span>Taxa Operacional (10%)</span>
-                    <span id="taxaTxt">0.00 Kz</span>
+                    <span data-i18n="lbl_fee">Operational Fee (10%)</span>
+                    <span id="taxaTxt">-0.00 USDT</span>
                 </div>
                 <div class="calc-row main-result">
-                    <span>Líquido a Receber</span>
-                    <span id="liquidoTxt" style="color: var(--accent-green);">0.00 Kz</span>
+                    <span data-i18n="lbl_net">Net Payout</span>
+                    <span id="liquidoTxt" style="color: var(--oil-emerald);">0.00 USDT</span>
                 </div>
             </div>
 
             {% if has_withdrawn_today %}
-                <button type="button" class="btn-saque-gold btn-locked" onclick="triggerDailyLimitModal()">Bloqueado até amanhã</button>
+                <button type="button" class="btn-saque-gold btn-locked" onclick="triggerDailyLimitModal()" data-i18n="btn_locked">Locked Until Tomorrow</button>
             {% else %}
-                <button type="submit" class="btn-saque-gold btn-active" id="btnConfirm">Solicitar Saque</button>
+                <button type="submit" class="btn-saque-gold btn-active" id="btnConfirm" data-i18n="btn_withdraw">Request Withdrawal</button>
             {% endif %}
         </form>
 
-        <div class="solar-rules-box">
-            <div class="solar-rule-line">
+        <div class="oil-rules-box">
+            <div class="oil-rule-line">
                 <i class="fas fa-clock"></i>
-                <span>HORARIO DE SAQUE: DAS 09:00 A 17:00 HORAS</span>
+                <span data-i18n="rule_hours">WITHDRAWAL HOURS: 09:00 TO 17:00</span>
             </div>
-            <div class="solar-rule-line">
+            <div class="oil-rule-line">
                 <i class="fas fa-calendar-check"></i>
-                <span>DIAS DE SAQUE: SEGUNDA A SABADO</span>
+                <span data-i18n="rule_days">WITHDRAWAL DAYS: MONDAY TO SATURDAY</span>
             </div>
-            <div class="solar-rule-line">
+            <div class="oil-rule-line">
                 <i class="fas fa-hourglass-half"></i>
-                <span>DURAÇÃO DE SAQUE: 0 MINUTOS A 48 HORAS</span>
+                <span data-i18n="rule_duration">SETTLEMENT WINDOW: 0 MINUTES TO 48 HOURS</span>
             </div>
         </div>
 
         <div class="info-badge-minimum">
-            <i class="fas fa-info-circle"></i> O valor mínimo para saque é de 1.000 Kz.
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="min_note">Minimum withdrawal amount is 3 USDT.</span>
         </div>
     </div>
 </div>
@@ -602,7 +656,7 @@
 <div class="modal-history-overlay" id="historyModal">
     <div class="modal-history-box">
         <div class="modal-history-header">
-            <h3>Histórico de Saques</h3>
+            <h3 data-i18n="history_title">Withdrawal History</h3>
             <button type="button" class="close-history-btn" onclick="closeHistoryModal()"><i class="fas fa-times"></i></button>
         </div>
 
@@ -611,14 +665,14 @@
                 {% for record in withdrawal_records %}
                 <div class="item-h-card">
                     <div class="item-h-info">
-                        <span class="h-val">{{ record.amount }} Kz</span>
+                        <span class="h-val">{{ record.amount }} USDT</span>
                         <span class="h-date">{{ record.created_at|date:"d/m/Y H:i" }}</span>
                     </div>
                     <span class="status-badge-inline {{ record.status|lower }}">{{ record.status }}</span>
                 </div>
                 {% endfor %}
             {% else %}
-                <div class="empty-history-text">Nenhuma solicitação de saque encontrada nesta conta.</div>
+                <div class="empty-history-text" data-i18n="history_empty">No withdrawal requests found for this account.</div>
             {% endif %}
         </div>
     </div>
@@ -629,59 +683,142 @@
         <div class="response-icon-circle success" id="modalIconContainer">
             <i class="fas fa-check" id="modalIconItem"></i>
         </div>
-        <h4 class="response-title" id="modalResponseTitle">Saque Solicitado!</h4>
-        <p class="response-desc" id="modalResponseDesc">Aguarde de 0 minutos a 48 horas e será aprovado.</p>
-        <button type="button" class="response-action-btn success-btn" id="modalResponseBtn" onclick="closeResponseModal()">Entendido</button>
+        <h4 class="response-title" id="modalResponseTitle" data-i18n="modal_req_title">Withdrawal Requested!</h4>
+        <p class="response-desc" id="modalResponseDesc" data-i18n="modal_req_desc">Please wait 0 minutes to 48 hours for approval.</p>
+        <button type="button" class="response-action-btn success-btn" id="modalResponseBtn" onclick="closeResponseModal()" data-i18n="modal_ok">Got It</button>
     </div>
 </div>
 
 <script>
     const TAXA_PERCENT = 0.10;
+    const MIN_WITHDRAW_USDT = 3;
     let isValueHidden = false;
+    let currentLang = "en";
 
-    function triggerDailyLimitModal() {
-        showCustomModal(
-            'warning',
-            'Aviso de Limite',
-            'Você já sacou hoje, volte a sacar amanhã. É permitido apenas um saque por dia de segunda a sábado.'
-        );
+    const I18N = {
+        en: {
+            page_title: "Withdrawal | Sinopec",
+            back_aria: "Back to menu",
+            btn_history: "History",
+            lbl_available_balance: "Available Balance",
+            lbl_account: "Account",
+            lbl_active_reserve: "Crude & LNG Treasury Active",
+            lbl_enter_amount: "Enter Withdrawal Amount",
+            placeholder_min: "Min: 3 USDT",
+            lbl_fee: "Operational Fee (10%)",
+            lbl_net: "Net Payout",
+            btn_locked: "Locked Until Tomorrow",
+            btn_withdraw: "Request Withdrawal",
+            rule_hours: "WITHDRAWAL HOURS: 09:00 TO 17:00",
+            rule_days: "WITHDRAWAL DAYS: MONDAY TO SATURDAY",
+            rule_duration: "SETTLEMENT WINDOW: 0 MINUTES TO 48 HOURS",
+            min_note: "Minimum withdrawal amount is 3 USDT.",
+            history_title: "Withdrawal History",
+            history_empty: "No withdrawal requests found for this account.",
+            modal_req_title: "Withdrawal Requested!",
+            modal_req_desc: "Settlement window: 0 minutes to 48 hours. Desk hours: 09:00 to 17:00 (Monday to Saturday).",
+            modal_ok: "Got It",
+            limit_title: "Daily Limit Notice",
+            limit_desc: "You have already withdrawn today. Please return tomorrow. Only one withdrawal per day is allowed from Monday to Saturday.",
+            sys_msg_title: "System Notice",
+            min_err_title: "Amount Too Low",
+            min_err_desc: "Minimum withdrawal amount is 3 USDT."
+        },
+        ar: {
+            page_title: "السحب | سينوبك",
+            back_aria: "العودة إلى القائمة",
+            btn_history: "السجل",
+            lbl_available_balance: "الرصيد المتاح",
+            lbl_account: "الحساب",
+            lbl_active_reserve: "خزينة النفط والغاز نشطة",
+            lbl_enter_amount: "أدخل مبلغ السحب",
+            placeholder_min: "الحد الأدنى: 3 USDT",
+            lbl_fee: "الرسوم التشغيلية (10%)",
+            lbl_net: "الصافي المستحق",
+            btn_locked: "مقفل حتى الغد",
+            btn_withdraw: "طلب سحب",
+            rule_hours: "ساعات السحب: من 09:00 إلى 17:00",
+            rule_days: "أيام السحب: من الإثنين إلى السبت",
+            rule_duration: "مدة التسوية: من 0 دقيقة إلى 48 ساعة",
+            min_note: "الحد الأدنى للسحب هو 3 USDT.",
+            history_title: "سجل السحوبات",
+            history_empty: "لا توجد طلبات سحب مسجلة لهذا الحساب.",
+            modal_req_title: "تم إرسال طلب السحب!",
+            modal_req_desc: "مدة التسوية: من 0 دقيقة إلى 48 ساعة. ساعات العمل: من 09:00 إلى 17:00 (من الإثنين إلى السبت).",
+            modal_ok: "حسنًا",
+            limit_title: "تنبيه الحد اليومي",
+            limit_desc: "لقد قمت بالسحب اليوم بالفعل، يرجى العودة غدًا. يُسمح بسحب واحد فقط يوميًا من الإثنين إلى السبت.",
+            sys_msg_title: "إشعار النظام",
+            min_err_title: "المبلغ غير كافٍ",
+            min_err_desc: "الحد الأدنى لطلب السحب هو 3 USDT."
+        }
+    };
+
+    function applyLanguage(lang) {
+        currentLang = I18N[lang] ? lang : "en";
+        const dict = I18N[currentLang];
+        const isArabic = currentLang === "ar";
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = isArabic ? "rtl" : "ltr";
+        document.body.classList.toggle("rtl-mode", isArabic);
+        document.title = dict.page_title;
+
+        const backLink = document.getElementById("backLink");
+        if (backLink) backLink.setAttribute("aria-label", dict.back_aria);
+
+        const inputEl = document.getElementById("inputAmount$");
+        if (inputEl) inputEl.setAttribute("placeholder", dict.placeholder_min);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (dict[key]) el.textContent = dict[key];
+        });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function triggerDailyLimitModal() {
+        const dict = I18N[currentLang];
+        showCustomModal("warning", dict.limit_title, dict.limit_desc);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        applyLanguage("en");
+
         {% if has_withdrawn_today %}
             triggerDailyLimitModal();
         {% endif %}
 
         {% if messages %}
             {% for message in messages %}
-                let msgText = "{{ message }}".toLowerCase();
-                if (msgText.includes("hoje") || msgText.includes("limite") || msgText.includes("realizou")) {
+                const msgText = "{{ message }}".toLowerCase();
+                const dict = I18N[currentLang];
+                if (msgText.includes("today") || msgText.includes("limit") || msgText.includes("hoje") || msgText.includes("limite")) {
                     triggerDailyLimitModal();
-                } else if (msgText.includes("solicitado") || msgText.includes("sucesso") || msgText.includes("processamento")) {
-                    showCustomModal(
-                        'success',
-                        'Saque Solicitado!',
-                        'Duração de saque: 0 minutos a 48 horas. Horário de atendimento: das 09:00 a 17:00 horas (segunda a sábado).'
-                    );
+                } else if (msgText.includes("requested") || msgText.includes("success") || msgText.includes("solicitado") || msgText.includes("sucesso")) {
+                    showCustomModal("success", dict.modal_req_title, dict.modal_req_desc);
                 } else {
-                    showCustomModal('warning', 'Mensagem do Sistema', "{{ message }}");
+                    showCustomModal("warning", dict.sys_msg_title, "{{ message }}");
                 }
             {% endfor %}
         {% endif %}
     });
 
+    document.getElementById("jsLangSelect").addEventListener("change", function () {
+        applyLanguage(this.value);
+    });
+
     function showCustomModal(type, title, description) {
-        const modal = document.getElementById('responseModal');
-        const iconContainer = document.getElementById('modalIconContainer');
-        const iconItem = document.getElementById('modalIconItem');
-        const titleEl = document.getElementById('modalResponseTitle');
-        const descEl = document.getElementById('modalResponseDesc');
-        const btnEl = document.getElementById('modalResponseBtn');
+        const modal = document.getElementById("responseModal");
+        const iconContainer = document.getElementById("modalIconContainer");
+        const iconItem = document.getElementById("modalIconItem");
+        const titleEl = document.getElementById("modalResponseTitle");
+        const descEl = document.getElementById("modalResponseDesc");
+        const btnEl = document.getElementById("modalResponseBtn");
 
         titleEl.innerText = title;
         descEl.innerText = description;
 
-        if (type === 'success') {
+        if (type === "success") {
             iconContainer.className = "response-icon-circle success";
             iconItem.className = "fas fa-check";
             btnEl.className = "response-action-btn success-btn";
@@ -691,31 +828,31 @@
             btnEl.className = "response-action-btn warning-btn";
         }
 
-        modal.style.display = 'flex';
+        modal.style.display = "flex";
     }
 
     function closeResponseModal() {
-        document.getElementById('responseModal').style.display = 'none';
+        document.getElementById("responseModal").style.display = "none";
     }
 
     function toggleBalanceVisibility() {
-        const txtBalance = document.getElementById('txtBalanceValue');
-        const eyeIcon = document.getElementById('eyeIcon');
-        const rawBalance = txtBalance.getAttribute('data-raw-balance');
+        const txtBalance = document.getElementById("txtBalanceValue");
+        const eyeIcon = document.getElementById("eyeIcon");
+        const rawBalance = txtBalance.getAttribute("data-raw-balance");
 
         if (!isValueHidden) {
-            txtBalance.innerText = "•••••• Kz";
+            txtBalance.innerText = "•••••• USDT";
             eyeIcon.className = "fas fa-eye-slash";
             isValueHidden = true;
         } else {
-            txtBalance.innerText = rawBalance + " Kz";
+            txtBalance.innerText = rawBalance + " USDT";
             eyeIcon.className = "fas fa-eye";
             isValueHidden = false;
         }
     }
 
     function setQuickAmount(val) {
-        const input = document.getElementById('inputAmountKz');
+        const input = document.getElementById("inputAmount$");
         if (input && !input.disabled) {
             input.value = val;
             calculateSaqueFees(val);
@@ -727,33 +864,34 @@
         const vTaxa = amount * TAXA_PERCENT;
         const vLiquido = amount - vTaxa;
 
-        document.getElementById('taxaTxt').innerText = "-" + vTaxa.toFixed(2) + " Kz";
-        document.getElementById('liquidoTxt').innerText = vLiquido.toFixed(2) + " Kz";
+        document.getElementById("taxaTxt").innerText = "-" + vTaxa.toFixed(2) + " USDT";
+        document.getElementById("liquidoTxt").innerText = vLiquido.toFixed(2) + " USDT";
     }
 
     function handleSaqueSubmit(event) {
-        const inputVal = parseFloat(document.getElementById('inputAmountKz').value) || 0;
-        if (inputVal < 1000) {
+        const inputVal = parseFloat(document.getElementById("inputAmount$").value) || 0;
+        if (inputVal < MIN_WITHDRAW_USDT) {
             event.preventDefault();
-            showCustomModal('warning', 'Valor Insuficiente', 'O valor mínimo para solicitação de saque é 1.000 Kz.');
+            const dict = I18N[currentLang];
+            showCustomModal("warning", dict.min_err_title, dict.min_err_desc);
             return false;
         }
         return true;
     }
 
     function openHistoryModal() {
-        document.getElementById('historyModal').style.display = 'flex';
+        document.getElementById("historyModal").style.display = "flex";
     }
 
     function closeHistoryModal() {
-        document.getElementById('historyModal').style.display = 'none';
+        document.getElementById("historyModal").style.display = "none";
     }
 
     window.onclick = function(event) {
-        const histModal = document.getElementById('historyModal');
-        const respModal = document.getElementById('responseModal');
+        const histModal = document.getElementById("historyModal");
+        const respModal = document.getElementById("responseModal");
         if (event.target == histModal) histModal.style.display = "none";
         if (event.target == respModal) respModal.style.display = "none";
-    }
+    };
 </script>
 {% endblock %}

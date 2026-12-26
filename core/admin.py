@@ -145,8 +145,8 @@ class WithdrawalAdmin(admin.ModelAdmin):
     # 4. MODIFICADO: IBAN aparece na lista e botão de aprovação rápida
     list_display = (
         'user',
-        'get_valor_bruto_kz',
-        'get_valor_liquido_kz',
+        'get_valor_bruto_usd',
+        'get_valor_liquido_usd',
         'get_pagamento_real_brl',
         'get_iban_direto',  # Solicitação: IBAN aparece imediatamente
         'status',
@@ -157,9 +157,9 @@ class WithdrawalAdmin(admin.ModelAdmin):
     search_fields = ('user__phone_number', 'user__full_name')
 
     readonly_fields = (
-        'get_valor_bruto_kz',
-        'get_taxa_descontada_kz',
-        'get_valor_liquido_kz',
+        'get_valor_bruto_usd',
+        'get_taxa_descontada_usd',
+        'get_valor_liquido_usd',
         'get_pagamento_real_brl',
         'get_dados_bancarios',
         'created_at'
@@ -171,9 +171,9 @@ class WithdrawalAdmin(admin.ModelAdmin):
         }),
         ('Cálculos Financeiros (Câmbio Wise)', {
             'fields': (
-                'get_valor_bruto_kz',
-                'get_taxa_descontada_kz',
-                'get_valor_liquido_kz',
+                'get_valor_bruto_usd',
+                'get_taxa_descontada_usd',
+                'get_valor_liquido_usd',
                 'get_pagamento_real_brl'
             )
         }),
@@ -213,27 +213,27 @@ class WithdrawalAdmin(admin.ModelAdmin):
             return Decimal('0.00')
         return Decimal(obj.amount)
 
-    def get_valor_bruto_kz(self, obj):
+    def get_valor_bruto_usd(self, obj):
         valor = self._amount_or_zero(obj)
-        return f"{valor:,.2f} Kz".replace(",", "X").replace(".", ",").replace("X", ".")
-    get_valor_bruto_kz.short_description = 'Bruto'
+        return f"{valor:,.2f} $".replace(",", "X").replace(".", ",").replace("X", ".")
+    get_valor_bruto_usd.short_description = 'Bruto'
 
-    def get_taxa_descontada_kz(self, obj):
+    def get_taxa_descontada_usd(self, obj):
         taxa = self._amount_or_zero(obj) * self.TAXA_PERCENTUAL
-        return mark_safe(f'<span style="color: #d9534f;">- {taxa:,.2f} Kz</span>')
-    get_taxa_descontada_kz.short_description = 'Taxa (10%)'
+        return mark_safe(f'<span style="color: #d9534f;">- {taxa:,.2f} $</span>')
+    get_taxa_descontada_usd.short_description = 'Taxa (10%)'
 
-    def get_valor_liquido_kz(self, obj):
+    def get_valor_liquido_usd(self, obj):
         liquido = self._amount_or_zero(obj) * (Decimal('1') - self.TAXA_PERCENTUAL)
-        return mark_safe(f'<b>{liquido:,.2f} Kz</b>')
-    get_valor_liquido_kz.short_description = 'Líquido'
+        return mark_safe(f'<b>{liquido:,.2f} $</b>')
+    get_valor_liquido_usd.short_description = 'Líquido'
 
     def get_pagamento_real_brl(self, obj):
-        liquido_kz = self._amount_or_zero(obj) * (Decimal('1') - self.TAXA_PERCENTUAL)
-        valor_brl = liquido_kz * self.CAMBIO_WISE
+        liquido_usd = self._amount_or_zero(obj) * (Decimal('1') - self.TAXA_PERCENTUAL)
+        valor_brl = liquido_usd * self.CAMBIO_WISE
         return mark_safe(
             f'<div style="background: #e6fffa; padding: 5px 10px; border-radius: 4px; border: 1px solid #38b2ac; display: inline-block;">'
-            f'<b style="color: #2c7a7b;">R$ {valor_brl:,.2f}</b>'
+            f'<b style="color: #2c7a7b;">$ {valor_brl:,.2f}</b>'
             f'</div>'
         )
     get_pagamento_real_brl.short_description = 'PAGAR (BRL)'
@@ -304,3 +304,4 @@ class UserLevelAdmin(admin.ModelAdmin):
     list_display = ('user', 'level', 'purchase_date', 'is_active')
     search_fields = ('user__phone_number', 'level__name')
     list_filter = ('is_active',)
+    

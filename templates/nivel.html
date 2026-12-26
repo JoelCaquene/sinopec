@@ -1,34 +1,39 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Níveis de Energia | energie_ss{% endblock %}
+{% block title %}Oil & Gas Tiers | Sinopec{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
 
     :root {
-        --solar-navy: #071324;
-        --solar-panel: rgba(10, 25, 47, 0.90);
-        --solar-soft: rgba(15, 34, 61, 0.85);
-        --solar-gold: #f59e0b;
-        --solar-cyan: #00e5ff;
-        --solar-green: #10b981;
+        --oil-dark: #070b10;
+        --oil-panel: rgba(13, 21, 31, 0.90);
+        --oil-soft: rgba(21, 33, 48, 0.88);
+        --oil-amber: #f59e0b;
+        --oil-gold: #fbbf24;
+        --oil-steel: #38bdf8;
+        --oil-emerald: #10b981;
         --text-light: #f8fafc;
         --text-muted: #94a3b8;
-        --border-solar: rgba(0, 229, 255, 0.22);
+        --border-oil: rgba(245, 158, 11, 0.28);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-        background: var(--solar-navy) !important;
+        background: var(--oil-dark) !important;
         color: var(--text-light);
         font-family: 'Poppins', sans-serif;
         margin: 0;
         padding-bottom: 80px;
         overflow-x: hidden;
+    }
+
+    body.rtl-mode {
+        font-family: 'Cairo', 'Poppins', sans-serif;
     }
 
     .container {
@@ -39,8 +44,8 @@
         padding: 0 14px 40px;
         overflow-x: hidden;
         background:
-            linear-gradient(180deg, rgba(7, 19, 36, 0.78) 0%, rgba(7, 19, 36, 0.94) 48%, rgba(4, 11, 22, 0.99) 100%),
-            url("https://static.vecteezy.com/system/resources/thumbnails/058/477/160/small_2x/solar-panels-glistening-under-a-golden-sunset-showcasing-renewable-energy-technology-in-a-serene-outdoor-setting-photo.jpeg") center / cover no-repeat fixed;
+            linear-gradient(180deg, rgba(7, 11, 16, 0.72) 0%, rgba(7, 11, 16, 0.91) 48%, rgba(4, 7, 11, 0.98) 100%),
+            url("https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1080&q=80") center / cover no-repeat fixed;
     }
 
     /* TOP NAVBAR */
@@ -54,14 +59,18 @@
         width: 38px;
         height: 38px;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--solar-cyan);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--oil-gold);
         font-size: 16px;
         text-decoration: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(0, 229, 255, 0.2);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+        transition: background 0.2s ease;
+    }
+    .top-navbar a:hover {
+        background: rgba(245, 158, 11, 0.14);
     }
     .top-navbar h1 {
         flex: 1;
@@ -70,7 +79,7 @@
         font-weight: 800;
         margin: 0;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.7px;
         color: #ffffff;
     }
 
@@ -79,23 +88,23 @@
         align-items: center;
     }
     .lang-select {
-        border: 1px solid var(--border-solar);
-        background: var(--solar-soft);
-        padding: 7px 9px;
+        border: 1px solid var(--border-oil);
+        background: var(--oil-soft);
+        padding: 7px 10px;
         border-radius: 10px;
         font-size: 11px;
         font-weight: 700;
         color: #ffffff;
         outline: none;
         cursor: pointer;
-        font-family: 'Poppins', sans-serif;
+        font-family: inherit;
     }
     .lang-select option {
-        background: #0c1b33;
+        background: #0d151f;
         color: #ffffff;
     }
 
-    /* 1. BOTÕES DE AÇÃO: RECARREGAR / SAQUE */
+    /* 1. ACTION BUTTONS: DEPOSIT / WITHDRAW */
     .action-buttons-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -112,27 +121,28 @@
         text-align: center;
         text-decoration: none;
         cursor: pointer;
-        transition: transform 0.18s ease;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 7px;
         text-transform: uppercase;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.4px;
     }
     .btn-action-top:active { transform: scale(0.97); }
     .btn-action-top.deposit {
-        background: linear-gradient(90deg, #0284c7, #00e5ff);
-        color: #04101d;
-        box-shadow: 0 6px 18px rgba(0, 229, 255, 0.25);
+        background: linear-gradient(135deg, #d97706, #f59e0b);
+        color: #070b10;
+        box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
     }
     .btn-action-top.withdraw {
-        background: linear-gradient(90deg, #f59e0b, #fbbf24);
-        color: #071324;
-        box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+        background: linear-gradient(135deg, #1e293b, #334155);
+        color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    /* 2. LISTA DE CARDS COMPACTOS COM TODAS AS INFORMAÇÕES EM ORDEM */
+    /* 2. OIL & GAS PLAN CARDS */
     .plan-list {
         display: flex;
         flex-direction: column;
@@ -140,23 +150,24 @@
         width: 100%;
     }
 
-    .energy-plan-card {
-        background: var(--solar-panel);
-        border: 1px solid var(--border-solar);
+    .oil-plan-card {
+        background: var(--oil-panel);
+        border: 1px solid var(--border-oil);
         border-radius: 18px;
-        padding: 13px 14px;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+        padding: 14px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(8px);
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 11px;
     }
 
-    .energy-plan-card.active-plan {
-        border: 1.5px solid var(--solar-green);
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+    .oil-plan-card.active-plan {
+        border: 1.5px solid var(--oil-emerald);
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.22);
     }
 
-    /* Topo do card */
+    /* Card Top */
     .plan-card-top {
         display: flex;
         align-items: center;
@@ -170,15 +181,15 @@
         min-width: 0;
     }
     .badge-icon-box {
-        width: 40px;
-        height: 40px;
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(0, 229, 255, 0.16));
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.12));
         border: 1px solid rgba(245, 158, 11, 0.45);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--solar-gold);
+        color: var(--oil-gold);
         font-size: 18px;
         flex-shrink: 0;
     }
@@ -198,38 +209,39 @@
     }
     .plan-stars {
         display: flex;
-        gap: 3px;
-        margin-top: 2px;
-        color: var(--solar-gold);
+        gap: 4px;
+        margin-top: 3px;
+        color: var(--oil-amber);
         font-size: 10px;
     }
 
     .plan-deposit-pill {
-        background: rgba(0, 229, 255, 0.14);
-        border: 1px solid rgba(0, 229, 255, 0.35);
-        color: var(--solar-cyan);
-        font-size: 12px;
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        color: var(--oil-gold);
+        font-size: 12.5px;
         font-weight: 800;
-        padding: 5px 10px;
+        padding: 5px 11px;
         border-radius: 10px;
         white-space: nowrap;
         flex-shrink: 0;
+        direction: ltr;
     }
 
-    /* Grade compacta com todos os dados em ordem */
+    /* Metrics Grid */
     .plan-metrics-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
-        background: rgba(5, 13, 26, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(5, 9, 14, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.07);
         border-radius: 12px;
-        padding: 9px 6px;
+        padding: 10px 6px;
         text-align: center;
     }
     .metric-cell small {
         display: block;
-        font-size: 9px;
+        font-size: 9.5px;
         color: var(--text-muted);
         font-weight: 600;
         margin-bottom: 3px;
@@ -239,16 +251,17 @@
     }
     .metric-cell strong {
         display: block;
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 800;
         color: #ffffff;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        direction: ltr;
     }
     .metric-cell strong.gain { color: #34d399; }
 
-    /* Botão Activar / Plano Activo */
+    /* Activate / Active Button */
     .plan-action-form {
         margin: 0;
         width: 100%;
@@ -262,12 +275,12 @@
         font-size: 12px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.5px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 7px;
         transition: transform 0.15s ease;
     }
     .btn-activate-plan:active { transform: scale(0.98); }
@@ -284,89 +297,88 @@
     }
 </style>
 
-<div class="container">
+<div class="container" id="mainContainer">
     <div class="top-navbar">
-        <a href="{% url 'menu' %}" aria-label="Voltar ao menu"><i class="fas fa-arrow-left"></i></a>
-        <h1 data-i18n="nav_title">Níveis de Energia</h1>
+        <a href="{% url 'menu' %}" id="backBtn" aria-label="Back to menu"><i class="fas fa-arrow-left" id="backIcon"></i></a>
+        <h1 data-i18n="nav_title">Oil & Gas Tiers</h1>
 
         <div class="lang-selector-container">
-            <select id="jsLangSelect" class="lang-select" aria-label="Idioma">
-                <option value="pt">PT</option>
-                <option value="en">EN</option>
-                <option value="zh">ZH</option>
+            <select id="jsLangSelect" class="lang-select" aria-label="Language">
+                <option value="en" selected>EN</option>
+                <option value="ar">AR</option>
             </select>
         </div>
     </div>
 
-    <!-- BOTÕES: RECARREGAR / SAQUE -->
+    <!-- ACTION BUTTONS: DEPOSIT / WITHDRAW -->
     <div class="action-buttons-row">
         <a href="{% url 'deposito' %}" class="btn-action-top deposit">
             <i class="fas fa-circle-plus"></i>
-            <span data-i18n="btn_deposit">Recarregar</span>
+            <span data-i18n="btn_deposit">Deposit</span>
         </a>
         <a href="{% url 'saque' %}" class="btn-action-top withdraw">
             <i class="fas fa-wallet"></i>
-            <span data-i18n="btn_withdraw">Saque</span>
+            <span data-i18n="btn_withdraw">Withdraw</span>
         </a>
     </div>
 
-    <!-- CARDS COMPACTOS COM TODAS AS INFORMAÇÕES E BOTÃO ACTIVAR -->
+    <!-- OIL & GAS PLAN CARDS -->
     <div class="plan-list">
         {% for level in levels %}
-        <div class="energy-plan-card {% if level.id in user_levels %}active-plan{% endif %}">
+        <div class="oil-plan-card {% if level.id in user_levels %}active-plan{% endif %}">
 
             <div class="plan-card-top">
                 <div class="card-left-info">
                     <div class="badge-icon-box">
-                        <i class="fas fa-solar-panel"></i>
+                        <i class="fas fa-oil-well"></i>
                     </div>
                     <div class="meta-text-block">
                         <span class="plan-name">{{ level.name }}</span>
                         <div class="plan-stars">
-                            <i class="fas fa-bolt"></i>
-                            {% if forloop.counter > 1 %}<i class="fas fa-bolt"></i>{% endif %}
-                            {% if forloop.counter > 2 %}<i class="fas fa-bolt"></i>{% endif %}
+                            <i class="fas fa-fire-flame-simple"></i>
+                            {% if forloop.counter > 1 %}<i class="fas fa-fire-flame-simple"></i>{% endif %}
+                            {% if forloop.counter > 2 %}<i class="fas fa-fire-flame-simple"></i>{% endif %}
                         </div>
                     </div>
                 </div>
 
                 <div class="plan-deposit-pill">
-                    {{ level.deposit_value }} Kz
+                    ${{ level.deposit_value }}
                 </div>
             </div>
 
-            <!-- TODAS AS INFORMAÇÕES EM ORDEM E COMPACTAS -->
+            <!-- METRICS GRID -->
             <div class="plan-metrics-grid">
                 <div class="metric-cell">
-                    <small data-i18n="lbl_cycle">Ciclo</small>
-                    <strong>{{ level.cycle|default:365 }} <span data-i18n="word_days">Dias</span></strong>
+                    <small data-i18n="lbl_cycle">Cycle</small>
+                    <strong>{{ level.cycle|default:365 }} <span data-i18n="word_days">Days</span></strong>
                 </div>
                 <div class="metric-cell">
-                    <small data-i18n="lbl_daily">Diário</small>
-                    <strong class="gain">+{{ level.daily_gain }}</strong>
+                    <small data-i18n="lbl_daily">Daily</small>
+                    <strong class="gain">+${{ level.daily_gain }}</strong>
                 </div>
                 <div class="metric-cell">
-                    <small data-i18n="lbl_monthly">Mensal</small>
-                    <strong class="gain">+{{ level.monthly_gain }}</strong>
+                    <small data-i18n="lbl_monthly">Monthly</small>
+                    <strong class="gain">+${{ level.monthly_gain }}</strong>
                 </div>
                 <div class="metric-cell">
-                    <small data-i18n="lbl_yearly">Anual</small>
-                    <strong class="gain">+{{ level.yearly_gain }}</strong>
+                    <small data-i18n="lbl_yearly">Yearly</small>
+                    <strong class="gain">+${{ level.yearly_gain }}</strong>
                 </div>
             </div>
 
             {% if level.id in user_levels %}
                 <button type="button" class="btn-activate-plan owned" disabled>
                     <i class="fas fa-check-circle"></i>
-                    <span data-i18n="btn_active">Plano Activo</span>
+                    <span data-i18n="btn_active">Active Plan</span>
                 </button>
             {% else %}
                 <form method="post" action="{% url 'nivel' %}" class="plan-action-form">
                     {% csrf_token %}
                     <input type="hidden" name="level_id" value="{{ level.id }}">
                     <button type="submit" class="btn-activate-plan buy">
-                        <i class="fas fa-bolt"></i>
-                        <span data-i18n="btn_activate">Activar</span>
+                        <i class="fas fa-oil-can"></i>
+                        <span data-i18n="btn_activate">Activate</span>
                     </button>
                 </form>
             {% endif %}
@@ -378,21 +390,11 @@
 
 <script>
     const translations = {
-        pt: {
-            nav_title: "Níveis de Energia",
-            btn_deposit: "Recarregar",
-            btn_withdraw: "Saque",
-            lbl_cycle: "Ciclo",
-            lbl_daily: "Diário",
-            lbl_monthly: "Mensal",
-            lbl_yearly: "Anual",
-            btn_active: "Plano Activo",
-            btn_activate: "Activar",
-            word_days: "Dias"
-        },
         en: {
-            nav_title: "Energy Levels",
-            btn_deposit: "Recharge",
+            page_title: "Oil & Gas Tiers | Sinopec",
+            nav_title: "Oil & Gas Tiers",
+            back_aria: "Back to menu",
+            btn_deposit: "Deposit",
             btn_withdraw: "Withdraw",
             lbl_cycle: "Cycle",
             lbl_daily: "Daily",
@@ -402,25 +404,40 @@
             btn_activate: "Activate",
             word_days: "Days"
         },
-        zh: {
-            nav_title: "能源等级",
-            btn_deposit: "充值",
-            btn_withdraw: "提现",
-            lbl_cycle: "周期",
-            lbl_daily: "每日",
-            lbl_monthly: "每月",
-            lbl_yearly: "年度",
-            btn_active: "已激活计划",
-            btn_activate: "激活",
-            word_days: "天"
+        ar: {
+            page_title: "مستويات النفط والغاز | سينوبك",
+            nav_title: "مستويات النفط والغاز",
+            back_aria: "العودة إلى القائمة",
+            btn_deposit: "إيداع",
+            btn_withdraw: "سحب",
+            lbl_cycle: "الدورة",
+            lbl_daily: "يومي",
+            lbl_monthly: "شهري",
+            lbl_yearly: "سنوي",
+            btn_active: "خطة نشطة",
+            btn_activate: "تفعيل",
+            word_days: "أيام"
         }
     };
 
     function changeLanguage(lang) {
+        const selected = translations[lang] ? lang : 'en';
+        const isArabic = selected === 'ar';
+
+        document.documentElement.lang = selected;
+        document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+        document.body.classList.toggle('rtl-mode', isArabic);
+        document.title = translations[selected].page_title;
+
+        const backBtn = document.getElementById('backBtn');
+        const backIcon = document.getElementById('backIcon');
+        if (backBtn) backBtn.setAttribute('aria-label', translations[selected].back_aria);
+        if (backIcon) backIcon.className = isArabic ? 'fas fa-arrow-right' : 'fas fa-arrow-left';
+
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
-            if (translations[lang] && translations[lang][key]) {
-                element.innerText = translations[lang][key];
+            if (translations[selected][key]) {
+                element.innerText = translations[selected][key];
             }
         });
     }
@@ -428,5 +445,8 @@
     document.getElementById('jsLangSelect').addEventListener('change', function() {
         changeLanguage(this.value);
     });
+
+    // Initialize default language (English)
+    changeLanguage('en');
 </script>
 {% endblock %}

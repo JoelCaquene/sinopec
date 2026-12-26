@@ -1,58 +1,82 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Centro de Anúncio - energie_ss{% endblock %}
+{% block title %}Announcement Center | Sinopec{% endblock %}
 
 {% block content %}
-<!-- Fonte elegante para o título do cabeçalho -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-    body { 
-        background: #ffffff !important; /* Fundo branco uniforme */
-        margin: 0; 
+    :root {
+        --oil-dark: #06090e;
+        --oil-panel: rgba(13, 21, 31, 0.92);
+        --oil-amber: #f59e0b;
+        --oil-gold: #fbbf24;
+        --text-light: #f8fafc;
+        --border-oil: rgba(245, 158, 11, 0.34);
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+    }
+
+    body {
+        background: var(--oil-dark) !important;
+        color: var(--text-light);
+        margin: 0;
         padding: 0;
-        overflow-x: hidden; /* Remove rolagem horizontal e evita o balanço da tela */
+        font-family: 'Montserrat', sans-serif;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    body.rtl-mode {
+        font-family: 'Cairo', 'Montserrat', sans-serif;
     }
 
     .gallery-wrapper {
-        min-height: 100vh;
+        min-height: 100dvh;
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        background: #ffffff;
-        box-sizing: border-box;
-        overflow-x: hidden;
+        overflow-x: clip;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 46%),
+            linear-gradient(180deg, rgba(6, 9, 14, 0.82) 0%, rgba(6, 9, 14, 0.95) 55%, rgba(4, 7, 11, 0.99) 100%),
+            url("https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1080&q=80") center / cover no-repeat;
     }
 
-    /* HEADER EM GRID: SEM SOBREPOSIÇÃO */
-    .gallery-header { 
+    /* HEADER */
+    .gallery-header {
         width: 100%;
         max-width: 500px;
-        padding: 18px 16px;
+        padding: 18px 14px 12px;
         display: grid;
-        grid-template-columns: 40px 1fr 40px;
+        grid-template-columns: 40px 1fr auto;
         align-items: center;
         gap: 10px;
-        box-sizing: border-box;
     }
 
-    /* BOTÃO DE VOLTAR ESTÉTICO E BEM POSICIONADO */
     .back-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        text-decoration: none; 
-        color: #111827;
+        text-decoration: none;
+        color: var(--oil-gold);
         width: 40px;
         height: 40px;
-        border-radius: 50%;
-        background: #f3f4f6;
-        border: 1px solid #e5e7eb;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        border-radius: 12px 4px 12px 4px;
+        background: var(--oil-panel);
+        border: 1px solid var(--border-oil);
         flex-shrink: 0;
-        transition: all 0.2s ease;
+        transition: transform 0.2s ease, background 0.2s ease;
     }
     .back-btn svg {
         width: 20px;
@@ -62,58 +86,90 @@
         stroke-width: 2.2;
         stroke-linecap: round;
         stroke-linejoin: round;
-        margin-right: 1px;
     }
-    .back-btn:hover {
-        background: #e5e7eb;
-        color: #007AFF;
-    }
-    .back-btn:active { 
-        transform: scale(0.92); 
-        background: #dbeafe;
-        border-color: #93c5fd;
-        color: #007AFF;
+    .back-btn:active {
+        transform: scale(0.92);
     }
 
-    /* TÍTULO COM LETRA ELEGANTE E RESPONSIVO */
-    .header-title {
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: clamp(1.15rem, 4.8vw, 1.5rem);
-        font-weight: 700;
-        color: #111827;
-        margin: 0;
+    .header-title-wrap {
         text-align: center;
+        min-width: 0;
+    }
+    .eyebrow {
+        display: block;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        color: var(--oil-amber);
+        text-transform: uppercase;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        letter-spacing: 0.3px;
+    }
+    .header-title {
+        font-size: clamp(1rem, 4.2vw, 1.25rem);
+        font-weight: 900;
+        color: #ffffff;
+        margin: 2px 0 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
         line-height: 1.2;
     }
 
-    /* Espaçador invisível para manter o equilíbrio simétrico */
-    .header-spacer {
-        width: 40px;
-        height: 40px;
+    .lang-select {
+        border: 1px solid var(--border-oil);
+        background: var(--oil-panel);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 800;
+        color: #ffffff;
+        outline: none;
+        cursor: pointer;
+        font-family: inherit;
+        flex-shrink: 0;
+    }
+    .lang-select option {
+        background: #0d151f;
+        color: #ffffff;
     }
 
-    /* CONTAINER VERTICAL DE IMAGENS INTEGRADAS */
+    /* VERTICAL INTEGRATED ANNOUNCEMENT GALLERY */
     .images-container {
         width: 100%;
-        max-width: 500px; /* Garante estabilidade em ecrãs Mobile */
+        max-width: 500px;
         display: flex;
         flex-direction: column;
-        gap: 0; /* Cola as imagens eliminando qualquer separação */
-        padding: 0 10px 40px 10px; /* Espaço de respiro apenas nas laterais e base */
-        box-sizing: border-box;
+        gap: 0;
+        padding: 6px 14px 44px;
+        overflow: hidden;
     }
 
-    /* QUALIDADE MÁXIMA SEM CORTES */
+    .announcement-plate {
+        width: 100%;
+        background: var(--oil-panel);
+        border: 1px solid var(--border-oil);
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+    .announcement-plate:first-child {
+        border-radius: 20px 6px 0 0;
+    }
+    .announcement-plate:last-child {
+        border-radius: 0 0 20px 6px;
+    }
+    .announcement-plate + .announcement-plate {
+        border-top: none;
+    }
+
     .mixed-image {
         width: 100%;
         height: auto;
         display: block;
-        object-fit: contain; /* Abre a imagem por completo sem recortar ou ocultar partes */
-        image-rendering: -webkit-optimize-contrast; /* Otimização de nitidez para ecrãs mobile */
+        object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
+        background: #0a1018;
         margin: 0;
         padding: 0;
     }
@@ -121,22 +177,78 @@
 
 <div class="gallery-wrapper">
     <header class="gallery-header">
-        <a href="{% url 'home' %}" class="back-btn" aria-label="Voltar">
+        <a href="{% url 'home' %}" id="backBtn" class="back-btn" aria-label="Back to home">
             <svg viewBox="0 0 24 24">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
                 <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
         </a>
-        <h1 class="header-title">Centro de Anúncio</h1>
-        <div class="header-spacer"></div>
+        <div class="header-title-wrap">
+            <span class="eyebrow">SINOPEC • OIL & GAS</span>
+            <h1 class="header-title" data-i18n="page_heading">Announcement Center</h1>
+        </div>
+        <select id="jsLangSelect" class="lang-select" aria-label="Language">
+            <option value="en" selected>EN</option>
+            <option value="ar">AR</option>
+        </select>
     </header>
 
     <div class="images-container">
-        <img src="{% static 'images/image_0cc337.png' %}" alt="Anúncio 1" class="mixed-image">
-        <img src="{% static 'images/image_0c3c39.png' %}" alt="Anúncio 2" class="mixed-image">
-        <img src="{% static 'images/anuncio_3.png' %}" alt="Anúncio 3" class="mixed-image">
-        <img src="{% static 'images/anuncio_4.png' %}" alt="Anúncio 4" class="mixed-image">
-        <img src="{% static 'images/anuncio_5.png' %}" alt="Anúncio 5" class="mixed-image">
+        <div class="announcement-plate">
+            <img src="{% static 'images/image_0cc337.png' %}" alt="Announcement 1" class="mixed-image">
+        </div>
+        <div class="announcement-plate">
+            <img src="{% static 'images/image_0c3c39.png' %}" alt="Announcement 2" class="mixed-image">
+        </div>
+        <div class="announcement-plate">
+            <img src="{% static 'images/anuncio_3.png' %}" alt="Announcement 3" class="mixed-image">
+        </div>
+        <div class="announcement-plate">
+            <img src="{% static 'images/anuncio_4.png' %}" alt="Announcement 4" class="mixed-image">
+        </div>
+        <div class="announcement-plate">
+            <img src="{% static 'images/anuncio_5.png' %}" alt="Announcement 5" class="mixed-image">
+        </div>
     </div>
 </div>
+
+<script>
+    const I18N = {
+        en: {
+            page_title: "Announcement Center | Sinopec",
+            page_heading: "Announcement Center",
+            back_aria: "Back to home"
+        },
+        ar: {
+            page_title: "مركز الإعلانات | سينوبك",
+            page_heading: "مركز الإعلانات",
+            back_aria: "العودة إلى الرئيسية"
+        }
+    };
+
+    function applyLanguage(lang) {
+        const selected = I18N[lang] ? lang : "en";
+        const dict = I18N[selected];
+        const isArabic = selected === "ar";
+
+        document.documentElement.lang = selected;
+        document.documentElement.dir = isArabic ? "rtl" : "ltr";
+        document.body.classList.toggle("rtl-mode", isArabic);
+        document.title = dict.page_title;
+
+        const backBtn = document.getElementById("backBtn");
+        if (backBtn) backBtn.setAttribute("aria-label", dict.back_aria);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (dict[key]) el.textContent = dict[key];
+        });
+    }
+
+    document.getElementById("jsLangSelect").addEventListener("change", function () {
+        applyLanguage(this.value);
+    });
+
+    applyLanguage("en");
+</script>
 {% endblock %}

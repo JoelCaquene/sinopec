@@ -1,1 +1,1 @@
-web: gunicorn energie_ss.wsgi:application
+web: gunicorn sinopec.wsgi:application

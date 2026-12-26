@@ -1,167 +1,225 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Oil & Gas Spin Desk | Sinopec{% endblock %}
+
 {% block content %}
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@500;800;900&family=Montserrat:wght@400;600;700;800&family=Goldman:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
     :root {
-        --solar-cyan: #00e5ff;
-        --solar-gold: #ffcc00;
-        --solar-emerald: #00ff88;
-        --solar-navy: #050d1a;
-        --gold-gradient: linear-gradient(135deg, #ffe066 0%, #f59e0b 55%, #b45309 100%);
-        --glass-bg: rgba(7, 19, 36, 0.88);
-        --glass-border: rgba(255, 204, 0, 0.36);
+        --oil-dark: #06090e;
+        --oil-panel: rgba(12, 19, 29, 0.90);
+        --oil-amber: #f59e0b;
+        --oil-gold: #fbbf24;
+        --oil-emerald: #10b981;
+        --oil-steel: #38bdf8;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --border-oil: rgba(245, 158, 11, 0.36);
+        --gold-gradient: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
     }
 
     html, body {
-        overflow-x: hidden;
         width: 100%;
         margin: 0;
         padding: 0;
-        background-color: #040914 !important;
+        background-color: var(--oil-dark) !important;
         font-family: 'Montserrat', sans-serif;
-        -webkit-tap-highlight-color: transparent;
-        color: #f8fafc;
+        color: var(--text-light);
+        overflow-x: hidden;
     }
 
-    .solar-casino-container {
-        min-height: 100vh;
+    body.rtl-mode {
+        font-family: 'Cairo', 'Montserrat', sans-serif;
+    }
+
+    .oil-spin-container {
+        min-height: 100dvh;
         width: 100%;
-        background:
-            radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.22) 0%, rgba(0, 229, 255, 0.12) 38%, rgba(4, 9, 20, 0.96) 82%),
-            url("https://static.vecteezy.com/system/resources/thumbnails/058/477/160/small_2x/solar-panels-glistening-under-a-golden-sunset-showcasing-renewable-energy-technology-in-a-serene-outdoor-setting-photo.jpeg") center / cover no-repeat fixed;
         display: flex;
         justify-content: center;
         position: relative;
-        overflow: hidden;
+        overflow-x: clip;
+        background:
+            radial-gradient(circle at 50% 16%, rgba(245, 158, 11, 0.22) 0%, rgba(15, 23, 34, 0.72) 45%, rgba(6, 9, 14, 0.98) 85%),
+            url("https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1080&q=80") center / cover no-repeat;
     }
 
-    .solar-layout {
+    .oil-layout {
         width: 100%;
-        max-width: 430px;
-        padding: 20px 14px 32px;
+        max-width: 480px;
+        padding: 16px 14px 36px;
         display: flex;
         flex-direction: column;
         align-items: center;
+        position: relative;
         z-index: 2;
     }
 
+    /* TOP BAR */
+    .top-bar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
     .btn-back-minimal {
-        position: absolute;
-        top: 20px;
-        left: 16px;
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: rgba(7, 19, 36, 0.78);
-        border: 1px solid rgba(0, 229, 255, 0.35);
-        color: var(--solar-cyan);
-        font-size: 16px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px 4px 12px 4px;
+        background: rgba(12, 19, 29, 0.85);
+        border: 1px solid var(--border-oil);
+        color: var(--oil-gold);
+        font-size: 15px;
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 10;
         text-decoration: none;
+        flex-shrink: 0;
     }
 
-    .solar-header {
+    .lang-select {
+        border: 1px solid var(--border-oil);
+        background: rgba(12, 19, 29, 0.9);
+        padding: 8px 11px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 800;
+        color: #ffffff;
+        outline: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
+    .lang-select option {
+        background: #0c131d;
+        color: #ffffff;
+    }
+
+    /* HEADER */
+    .oil-header {
         text-align: center;
         margin-bottom: 12px;
-        padding-top: 4px;
+        width: 100%;
     }
     .main-title {
-        font-family: 'Cinzel Decorative', serif;
-        font-size: 21px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(18px, 5vw, 22px);
         margin: 0;
         font-weight: 900;
         text-transform: uppercase;
-        letter-spacing: 1.4px;
-        background: linear-gradient(90deg, #ffe066 0%, #ffffff 50%, #00e5ff 100%);
+        letter-spacing: 1px;
+        background: linear-gradient(90deg, #fde68a 0%, #ffffff 50%, #f59e0b 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
-    .solar-badge {
-        color: var(--solar-gold);
-        font-size: 11px;
+    body.rtl-mode .main-title {
+        font-family: 'Cairo', sans-serif;
+        letter-spacing: 0;
+    }
+    .oil-badge {
+        color: var(--oil-gold);
+        font-size: 10.5px;
         font-weight: 700;
-        margin-top: 4px;
+        margin-top: 5px;
         text-transform: uppercase;
-        letter-spacing: 1.4px;
-        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 1.2px;
     }
 
+    /* KEY BADGE */
     .mini-key-badge {
-        background: linear-gradient(180deg, rgba(16, 38, 69, 0.95) 0%, rgba(6, 15, 30, 0.96) 100%);
-        border: 1px solid var(--solar-gold);
+        background: linear-gradient(180deg, rgba(20, 31, 46, 0.96) 0%, rgba(10, 16, 25, 0.96) 100%);
+        border: 1px solid var(--border-oil);
         padding: 8px 20px;
-        border-radius: 50px;
-        display: flex;
+        border-radius: 999px;
+        display: inline-flex;
         align-items: center;
         gap: 8px;
         font-size: 11.5px;
         color: #ffffff;
-        font-weight: 700;
-        margin-bottom: 14px;
-        font-family: 'Orbitron', sans-serif;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+        font-weight: 800;
+        margin-bottom: 16px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
-    .mini-key-badge i { color: var(--solar-gold); }
-    .mini-key-badge strong { color: var(--solar-emerald); font-size: 15px; }
+    .mini-key-badge i { color: var(--oil-gold); }
+    .mini-key-badge strong {
+        color: var(--oil-emerald);
+        font-size: 15px;
+        font-family: 'Orbitron', sans-serif;
+        direction: ltr;
+    }
 
-    /* PALCO DA ROLETA SOLAR */
+    /* STABLE MOBILE-FIRST WHEEL STAGE (NEVER CLIPS OR OVERFLOWS) */
     .wheel-stage {
         position: relative;
-        width: 312px;
-        height: 312px;
+        width: min(86vw, 318px);
+        aspect-ratio: 1 / 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 6px auto 16px;
+        margin: 8px auto 18px;
+        flex-shrink: 0;
     }
 
     .wheel-pointer {
         position: absolute;
-        top: -10px;
+        top: -8px;
         left: 50%;
         transform: translateX(-50%);
         z-index: 20;
         width: 0;
         height: 0;
-        border-left: 16px solid transparent;
-        border-right: 16px solid transparent;
-        border-top: 34px solid var(--solar-gold);
-        filter: drop-shadow(0 4px 10px rgba(255, 204, 0, 0.7));
+        border-left: 14px solid transparent;
+        border-right: 14px solid transparent;
+        border-top: 30px solid var(--oil-gold);
+        filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.8));
     }
 
     .wheel-outer-ring {
-        width: 304px;
-        height: 304px;
+        width: 100%;
+        height: 100%;
         border-radius: 50%;
         padding: 9px;
         background: conic-gradient(
-            #ffcc00 0deg,
-            #00e5ff 90deg,
+            #f59e0b 0deg,
+            #1e293b 45deg,
+            #fbbf24 90deg,
+            #0f172a 135deg,
             #10b981 180deg,
+            #1e293b 225deg,
             #f59e0b 270deg,
-            #ffcc00 360deg
+            #0f172a 315deg,
+            #f59e0b 360deg
         );
-        box-shadow: 0 0 36px rgba(0, 229, 255, 0.35), 0 16px 40px rgba(0, 0, 0, 0.75);
+        box-shadow: 0 0 32px rgba(245, 158, 11, 0.3), 0 18px 42px rgba(0, 0, 0, 0.78);
         position: relative;
     }
 
-    .solar-wheel {
+    .oil-wheel {
         width: 100%;
         height: 100%;
         border-radius: 50%;
         position: relative;
         overflow: hidden;
-        border: 3px solid #071324;
+        border: 3px solid #06090e;
         transition: transform 4.6s cubic-bezier(0.14, 0.88, 0.22, 1);
         will-change: transform;
+        direction: ltr;
     }
 
     .wheel-label {
@@ -170,78 +228,86 @@
         left: 50%;
         transform-origin: 0 0;
         font-family: 'Orbitron', sans-serif;
-        font-size: 11px;
+        font-size: clamp(9.5px, 2.8vw, 11px);
         font-weight: 900;
-        color: #050d1a;
+        color: #06090e;
         text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
         white-space: nowrap;
         pointer-events: none;
+        direction: ltr;
     }
 
     .btn-spin-center {
         position: absolute;
         z-index: 15;
-        width: 78px;
-        height: 78px;
+        width: 26%;
+        height: 26%;
+        min-width: 70px;
+        min-height: 70px;
+        max-width: 84px;
+        max-height: 84px;
         border-radius: 50%;
-        border: 3px solid #ffe066;
-        background: radial-gradient(circle at 30% 30%, #00e5ff, #071324 78%);
+        border: 3px solid #fde68a;
+        background: radial-gradient(circle at 32% 28%, #f59e0b, #0c131d 80%);
         color: #ffffff;
         font-family: 'Orbitron', sans-serif;
-        font-size: 12px;
+        font-size: clamp(10.5px, 3vw, 12px);
         font-weight: 900;
         text-transform: uppercase;
         cursor: pointer;
-        box-shadow: 0 0 24px rgba(0, 229, 255, 0.55);
+        box-shadow: 0 0 24px rgba(245, 158, 11, 0.55);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 2px;
+        gap: 3px;
+    }
+    body.rtl-mode .btn-spin-center {
+        font-family: 'Cairo', sans-serif;
     }
     .btn-spin-center:disabled {
         opacity: 0.65;
         cursor: not-allowed;
     }
 
-    .solar-status-bar {
+    /* STATUS BAR */
+    .oil-status-bar {
         width: 100%;
-        background: var(--glass-bg);
+        background: var(--oil-panel);
         backdrop-filter: blur(12px);
-        border: 1px solid var(--glass-border);
-        border-radius: 16px;
-        padding: 11px 14px;
+        border: 1px solid var(--border-oil);
+        border-radius: 16px 6px 16px 6px;
+        padding: 12px 14px;
         text-align: center;
         font-size: 12.5px;
         font-weight: 600;
         color: #e2e8f0;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
-    .solar-status-bar i { color: var(--solar-cyan); margin-right: 6px; }
+    .oil-status-bar i { color: var(--oil-gold); margin-inline-end: 6px; }
 
-    /* MONITOR INFERIOR: CONTADOR DE GIROS + LISTA ROLANDO PARA CIMA */
+    /* LIVE WINNERS FEED */
     .live-winners-vertical {
         width: 100%;
-        height: 132px;
-        background: var(--glass-bg);
+        height: 138px;
+        background: var(--oil-panel);
         backdrop-filter: blur(10px);
-        border-radius: 18px;
+        border-radius: 18px 6px 18px 6px;
         overflow: hidden;
-        border: 1px solid var(--glass-border);
+        border: 1px solid var(--border-oil);
     }
     .winners-head {
-        background: rgba(0, 0, 0, 0.48);
-        color: var(--solar-gold);
+        background: rgba(0, 0, 0, 0.52);
+        color: var(--oil-gold);
         font-size: 10.5px;
         font-weight: 800;
-        padding: 8px 14px;
+        padding: 9px 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-family: 'Orbitron', sans-serif;
     }
     .marquee-vertical {
-        height: 98px;
+        height: 102px;
         position: relative;
         overflow: hidden;
     }
@@ -251,21 +317,27 @@
     .winner-row {
         display: flex;
         justify-content: space-between;
+        align-items: center;
         padding: 8px 16px;
         font-size: 12px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .winner-prize {
+        color: var(--oil-emerald);
+        font-weight: 800;
+        direction: ltr;
     }
     @keyframes scrollUp {
         0% { transform: translateY(0); }
         100% { transform: translateY(-50%); }
     }
 
-    /* MODAL DE PRÉMIO */
+    /* WIN MODAL */
     .win-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(3, 8, 18, 0.9);
-        backdrop-filter: blur(18px);
+        background: rgba(4, 7, 11, 0.9);
+        backdrop-filter: blur(16px);
         z-index: 9999;
         display: none;
         align-items: center;
@@ -273,108 +345,116 @@
         padding: 16px;
     }
     .jackpot-card {
-        background: radial-gradient(circle at 50% 0%, #122845 0%, #060d19 100%);
-        border: 1.5px solid rgba(0, 229, 255, 0.5);
-        padding: 24px 20px;
-        border-radius: 24px;
+        background: radial-gradient(circle at 50% 0%, #1c2838 0%, #090e16 100%);
+        border: 1.5px solid var(--border-oil);
+        padding: 26px 22px;
+        border-radius: 24px 6px 24px 6px;
         text-align: center;
         width: 100%;
-        max-width: 310px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-        animation: modalScaleUp 0.35s ease;
+        max-width: 320px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
+        animation: modalScaleUp 0.3s ease;
     }
     @keyframes modalScaleUp {
-        0% { transform: scale(0.86); opacity: 0; }
+        0% { transform: scale(0.9); opacity: 0; }
         100% { transform: scale(1); opacity: 1; }
     }
-    .modal-solar-badge {
+    .modal-oil-badge {
         width: 84px;
         height: 84px;
-        border-radius: 50%;
+        border-radius: 22px;
         margin: 0 auto 16px;
-        background: radial-gradient(circle, rgba(255, 204, 0, 0.25), rgba(0, 229, 255, 0.12));
-        border: 2px solid var(--solar-gold);
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.1));
+        border: 2px solid var(--oil-gold);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 34px;
-        color: var(--solar-gold);
+        color: var(--oil-gold);
     }
     .prize-main-value {
-        font-family: 'Goldman', sans-serif;
-        font-size: 34px;
-        color: var(--solar-emerald);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 32px;
+        color: var(--oil-emerald);
         font-weight: 900;
         margin-bottom: 20px;
+        direction: ltr;
     }
     .btn-collect-gold {
         background: var(--gold-gradient);
-        color: #050d1a;
+        color: #06090e;
         border: none;
         padding: 15px;
         border-radius: 14px;
         font-weight: 900;
         font-size: 13px;
-        font-family: 'Orbitron', sans-serif;
         width: 100%;
         cursor: pointer;
         text-transform: uppercase;
     }
 </style>
 
-<div class="solar-casino-container">
-    <a href="{% url 'menu' %}" class="btn-back-minimal" aria-label="Voltar ao menu">
-        <i class="fas fa-chevron-left"></i>
-    </a>
+<div class="oil-spin-container">
+    <div class="oil-layout">
+        <div class="top-bar">
+            <a href="{% url 'menu' %}" id="backBtn" class="btn-back-minimal" aria-label="Back to menu">
+                <i class="fas fa-chevron-left" id="backIcon"></i>
+            </a>
+            <select id="jsLangSelect" class="lang-select" aria-label="Language">
+                <option value="en" selected>EN</option>
+                <option value="ar">AR</option>
+            </select>
+        </div>
 
-    <div class="solar-layout">
-        <header class="solar-header">
-            <h1 class="main-title">Roleta Solar energie_ss</h1>
-            <div class="solar-badge">Energia limpa • Prémio instantâneo</div>
+        <header class="oil-header">
+            <h1 class="main-title" data-i18n="main_title">Sinopec Oil & Gas Spin</h1>
+            <div class="oil-badge" data-i18n="sub_badge">Crude & LNG Desk • Instant Reward</div>
         </header>
 
         <div class="mini-key-badge">
-            <i class="fas fa-bolt"></i>
-            <span>CHAVES DE GIRO: <strong id="roulette-spins">{{ roulette_spins }}</strong></span>
+            <i class="fas fa-oil-well"></i>
+            <span data-i18n="lbl_spins">SPIN KEYS:</span>
+            <strong id="roulette-spins">{{ roulette_spins }}</strong>
         </div>
 
-        <div class="wheel-stage">
+        <div class="wheel-stage" id="wheel-stage">
             <div class="wheel-pointer"></div>
             <div class="wheel-outer-ring">
-                <div class="solar-wheel" id="solar-wheel"></div>
+                <div class="oil-wheel" id="oil-wheel"></div>
             </div>
-            <button type="button" id="btn-spin-wheel" class="btn-spin-center" onclick="spinSolarWheel()">
-                <i class="fas fa-sun"></i>
-                <span>GIRAR</span>
+            <button type="button" id="btn-spin-wheel" class="btn-spin-center" onclick="spinOilWheel()">
+                <i class="fas fa-fire-flame-simple"></i>
+                <span data-i18n="btn_spin">SPIN</span>
             </button>
         </div>
 
-        <div class="solar-status-bar" id="solar-status">
-            <i class="fas fa-solar-panel"></i> Toque em GIRAR para ativar a turbina solar!
+        <div class="oil-status-bar" id="oil-status">
+            <i class="fas fa-gas-pump"></i>
+            <span id="oil-status-text" data-i18n="status_ready">Tap SPIN to activate the refinery wheel!</span>
         </div>
 
         <div class="live-winners-vertical">
             <div class="winners-head">
-                <span><i class="fas fa-circle" style="color:var(--solar-emerald)"></i> GIROS &amp; PRÉMIOS</span>
-                <span id="total-spinners-count">{{ recent_winners|length }} giros</span>
+                <span><i class="fas fa-circle" style="color:var(--oil-emerald)"></i> <span data-i18n="feed_title">SPINS & PAYOUTS</span></span>
+                <span id="total-spinners-count">{{ recent_winners|length }} <span data-i18n="word_spins">spins</span></span>
             </div>
             <div class="marquee-vertical">
                 <div class="marquee-inner" id="winners-marquee">
                     {% for winner in recent_winners %}
                     <div class="winner-row">
-                        <span>ID ***{{ winner.user.id|slice:"-4:" }}</span>
-                        <span style="color:var(--solar-emerald); font-weight:800;">+{{ winner.prize }} Kz</span>
+                        <span style="direction:ltr;">ID ***{{ winner.user.id|slice:"-4:" }}</span>
+                        <span class="winner-prize">+{{ winner.prize }} USDT</span>
                     </div>
                     {% empty %}
                     <div class="winner-row">
-                        <span>Rede Solar Ativa</span>
-                        <span style="color:var(--solar-gold); font-weight:700;">Aguardando giros</span>
+                        <span data-i18n="feed_empty_label">Refinery Network Active</span>
+                        <span style="color:var(--oil-gold); font-weight:700;" data-i18n="feed_empty_wait">Awaiting spins</span>
                     </div>
                     {% endfor %}
                     {% for winner in recent_winners %}
                     <div class="winner-row">
-                        <span>ID ***{{ winner.user.id|slice:"-4:" }}</span>
-                        <span style="color:var(--solar-emerald); font-weight:800;">+{{ winner.prize }} Kz</span>
+                        <span style="direction:ltr;">ID ***{{ winner.user.id|slice:"-4:" }}</span>
+                        <span class="winner-prize">+{{ winner.prize }} USDT</span>
                     </div>
                     {% endfor %}
                 </div>
@@ -385,23 +465,80 @@
 
 <div id="win-modal" class="win-overlay">
     <div class="jackpot-card">
-        <div class="modal-solar-badge">
-            <i class="fas fa-solar-panel"></i>
+        <div class="modal-oil-badge">
+            <i class="fas fa-oil-well"></i>
         </div>
-        <div style="font-size:11px; color:#94a3b8; font-weight:700; text-transform:uppercase; margin-bottom:6px;">
-            Prémio Solar Confirmado
+        <div style="font-size:11px; color:#94a3b8; font-weight:700; text-transform:uppercase; margin-bottom:6px;" data-i18n="modal_confirmed">
+            Oil & Gas Reward Confirmed
         </div>
-        <div class="prize-main-value" id="modal-prize-kz">0 KZ</div>
-        <button type="button" onclick="location.reload()" class="btn-collect-gold">COLETAR KWANZAS</button>
+        <div class="prize-main-value" id="modal-prize-usdt">0 USDT</div>
+        <button type="button" onclick="location.reload()" class="btn-collect-gold" data-i18n="btn_collect">COLLECT REWARD</button>
     </div>
 </div>
 
 <script>
     const prizes = {{ prizes_list|safe }};
-    const sliceColors = ['#ffcc00', '#00e5ff', '#10b981', '#f59e0b', '#38bdf8', '#34d399', '#fbbf24', '#0ea5e9'];
+    const sliceColors = ['#f59e0b', '#fbbf24', '#10b981', '#eab308', '#38bdf8', '#34d399', '#d97706', '#0ea5e9'];
     let currentRotation = 0;
     let isGameRunning = false;
     let audioCtx = null;
+    let currentLang = 'en';
+
+    const I18N = {
+        en: {
+            page_title: "Oil & Gas Spin Desk | Sinopec",
+            back_aria: "Back to menu",
+            main_title: "Sinopec Oil & Gas Spin",
+            sub_badge: "Crude & LNG Desk • Instant Reward",
+            lbl_spins: "SPIN KEYS:",
+            btn_spin: "SPIN",
+            status_ready: "Tap SPIN to activate the refinery wheel!",
+            status_spinning: "Synchronizing rig turbine and reward...",
+            feed_title: "SPINS & PAYOUTS",
+            word_spins: "spins",
+            feed_empty_label: "Refinery Network Active",
+            feed_empty_wait: "Awaiting spins",
+            modal_confirmed: "Oil & Gas Reward Confirmed",
+            btn_collect: "COLLECT REWARD"
+        },
+        ar: {
+            page_title: "عجلة النفط والغاز | سينوبك",
+            back_aria: "العودة إلى القائمة",
+            main_title: "عجلة النفط والغاز سينوبك",
+            sub_badge: "منصة الخام والغاز المسال • مكافأة فورية",
+            lbl_spins: "مفاتيح الدوران:",
+            btn_spin: "تدوير",
+            status_ready: "اضغط على تدوير لتشغيل عجلة المصفاة!",
+            status_spinning: "جاري مزامنة التوربين والمكافأة...",
+            feed_title: "الدورات والمكافآت",
+            word_spins: "دورات",
+            feed_empty_label: "شبكة المصفاة نشطة",
+            feed_empty_wait: "بانتظار الدورات",
+            modal_confirmed: "تم تأكيد مكافأة النفط والغاز",
+            btn_collect: "استلام المكافأة"
+        }
+    };
+
+    function applyLanguage(lang) {
+        currentLang = I18N[lang] ? lang : 'en';
+        const dict = I18N[currentLang];
+        const isArabic = currentLang === 'ar';
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+        document.body.classList.toggle('rtl-mode', isArabic);
+        document.title = dict.page_title;
+
+        const backBtn = document.getElementById('backBtn');
+        const backIcon = document.getElementById('backIcon');
+        if (backBtn) backBtn.setAttribute('aria-label', dict.back_aria);
+        if (backIcon) backIcon.className = isArabic ? 'fas fa-chevron-right' : 'fas fa-chevron-left';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+        });
+    }
 
     function playTickSound(freq = 760, duration = 0.045) {
         try {
@@ -425,9 +562,10 @@
         });
     }
 
-    function buildSolarWheel() {
-        const wheel = document.getElementById('solar-wheel');
-        const list = (Array.isArray(prizes) && prizes.length > 0) ? prizes : [250, 500, 1000, 1500, 2000, 3000];
+    function buildOilWheel() {
+        const wheel = document.getElementById('oil-wheel');
+        const stage = document.getElementById('wheel-stage');
+        const list = (Array.isArray(prizes) && prizes.length > 0) ? prizes : [3, 5, 10, 25, 50, 100];
         const count = list.length;
         const angle = 360 / count;
 
@@ -438,14 +576,17 @@
         });
         wheel.style.background = `conic-gradient(${stops.join(', ')})`;
 
+        const wheelSize = stage ? stage.clientWidth : 300;
+        const radius = Math.max(58, Math.round(wheelSize * 0.24));
+
         wheel.innerHTML = list.map((val, idx) => {
             const midAngle = idx * angle + angle / 2 - 90;
-            const formatted = Number(val).toLocaleString('pt-BR');
-            return `<div class="wheel-label" style="transform: rotate(${midAngle}deg) translate(66px, -6px);">${formatted}</div>`;
+            const formatted = Number(val).toLocaleString('en-US');
+            return `<div class="wheel-label" style="transform: rotate(${midAngle}deg) translate(${radius}px, -6px);">${formatted}</div>`;
         }).join('');
     }
 
-    function spinSolarWheel() {
+    function spinOilWheel() {
         const spinsElem = document.getElementById('roulette-spins');
         const spins = parseInt(spinsElem.innerText, 10) || 0;
         const spinBtn = document.getElementById('btn-spin-wheel');
@@ -454,7 +595,7 @@
         isGameRunning = true;
         spinBtn.disabled = true;
 
-        document.getElementById('solar-status').innerHTML = '<i class="fas fa-bolt"></i> A sincronizar turbina e prémio...';
+        document.getElementById('oil-status-text').textContent = I18N[currentLang].status_spinning;
 
         let tickTimer = setInterval(() => playTickSound(680 + Math.random() * 240, 0.035), 140);
 
@@ -467,21 +608,21 @@
             }
         })
         .then(res => {
-            if (!res.ok) throw new Error('Erro');
+            if (!res.ok) throw new Error('Error');
             return res.json();
         })
         .then(data => {
-            const prizeValue = data.success ? data.prize : (prizes[0] || 500);
+            const prizeValue = data.success ? data.prize : (prizes[0] || 5);
             animateWheelToPrize(prizeValue, tickTimer);
         })
         .catch(() => {
-            const fallbackPrize = prizes[Math.floor(Math.random() * prizes.length)] || 1000;
+            const fallbackPrize = prizes[Math.floor(Math.random() * prizes.length)] || 10;
             animateWheelToPrize(fallbackPrize, tickTimer);
         });
     }
 
     function animateWheelToPrize(rawPrize, tickTimer) {
-        const list = (Array.isArray(prizes) && prizes.length > 0) ? prizes : [250, 500, 1000, 1500, 2000, 3000];
+        const list = (Array.isArray(prizes) && prizes.length > 0) ? prizes : [3, 5, 10, 25, 50, 100];
         const count = list.length;
         const angle = 360 / count;
 
@@ -495,29 +636,35 @@
         const delta = (desiredAngle - normalizedCurrent + 360) % 360;
 
         currentRotation += extraSpins + delta;
-        document.getElementById('solar-wheel').style.transform = `rotate(${currentRotation}deg)`;
+        document.getElementById('oil-wheel').style.transform = `rotate(${currentRotation}deg)`;
 
         setTimeout(() => {
             clearInterval(tickTimer);
             playWinFanfare();
 
-            const formattedPrize = Number(rawPrize).toLocaleString('pt-BR');
-            document.getElementById('modal-prize-kz').innerText = `${formattedPrize} KZ`;
+            const formattedPrize = Number(rawPrize).toLocaleString('en-US');
+            document.getElementById('modal-prize-usdt').innerText = `${formattedPrize} USDT`;
             document.getElementById('win-modal').style.display = 'flex';
-            triggerSolarConfetti();
+            triggerOilConfetti();
         }, 4650);
     }
 
-    function triggerSolarConfetti() {
+    function triggerOilConfetti() {
         confetti({
             particleCount: 90,
             spread: 85,
             origin: { y: 0.62 },
             zIndex: 10000,
-            colors: ['#ffcc00', '#00e5ff', '#10b981', '#ffffff']
+            colors: ['#f59e0b', '#fbbf24', '#10b981', '#ffffff']
         });
     }
 
-    buildSolarWheel();
+    document.getElementById('jsLangSelect').addEventListener('change', function () {
+        applyLanguage(this.value);
+    });
+
+    window.addEventListener('resize', buildOilWheel);
+    applyLanguage('en');
+    buildOilWheel();
 </script>
 {% endblock %}

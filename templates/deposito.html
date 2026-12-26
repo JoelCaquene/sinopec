@@ -1,556 +1,459 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Depósito Solar - energie_ss{% endblock %}
+{% block title %}USDT Deposit - Sinopec Oil & Gas{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap');
 
     :root {
-        --solar-navy: #050d1a;
-        --card-bg: rgba(10, 25, 47, 0.88);
-        --card-border: rgba(0, 229, 255, 0.22);
-        --solar-gold: #f59e0b;
-        --neon-cyan: #00e5ff;
-        --solar-green: #10b981;
+        --oil-navy: #06101d;
+        --card-bg: rgba(11, 24, 43, 0.94);
+        --card-border: rgba(217, 119, 6, 0.30);
+        --oil-amber: #d97706;
+        --oil-gold: #fbbf24;
+        --oil-green: #10b981;
         --text-light: #f8fafc;
         --text-dim: #94a3b8;
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
+
     html, body {
-        background: var(--solar-navy) !important;
+        background: var(--oil-navy) !important;
         color: var(--text-light);
         font-family: 'Inter', sans-serif;
         margin: 0;
         padding: 0;
         overflow-x: hidden;
         width: 100%;
-        -webkit-font-smoothing: antialiased;
     }
 
-    .solar-deposit-bg {
+    html[dir="rtl"] .oil-deposit-bg,
+    html[dir="rtl"] .oil-deposit-bg * {
+        font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .oil-deposit-bg {
         width: 100%;
         min-height: 100vh;
         background:
-            linear-gradient(180deg, rgba(5, 13, 26, 0.78) 0%, rgba(5, 13, 26, 0.94) 55%, rgba(3, 8, 18, 0.99) 100%),
-            url("https://static.vecteezy.com/system/resources/thumbnails/058/477/160/small_2x/solar-panels-glistening-under-a-golden-sunset-showcasing-renewable-energy-technology-in-a-serene-outdoor-setting-photo.jpeg") center / cover no-repeat fixed;
-        position: relative;
-        overflow: hidden;
+            linear-gradient(180deg, rgba(6, 16, 29, 0.86) 0%, rgba(8, 20, 36, 0.96) 55%, rgba(4, 10, 19, 0.99) 100%),
+            url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80") center / cover no-repeat fixed;
         display: flex;
         flex-direction: column;
     }
 
     .main-container {
         width: 100%;
-        max-width: 440px;
+        max-width: 460px;
         margin: 0 auto;
-        padding: 0 15px 44px 15px;
-        z-index: 2;
+        padding: 0 15px 48px 15px;
     }
 
-    /* HEADER */
     .brand-header {
-        padding: 22px 0 14px 0;
+        padding: 20px 0 14px 0;
         text-align: center;
         position: relative;
+        min-height: 76px;
     }
     .back-menu-btn {
         position: absolute;
-        left: 0;
-        top: 24px;
+        inset-inline-start: 0;
+        top: 22px;
         width: 38px;
         height: 38px;
-        border-radius: 12px;
+        border-radius: 11px;
         background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(0, 229, 255, 0.25);
-        color: var(--neon-cyan);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--oil-gold);
         display: flex;
         align-items: center;
         justify-content: center;
         text-decoration: none;
     }
+    .lang-switch-btn {
+        position: absolute;
+        inset-inline-end: 0;
+        top: 22px;
+        height: 38px;
+        padding: 0 11px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--card-border);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+    }
     .brand-logo {
         font-weight: 900;
-        font-size: 30px;
+        font-size: 24px;
         color: #fff;
         margin: 0;
-        letter-spacing: -0.8px;
-        text-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+        text-transform: uppercase;
     }
-    .brand-logo i { color: var(--solar-gold); }
+    .brand-logo i { color: var(--oil-gold); }
     .brand-subtitle {
-        font-size: 9.5px;
-        letter-spacing: 2px;
-        color: var(--neon-cyan);
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        color: var(--oil-gold);
         font-weight: 800;
         margin: 4px 0 0 0;
         text-transform: uppercase;
     }
 
-    /* STEPPER */
     .stepper-bar {
         display: flex;
-        padding: 14px;
+        padding: 12px;
         justify-content: space-between;
         background: var(--card-bg);
         border: 1px solid var(--card-border);
-        border-radius: 16px;
-        margin-bottom: 18px;
-        backdrop-filter: blur(10px);
+        border-radius: 14px;
+        margin-bottom: 14px;
     }
     .step-item {
         font-size: 10px;
         text-align: center;
         color: var(--text-dim);
-        font-weight: 700;
+        font-weight: 800;
         flex: 1;
+        text-transform: uppercase;
     }
-    .step-item i {
-        font-size: 14px;
-        display: block;
-        margin-bottom: 6px;
-        color: var(--text-dim);
-    }
+    .step-item i { font-size: 14px; display: block; margin-bottom: 5px; }
     .step-item.active { color: #fff; }
-    .step-item.active i {
-        color: var(--solar-gold);
-        filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.75));
-    }
+    .step-item.active i { color: var(--oil-gold); }
 
-    /* CARDS */
     .card-ui {
         background: var(--card-bg);
         border: 1px solid var(--card-border);
-        border-radius: 20px;
-        padding: 18px;
-        margin-bottom: 16px;
-        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 12px;
     }
     .balance-label {
         font-size: 11px;
-        color: var(--solar-gold);
-        font-weight: 700;
+        color: var(--oil-gold);
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
     }
     .balance-value {
-        font-size: 26px;
+        font-size: 24px;
         font-weight: 900;
         color: #fff;
         margin-top: 4px;
     }
 
-    /* INPUTS */
     .input-label {
-        font-size: 12.5px;
+        font-size: 11.5px;
         font-weight: 700;
-        margin-bottom: 10px;
+        margin-bottom: 9px;
         display: block;
         color: #f1f5f9;
+        text-transform: uppercase;
     }
     .amount-input-wrapper {
-        background: rgba(4, 11, 22, 0.72);
-        border: 2px solid var(--card-border);
-        border-radius: 16px;
-        padding: 13px 16px;
+        background: rgba(4, 11, 22, 0.82);
+        border: 1.5px solid var(--card-border);
+        border-radius: 12px;
+        padding: 11px 14px;
         display: flex;
         align-items: center;
-        transition: border-color 0.2s;
+        gap: 8px;
     }
-    .amount-input-wrapper:focus-within { border-color: var(--solar-gold); }
     .amount-input-wrapper input {
         background: transparent;
         border: none;
         outline: none;
         color: #fff;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: 900;
         width: 100%;
     }
-    .kz-tag {
-        color: var(--solar-gold);
-        font-weight: 900;
-        margin-left: 10px;
-        font-size: 13px;
-        white-space: nowrap;
-    }
+    .usd-tag { color: var(--oil-gold); font-weight: 900; font-size: 13px; }
 
-    /* VALORES RÁPIDOS */
     .values-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 14px;
+        gap: 8px;
+        margin-top: 12px;
     }
     .val-btn {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        padding: 12px 5px;
-        border-radius: 12px;
+        background: rgba(4, 11, 22, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 10px 6px;
+        border-radius: 10px;
         color: #fff;
         font-weight: 700;
-        font-size: 12.5px;
+        font-size: 12px;
         cursor: pointer;
-        transition: 0.2s;
     }
     .val-btn.active {
-        background: linear-gradient(90deg, #f59e0b, #fbbf24);
-        color: #050d1a;
-        border-color: var(--solar-gold);
-        box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #06101d;
+        border-color: var(--oil-gold);
     }
 
-    /* CANAIS DE PAGAMENTO */
     .method-card {
         background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 18px;
-        padding: 15px;
-        margin-bottom: 11px;
+        border: 1px solid var(--oil-gold);
+        border-radius: 14px;
+        padding: 13px;
+        margin-bottom: 12px;
         display: flex;
         align-items: center;
-        gap: 14px;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-    .method-card.active {
-        border-color: var(--solar-gold);
-        background: rgba(245, 158, 11, 0.12);
-        border-width: 2px;
+        gap: 12px;
     }
     .method-card .icon-area {
-        width: 44px;
-        height: 44px;
-        background: rgba(0, 229, 255, 0.12);
-        border: 1px solid rgba(0, 229, 255, 0.28);
-        border-radius: 13px;
+        width: 42px;
+        height: 42px;
+        background: rgba(217, 119, 6, 0.16);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        border-radius: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
     }
-    .method-card i { font-size: 19px; color: var(--neon-cyan); }
+    .method-card i { font-size: 17px; color: var(--oil-gold); }
 
-    /* DETALHES DO CANAL */
-    .payment-details { display: none; margin-top: 16px; }
     .detail-field-label {
-        font-size: 11px;
+        font-size: 10.5px;
         color: var(--text-dim);
-        font-weight: 700;
+        font-weight: 800;
         text-transform: uppercase;
         margin-top: 10px;
     }
+    .detail-field-label:first-child { margin-top: 0; }
     .copy-panel {
-        background: rgba(4, 11, 22, 0.8);
-        padding: 11px 12px;
-        border-radius: 12px;
+        background: rgba(4, 11, 22, 0.88);
+        padding: 10px 12px;
+        border-radius: 10px;
         margin-top: 5px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        border: 1px solid var(--card-border);
+        border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .copy-text {
-        font-size: 13px;
-        color: #fff;
-        word-break: break-all;
-        font-family: monospace;
-        font-weight: 700;
-    }
+    .copy-text { font-size: 12px; color: #fff; word-break: break-all; font-family: monospace; font-weight: 700; }
     .btn-copy {
-        background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        background: linear-gradient(135deg, #f59e0b, #d97706);
         border: none;
-        padding: 8px 13px;
-        border-radius: 9px;
+        padding: 7px 12px;
+        border-radius: 8px;
         font-size: 11px;
         font-weight: 900;
         cursor: pointer;
-        color: #050d1a;
-        flex-shrink: 0;
+        color: #06101d;
     }
 
-    /* BOTÕES */
+    .qr-box {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 13px;
+        background: rgba(4, 11, 22, 0.88);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    .qr-frame {
+        width: 152px;
+        height: 152px;
+        border-radius: 11px;
+        background: #ffffff;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .qr-frame img { width: 136px; height: 136px; object-fit: contain; display: block; }
+    .qr-caption { font-size: 11px; color: var(--oil-gold); font-weight: 700; text-transform: uppercase; }
+
     .btn-glow {
         width: 100%;
-        padding: 16px;
-        border-radius: 16px;
+        padding: 14px;
+        border-radius: 12px;
         border: none;
-        background: linear-gradient(90deg, #0284c7, #00e5ff);
-        color: #04101d;
+        background: linear-gradient(135deg, #f59e0b, #b45309);
+        color: #ffffff;
         font-weight: 900;
-        font-size: 14px;
+        font-size: 13.5px;
         text-transform: uppercase;
         cursor: pointer;
-        box-shadow: 0 6px 20px rgba(0, 229, 255, 0.28);
-        margin-top: 16px;
+        margin-top: 12px;
     }
-    .btn-glow:disabled {
-        background: rgba(30, 41, 59, 0.85);
-        color: #64748b;
-        box-shadow: none;
-        cursor: not-allowed;
-    }
+    .btn-glow:disabled { background: rgba(30, 41, 59, 0.88); color: #64748b; cursor: not-allowed; }
 
-    /* COMPROVATIVO */
-    .upload-box {
-        border: 2px dashed rgba(0, 229, 255, 0.35);
-        padding: 28px 18px;
+    .timer-banner {
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        border-radius: 14px;
+        padding: 15px;
         text-align: center;
-        border-radius: 20px;
-        margin-top: 10px;
-        background: rgba(4, 11, 22, 0.55);
+        margin-bottom: 12px;
     }
-    .upload-box i { font-size: 30px; color: var(--solar-gold); margin-bottom: 10px; }
-
-    /* SUCESSO */
-    .prosperity-msg { text-align: center; padding: 40px 10px; }
-    .success-icon { font-size: 64px; color: var(--solar-green); margin-bottom: 18px; }
+    .timer-clock { font-size: 32px; font-weight: 900; color: var(--oil-gold); margin: 6px 0; }
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+    .status-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .status-approved { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .prosperity-msg { text-align: center; padding: 34px 14px; }
+    .success-icon { font-size: 56px; color: var(--oil-green); margin-bottom: 12px; }
 </style>
 
-<div class="solar-deposit-bg">
+<div class="oil-deposit-bg" id="depositShell" dir="ltr">
     <div class="main-container">
         <header class="brand-header">
-            <a href="{% url 'menu' %}" class="back-menu-btn" aria-label="Voltar ao menu">
-                <i class="fas fa-arrow-left"></i>
-            </a>
-            <h1 class="brand-logo"><i class="fas fa-solar-panel"></i> energie_ss</h1>
-            <p class="brand-subtitle">CENTRAL SOLAR • DEPÓSITO</p>
+            <a href="{% url 'menu' %}" class="back-menu-btn" aria-label="Back to menu"><i class="fas fa-arrow-left"></i></a>
+            <h1 class="brand-logo"><i class="fas fa-oil-well"></i> Sinopec</h1>
+            <p class="brand-subtitle" id="t-subtitle">USDT PETROLEUM DESK • DEPOSIT</p>
+            <button type="button" class="lang-switch-btn" onclick="toggleDepositLang()">
+                <i class="fas fa-globe"></i><span id="deposit-lang-label">AR</span>
+            </button>
         </header>
 
+        {% if messages %}
+            {% for message in messages %}
+                <div class="card-ui" style="border-color: var(--oil-gold); font-size: 13px;">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
         {% if deposit_success %}
-            <div class="prosperity-msg card-ui">
-                <div class="success-icon"><i class="fas fa-bolt"></i></div>
-                <h2 style="font-weight: 900; margin: 0 0 10px 0;">Depósito Solar Enviado!</h2>
-                <p style="color: var(--text-dim); font-size: 13.5px; line-height: 1.55; margin-bottom: 24px;">
-                    Aguarde a validação da nossa equipa financeira. Assim que aprovado, o saldo ficará disponível na sua rede.
-                </p>
-                <a href="{% url 'menu' %}" class="btn-glow" style="display:block; text-decoration:none; text-align:center;">
-                    Voltar ao Início
-                </a>
+            <div class="prosperity-msg card-ui" data-deposit-status="{{ deposit_status|default:'pending' }}">
+                <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+                <h2 style="font-weight: 900; margin: 0 0 8px 0;" id="t-success-title">USDT Deposit Submitted</h2>
+                <div id="django-approval-badge" class="status-pill status-pending">
+                    <i class="fas fa-clock"></i><span id="t-status-text">Pending Verification</span>
+                </div>
+                <div class="timer-banner" style="margin-top: 14px;">
+                    <div class="balance-label" id="t-timer-label">Verification Countdown (15:00)</div>
+                    <div class="timer-clock" id="approval-countdown">15:00</div>
+                </div>
+                <a href="{% url 'menu' %}" class="btn-glow" style="display:block; text-decoration:none; text-align:center;" id="t-back-home">Return to Dashboard</a>
             </div>
         {% else %}
             <div class="stepper-bar">
-                <div class="step-item active" id="step-i-1"><i class="fas fa-bolt"></i> QUANTIA</div>
-                <div class="step-item" id="step-i-2"><i class="fas fa-solar-panel"></i> CANAL</div>
-                <div class="step-item" id="step-i-3"><i class="fas fa-shield-check"></i> CONFIRMAR</div>
+                <div class="step-item active" id="step-i-1"><i class="fas fa-dollar-sign"></i> <span id="t-step-1">AMOUNT</span></div>
+                <div class="step-item" id="step-i-2"><i class="fas fa-network-wired"></i> <span id="t-step-2">USDT CHANNEL</span></div>
+                <div class="step-item" id="step-i-3"><i class="fas fa-hourglass-half"></i> <span id="t-step-3">CONFIRM</span></div>
             </div>
 
-            <form id="deposit-form" method="post" enctype="multipart/form-data">
+            <form id="deposit-form" method="post" action="{% url 'deposito' %}" enctype="multipart/form-data">
                 {% csrf_token %}
-                <input type="hidden" name="amount" id="final_amount_kz">
-                <input type="hidden" name="payment_method" id="id_payment_method">
+                <input type="hidden" name="amount" id="final_amount_usd">
+                <input type="hidden" name="payment_method" id="id_payment_method" value="express">
 
-                <!-- ETAPA 1: QUANTIA -->
                 <div id="step-1">
                     <div class="card-ui">
-                        <span class="balance-label"><i class="fas fa-battery-full"></i> Saldo Disponível</span>
-                        <div class="balance-value">{{ user.available_balance|default:"0.00" }} Kz</div>
+                        <span class="balance-label"><i class="fas fa-droplet"></i> <span id="t-avail-label">Available Balance</span></span>
+                        <div class="balance-value">${{ user.available_balance|default:"0.00" }} USD</div>
                     </div>
-
                     <div class="card-ui">
-                        <label class="input-label" for="kz-input">Quanto deseja carregar?</label>
+                        <label class="input-label" for="usd-input" id="t-amount-label">Select Deposit Amount (USD / USDT)</label>
                         <div class="amount-input-wrapper">
-                            <input type="number" id="kz-input" placeholder="0" step="1" inputmode="numeric">
-                            <span class="kz-tag">Kz (AOA)</span>
+                            <span class="usd-tag">$</span>
+                            <input type="number" id="usd-input" placeholder="0" step="0.01" min="0.01" inputmode="decimal">
+                            <span class="usd-tag">USDT</span>
                         </div>
-
                         <div class="values-grid">
                             {% for val in level_deposits_list %}
-                                <button type="button" class="val-btn" data-val="{{ val }}">{{ val }} Kz</button>
+                                <button type="button" class="val-btn" data-val="{{ val }}">${{ val }}</button>
                             {% endfor %}
                         </div>
                     </div>
-                    <button type="button" class="btn-glow" id="go-to-2" disabled>Avançar</button>
+                    <button type="button" class="btn-glow" id="go-to-2" disabled><span id="t-next">Continue</span></button>
                 </div>
 
-                <!-- ETAPA 2: 3 CANAIS DE PAGAMENTO -->
                 <div id="step-2" style="display: none;">
-                    <label class="input-label">Selecione o Canal de Pagamento</label>
-
-                    <!-- 1. VIA EXPRESS -->
-                    <div class="method-card" data-method="express">
-                        <div class="icon-area"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <label class="input-label" id="t-channel-label">USDT Express Deposit Channel</label>
+                    <div class="method-card">
+                        <div class="icon-area"><i class="fa-solid fa-coins"></i></div>
                         <div>
-                            <div style="font-weight: 800; font-size: 15px;">Via Express</div>
-                            <div style="font-size: 11px; color: var(--text-dim);">Número do Express e titular</div>
+                            <div style="font-weight: 800; font-size: 15px;">USDT Express Channel</div>
+                            <div style="font-size: 11px; color: var(--text-dim);">Copy channel code or scan QR</div>
                         </div>
                     </div>
-
-                    <!-- 2. PAGAMENTO POR ENTIDADE -->
-                    <div class="method-card" data-method="entidade">
-                        <div class="icon-area"><i class="fa-solid fa-hashtag"></i></div>
-                        <div>
-                            <div style="font-weight: 800; font-size: 15px;">Pagamento por Entidade</div>
-                            <div style="font-size: 11px; color: var(--text-dim);">Entidade, referência e nome</div>
-                        </div>
-                    </div>
-
-                    <!-- 3. PAGAMENTO POR IBAN -->
-                    <div class="method-card" data-method="iban">
-                        <div class="icon-area"><i class="fa-solid fa-building-columns"></i></div>
-                        <div>
-                            <div style="font-weight: 800; font-size: 15px;">Pagamento por IBAN</div>
-                            <div style="font-size: 11px; color: var(--text-dim);">Banco, titular e IBAN</div>
-                        </div>
-                    </div>
-
-                    <!-- DETALHES 1: VIA EXPRESS -->
-                    <div id="express-details" class="payment-details">
+                    <div id="express-details">
                         {% if express_accounts %}
                             {% for item in express_accounts %}
                             <div class="card-ui">
-                                <div class="detail-field-label">Número do Express</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="exp-num-{{ forloop.counter }}">{{ item.express_number|default:item.IBAN }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('exp-num-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Nome do Titular</div>
+                                <div class="detail-field-label">Deposit Channel Name</div>
                                 <div class="copy-panel">
                                     <span class="copy-text" id="exp-tit-{{ forloop.counter }}">{{ item.account_holder_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('exp-tit-{{ forloop.counter }}', this)">COPIAR</button>
+                                    <button type="button" class="btn-copy" onclick="copyData('exp-tit-{{ forloop.counter }}', this, 'qr-exp-{{ forloop.counter }}')">COPY</button>
+                                </div>
+                                <div class="detail-field-label">Deposit Channel Code</div>
+                                <div class="copy-panel">
+                                    <span class="copy-text" id="exp-num-{{ forloop.counter }}">{{ item.express_number|default:item.IBAN }}</span>
+                                    <button type="button" class="btn-copy" onclick="copyData('exp-num-{{ forloop.counter }}', this, 'qr-exp-{{ forloop.counter }}')">COPY</button>
+                                </div>
+                                <div class="qr-box">
+                                    <div class="qr-frame"><img id="qr-exp-{{ forloop.counter }}" width="136" height="136" alt="QR"></div>
+                                    <span class="qr-caption">Scan QR to Pay USDT</span>
                                 </div>
                             </div>
                             {% endfor %}
                         {% elif usdt_wallets %}
                             {% for wallet in usdt_wallets %}
                             <div class="card-ui">
-                                <div class="detail-field-label">Número do Express</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="exp-fb-num-{{ forloop.counter }}">{{ wallet.IBAN }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('exp-fb-num-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Nome do Titular</div>
+                                <div class="detail-field-label">Deposit Channel Name</div>
                                 <div class="copy-panel">
                                     <span class="copy-text" id="exp-fb-tit-{{ forloop.counter }}">{{ wallet.account_holder_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('exp-fb-tit-{{ forloop.counter }}', this)">COPIAR</button>
+                                    <button type="button" class="btn-copy" onclick="copyData('exp-fb-tit-{{ forloop.counter }}', this, 'qr-fb-{{ forloop.counter }}')">COPY</button>
+                                </div>
+                                <div class="detail-field-label">Deposit Channel Code</div>
+                                <div class="copy-panel">
+                                    <span class="copy-text" id="exp-fb-num-{{ forloop.counter }}">{{ wallet.IBAN }}</span>
+                                    <button type="button" class="btn-copy" onclick="copyData('exp-fb-num-{{ forloop.counter }}', this, 'qr-fb-{{ forloop.counter }}')">COPY</button>
+                                </div>
+                                <div class="qr-box">
+                                    <div class="qr-frame"><img id="qr-fb-{{ forloop.counter }}" width="136" height="136" alt="QR"></div>
+                                    <span class="qr-caption">Scan QR to Pay USDT</span>
                                 </div>
                             </div>
                             {% endfor %}
                         {% endif %}
                     </div>
-
-                    <!-- DETALHES 2: PAGAMENTO POR ENTIDADE -->
-                    <div id="entidade-details" class="payment-details">
-                        {% if entity_payments %}
-                            {% for ent in entity_payments %}
-                            <div class="card-ui">
-                                <div class="detail-field-label">Entidade</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="ent-cod-{{ forloop.counter }}">{{ ent.entity_code|default:ent.bank_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('ent-cod-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Número de Referência</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="ent-ref-{{ forloop.counter }}">{{ ent.reference_number|default:ent.IBAN }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('ent-ref-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Nome</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="ent-nom-{{ forloop.counter }}">{{ ent.account_holder_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('ent-nom-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                            </div>
-                            {% endfor %}
-                        {% elif usdt_wallets %}
-                            {% for wallet in usdt_wallets %}
-                            <div class="card-ui">
-                                <div class="detail-field-label">Entidade</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="ent-fb-cod-{{ forloop.counter }}">{{ wallet.bank_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('ent-fb-cod-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Número de Referência</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="ent-fb-ref-{{ forloop.counter }}">{{ wallet.IBAN }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('ent-fb-ref-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Nome</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="ent-fb-nom-{{ forloop.counter }}">{{ wallet.account_holder_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('ent-fb-nom-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                            </div>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-
-                    <!-- DETALHES 3: PAGAMENTO POR IBAN -->
-                    <div id="iban-details" class="payment-details">
-                        {% if iban_accounts %}
-                            {% for bank in iban_accounts %}
-                            <div class="card-ui">
-                                <div class="detail-field-label">Nome do Banco</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="iban-bank-{{ forloop.counter }}">{{ bank.bank_name|default:"Banco" }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('iban-bank-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Titular da Conta</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="iban-holder-{{ forloop.counter }}">{{ bank.account_holder_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('iban-holder-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">IBAN</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="iban-num-{{ forloop.counter }}">{{ bank.IBAN }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('iban-num-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                            </div>
-                            {% endfor %}
-                        {% elif pix_accounts %}
-                            {% for bank in pix_accounts %}
-                            <div class="card-ui">
-                                <div class="detail-field-label">Nome do Banco</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="iban-fb-bank-{{ forloop.counter }}">{{ bank.bank_name|default:"Banco" }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('iban-fb-bank-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">Titular da Conta</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="iban-fb-holder-{{ forloop.counter }}">{{ bank.account_holder_name }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('iban-fb-holder-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                                <div class="detail-field-label">IBAN</div>
-                                <div class="copy-panel">
-                                    <span class="copy-text" id="iban-fb-num-{{ forloop.counter }}">{{ bank.IBAN }}</span>
-                                    <button type="button" class="btn-copy" onclick="copyData('iban-fb-num-{{ forloop.counter }}', this)">COPIAR</button>
-                                </div>
-                            </div>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-
-                    <button type="button" class="btn-glow" id="go-to-3" disabled>Já fiz o pagamento</button>
+                    <button type="button" class="btn-glow" id="go-to-3" style="background: linear-gradient(135deg, #10b981, #059669);">Payment Done</button>
                 </div>
 
-                <!-- ETAPA 3: CONFIRMAÇÃO -->
                 <div id="step-3" style="display: none;">
-                    <div class="card-ui" style="border-color: var(--solar-gold);">
+                    <div class="timer-banner">
+                        <div class="status-pill status-pending"><i class="fas fa-clock"></i> Awaiting Django Approval</div>
+                        <div class="timer-clock" id="step3-countdown">15:00</div>
+                    </div>
+                    <div class="card-ui" style="border-color: var(--oil-gold);">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span class="balance-label">Total a Depositar:</span>
-                            <span style="color: #fff; font-size: 20px; font-weight: 900;" id="conf-kz">0 Kz</span>
+                            <span class="balance-label">Total Deposit:</span>
+                            <span style="color: #fff; font-size: 20px; font-weight: 900;" id="conf-usd">$0.00 USDT</span>
                         </div>
                     </div>
-
                     <div class="card-ui">
-                        <label class="input-label">Anexar Comprovativo Digital</label>
-                        <div class="upload-box" onclick="document.getElementById('proof-file').click()" style="cursor:pointer;">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <div id="file-name" style="font-size: 13px; color: var(--text-dim); font-weight: 600;">Carregar imagem do recibo</div>
-                            <input type="file" name="proof_of_payment" id="proof-file" hidden accept="image/*" required>
-                        </div>
-
-                        <label class="input-label" style="margin-top: 18px;">Nome do Titular da Conta de Origem</label>
+                        <label class="input-label" for="payer-name-input">Sender Reference / Account Name</label>
                         <div class="amount-input-wrapper">
-                            <input type="text" name="payer_name" placeholder="Nome de quem enviou" required style="font-size: 15px; font-weight:600;">
+                            <input type="text" id="payer-name-input" name="payer_name" placeholder="Enter sender name or TxID" required style="font-size: 15px; font-weight:600;">
                         </div>
                     </div>
-
-                    <button type="submit" class="btn-glow" style="background: linear-gradient(90deg, #10b981, #059669); color: #fff;">
-                        Confirmar Depósito
-                    </button>
+                    <div class="card-ui">
+                        <label class="input-label" for="proof-input">Payment Proof (Optional)</label>
+                        <input type="file" id="proof-input" name="proof_of_payment" accept="image/*" style="color:#fff; font-size:12px;">
+                    </div>
+                    <button type="submit" id="submit-deposit-btn" class="btn-glow" style="background: linear-gradient(135deg, #10b981, #059669);">Confirm USDT Deposit</button>
                 </div>
             </form>
         {% endif %}
@@ -558,81 +461,105 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const kzInput = document.getElementById('kz-input');
-        const next1 = document.getElementById('go-to-2');
+    let countdownInterval = null;
+    let currentDepositLang = localStorage.getItem("oilDepositLang") || "en";
 
-        if (kzInput && next1) {
-            kzInput.addEventListener('input', () => {
-                const val = parseFloat(kzInput.value) || 0;
-                document.getElementById('final_amount_kz').value = val;
+    function toggleDepositLang() {
+        currentDepositLang = currentDepositLang === "en" ? "ar" : "en";
+        localStorage.setItem("oilDepositLang", currentDepositLang);
+        const isAr = currentDepositLang === "ar";
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+        document.getElementById("depositShell").setAttribute("dir", isAr ? "rtl" : "ltr");
+        document.getElementById("deposit-lang-label").innerText = isAr ? "EN" : "AR";
+    }
+
+    function setQrImage(img, rawCode) {
+        if (!img || !rawCode) return;
+        img.src = "https://api.qrserver.com/v1/create-qr-code/?size=136x136&margin=4&data=" + encodeURIComponent(rawCode);
+    }
+
+    function renderChannelQRCodes() {
+        document.querySelectorAll('[id^="exp-num-"], [id^="exp-fb-num-"]').forEach(codeEl => {
+            const suffix = codeEl.id.replace(/^exp-(fb-)?num-/, "");
+            const prefix = codeEl.id.startsWith("exp-fb-") ? "qr-fb-" : "qr-exp-";
+            setQrImage(document.getElementById(prefix + suffix), (codeEl.innerText || "").trim());
+        });
+    }
+
+    function startCountdown(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const endTime = Date.now() + 15 * 60 * 1000;
+        clearInterval(countdownInterval);
+        const tick = () => {
+            const sec = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+            el.innerText = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+        };
+        tick();
+        countdownInterval = setInterval(tick, 1000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        renderChannelQRCodes();
+        if (document.querySelector(".prosperity-msg")) {
+            startCountdown("approval-countdown");
+            return;
+        }
+        const form = document.getElementById("deposit-form");
+        const usdInput = document.getElementById("usd-input");
+        const finalInput = document.getElementById("final_amount_usd");
+        const next1 = document.getElementById("go-to-2");
+
+        if (usdInput && next1 && finalInput) {
+            usdInput.addEventListener("input", () => {
+                const val = parseFloat(usdInput.value) || 0;
+                finalInput.value = val > 0 ? val : "";
                 next1.disabled = val <= 0;
             });
         }
-
-        document.querySelectorAll('.val-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                kzInput.value = btn.dataset.val;
-                kzInput.dispatchEvent(new Event('input'));
-                document.querySelectorAll('.val-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+        document.querySelectorAll(".val-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                usdInput.value = btn.dataset.val;
+                usdInput.dispatchEvent(new Event("input"));
+                document.querySelectorAll(".val-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
             });
         });
-
-        document.querySelectorAll('.method-card').forEach(card => {
-            card.addEventListener('click', () => {
-                document.querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
-                card.classList.add('active');
-
-                const method = card.dataset.method;
-                document.getElementById('id_payment_method').value = method;
-
-                document.querySelectorAll('.payment-details').forEach(d => d.style.display = 'none');
-                const targetDetail = document.getElementById(`${method}-details`);
-                if (targetDetail) targetDetail.style.display = 'block';
-
-                document.getElementById('go-to-3').disabled = false;
-            });
-        });
-
-        const go2 = document.getElementById('go-to-2');
-        if (go2) go2.onclick = () => switchStep(2);
-
-        const go3 = document.getElementById('go-to-3');
-        if (go3) go3.onclick = () => {
-            const valInput = parseFloat(kzInput.value) || 0;
-            document.getElementById('conf-kz').innerText = valInput.toLocaleString('pt-BR') + " Kz";
+        document.getElementById("go-to-2")?.addEventListener("click", () => switchStep(2));
+        document.getElementById("go-to-3")?.addEventListener("click", () => {
+            const val = parseFloat(usdInput.value) || 0;
+            if (val <= 0) return switchStep(1);
+            finalInput.value = val;
+            document.getElementById("conf-usd").innerText = "$" + val.toFixed(2) + " USDT";
             switchStep(3);
-        };
+            startCountdown("step3-countdown");
+        });
+        form?.addEventListener("submit", (e) => {
+            const val = parseFloat(usdInput.value) || 0;
+            if (val <= 0) { e.preventDefault(); return switchStep(1); }
+            finalInput.value = val;
+            document.getElementById("submit-deposit-btn").disabled = true;
+        });
 
         function switchStep(n) {
-            document.querySelectorAll('[id^="step-"]').forEach(s => s.style.display = 'none');
-            document.getElementById(`step-${n}`).style.display = 'block';
-            document.querySelectorAll('.step-item').forEach((it, idx) => {
-                it.classList.toggle('active', idx < n);
+            ["step-1", "step-2", "step-3"].forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (i + 1 === n) ? "block" : "none";
+                document.getElementById(`step-i-${i + 1}`)?.classList.toggle("active", i < n);
             });
-            window.scrollTo(0, 0);
-        }
-
-        const proofFile = document.getElementById('proof-file');
-        if (proofFile) {
-            proofFile.onchange = function () {
-                if (this.files[0]) {
-                    document.getElementById('file-name').innerHTML = "<span style='color:#10b981;'>✅ " + this.files[0].name + "</span>";
-                }
-            };
+            window.scrollTo({ top: 0, behavior: "instant" });
         }
     });
 
-    function copyData(id, btn) {
-        const textElement = document.getElementById(id);
-        const text = (textElement.innerText || textElement.textContent).trim();
-        navigator.clipboard.writeText(text).then(() => {
-            if (btn) {
-                const prev = btn.innerText;
-                btn.innerText = "COPIADO";
-                setTimeout(() => { btn.innerText = prev; }, 1400);
-            }
+    function copyData(id, btn, qrId) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const text = (el.innerText || "").trim();
+        if (qrId && id.includes("-num-")) setQrImage(document.getElementById(qrId), text);
+        navigator.clipboard?.writeText(text).then(() => {
+            const prev = btn.innerText;
+            btn.innerText = "COPIED";
+            setTimeout(() => btn.innerText = prev, 1400);
         });
     }
 </script>

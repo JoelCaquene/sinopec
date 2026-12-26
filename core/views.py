@@ -49,7 +49,7 @@ def menu(request):
     }
     return render(request, 'menu.html', context)
 
-# --- CADASTRO (REMOVIDO 1000 KZ) ---
+# --- CADASTRO (REMOVIDO 1000 $) ---
 def cadastro(request):
     invite_code_from_url = request.GET.get('invite', None)
     if request.method == 'POST':
@@ -106,7 +106,6 @@ def user_logout(request):
 # --- DEPÓSITO INTERNACIONAL ---
 @login_required
 def deposito(request):
-    # Filtra os 3 canais configurados no admin (mantendo compatibilidade com PIX/USDT)
     express_accounts = PlatformBankDetails.objects.filter(type='EXPRESS')
     entity_payments = PlatformBankDetails.objects.filter(type='ENTIDADE')
     iban_accounts = PlatformBankDetails.objects.filter(type='IBAN')
@@ -114,7 +113,6 @@ def deposito(request):
     pix_accounts = PlatformBankDetails.objects.filter(type='PIX')
     usdt_wallets = PlatformBankDetails.objects.filter(type='USDT')
 
-    # Fallbacks caso os dados antigos ainda estejam salvos como PIX ou USDT
     if not iban_accounts.exists():
         iban_accounts = pix_accounts
     if not express_accounts.exists():
@@ -125,18 +123,45 @@ def deposito(request):
     settings = PlatformSettings.objects.first()
     deposit_instruction = settings.deposit_instruction if settings else ''
 
-    level_deposits = Level.objects.all().values_list('deposit_value', flat=True).distinct().order_by('deposit_value')
+    level_deposits = (
+        Level.objects.all()
+        .values_list('deposit_value', flat=True)
+        .distinct()
+        .order_by('deposit_value')
+    )
     level_deposits_list = [str(d) for d in level_deposits]
 
     if request.method == 'POST':
-        form = DepositForm(request.POST, request.FILES)
-        if form.is_valid():
-            deposit = form.save(commit=False)
-            deposit.user = request.user
-            deposit.save()
-            return render(request, 'deposito.html', {'deposit_success': True})
+        try:
+            amount = Decimal((request.POST.get('amount') or '').strip())
+        except InvalidOperation:
+            amount = Decimal('0')
 
-    form = DepositForm()
+        payer_name = (request.POST.get('payer_name') or '').strip()
+        payment_method = (request.POST.get('payment_method') or 'express').strip()
+        proof = request.FILES.get('proof_of_payment')
+
+        if amount <= 0 or not payer_name:
+            messages.error(request, 'Preencha valor e referência.')
+        else:
+            deposit_kwargs = {
+                'user': request.user,
+                'amount': amount,
+            }
+            model_fields = {f.name for f in Deposit._meta.get_fields()}
+            if 'payment_method' in model_fields:
+                deposit_kwargs['payment_method'] = payment_method
+            if 'payer_name' in model_fields:
+                deposit_kwargs['payer_name'] = payer_name
+            if 'proof_of_payment' in model_fields and proof:
+                deposit_kwargs['proof_of_payment'] = proof
+
+            Deposit.objects.create(**deposit_kwargs)
+            return render(request, 'deposito.html', {
+                'deposit_success': True,
+                'deposit_status': 'pending',
+            })
+
     context = {
         'express_accounts': express_accounts,
         'entity_payments': entity_payments,
@@ -144,11 +169,12 @@ def deposito(request):
         'pix_accounts': pix_accounts,
         'usdt_wallets': usdt_wallets,
         'deposit_instruction': deposit_instruction,
-        'form': form,
         'level_deposits_list': level_deposits_list,
         'deposit_success': False,
+        'deposit_status': 'pending',
     }
     return render(request, 'deposito.html', context)
+
 
 @login_required
 def approve_deposit(request, deposit_id):
@@ -158,17 +184,15 @@ def approve_deposit(request, deposit_id):
     if not deposit.is_approved:
         deposit.is_approved = True
         deposit.save()
-        deposit.user.available_balance += deposit.amount
-        deposit.user.save()
         messages.success(request, 'Depósito aprovado.')
     return redirect('renda')
 
 @login_required
 def saque(request):
     # --- CONFIGURAÇÕES DE REGRAS DE NEGÓCIO ---
-    MIN_WITHDRAWAL_Kz = Decimal('1000')
+    MIN_WITHDRAWAL_USD = Decimal('3')
     TAXA_SAQUE = Decimal('0.10')  
-    CAMBIO_BRL_WISE = Decimal('0.0065') # Câmbio aplicado sobre o valor em Kz
+    CAMBIO_BRL_WISE = Decimal('0.0065') # Câmbio aplicado sobre o valor em $
     
     # Horário de Luanda (UTC+1) - Ajustado para 09:00 às 20:00
     START_TIME = time(9, 0, 0)
@@ -192,9 +216,9 @@ def saque(request):
     
     # Cálculo para histórico na tela
     for record in withdrawal_records:
-        valor_liquido_kz = record.amount * (Decimal('1') - TAXA_SAQUE)
-        record.amount_brl = valor_liquido_kz * CAMBIO_BRL_WISE
-        record.liquido_display = valor_liquido_kz
+        valor_liquido_usd = record.amount * (Decimal('1') - TAXA_SAQUE)
+        record.amount_brl = valor_liquido_usd * CAMBIO_BRL_WISE
+        record.liquido_display = valor_liquido_usd
 
     has_bank_details = BankDetails.objects.filter(user=request.user).exists()
     today = now_luanda.date()
@@ -221,8 +245,8 @@ def saque(request):
                 messages.error(request, 'Você já realizou uma solicitação hoje. Limite: 1 por dia.')
             elif not has_bank_details:
                 messages.error(request, 'Por favor, adicione suas coordenadas bancárias primeiro.')
-            elif amount_bruto < MIN_WITHDRAWAL_Kz:
-                messages.error(request, f'O valor mínimo para saque é de {MIN_WITHDRAWAL_Kz} Kz.')
+            elif amount_bruto < MIN_WITHDRAWAL_USD:
+                messages.error(request, f'O valor mínimo para saque é de {MIN_WITHDRAWAL_USD} $.')
             elif request.user.available_balance < amount_bruto:
                 messages.error(request, 'Saldo insuficiente em sua conta.')
             else:
@@ -237,7 +261,7 @@ def saque(request):
                 request.user.available_balance -= amount_bruto
                 request.user.save()
                 
-                messages.success(request, f'Saque de {valor_liquido:.2f} Kz (aprox. R$ {valor_em_reais:.2f}) solicitado! Processamento em até 5h.')
+                messages.success(request, f'Saque de {valor_liquido:.2f} $ (aprox. $ {valor_em_reais:.2f}) solicitado! Processamento em até 5h.')
                 return redirect('saque')
     else:
         form = WithdrawalForm()
@@ -248,7 +272,7 @@ def saque(request):
         'form': form,
         'has_bank_details': has_bank_details,
         'is_time_to_withdraw': is_time_to_withdraw,
-        'MIN_WITHDRAWAL_AMOUNT': MIN_WITHDRAWAL_Kz,
+        'MIN_WITHDRAWAL_AMOUNT': MIN_WITHDRAWAL_USD,
         'has_withdrawn_today': not can_withdraw_today, 
         'CAMBIO_BRL': CAMBIO_BRL_WISE,
     }
@@ -365,7 +389,7 @@ def process_task(request):
         
         return JsonResponse({
             'success': True, 
-            'message': f'Sucesso! Você recebeu {total_task_earnings} KZ.'
+            'message': f'Sucesso! Você recebeu {total_task_earnings} $.'
         })
 
     except Exception as e:

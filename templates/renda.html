@@ -1,84 +1,183 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Finanças | energie_ss GLOBAL{% endblock %}
+{% block title %}Finance Desk | Sinopec Global{% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-    body { 
-        background: #ffffff !important; /* Fundo branco */
-        margin: 0; 
+    :root {
+        --oil-dark: #06090e;
+        --oil-panel: rgba(13, 21, 31, 0.92);
+        --oil-amber: #f59e0b;
+        --oil-gold: #fbbf24;
+        --oil-emerald: #10b981;
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --border-oil: rgba(245, 158, 11, 0.34);
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+    }
+
+    body {
+        background: var(--oil-dark) !important;
+        color: var(--text-light);
+        margin: 0;
         padding: 0;
-        overflow-x: hidden; /* Remove rolagem horizontal e evita o balanço da tela */
+        font-family: 'Montserrat', sans-serif;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    body.rtl-mode {
+        font-family: 'Cairo', 'Montserrat', sans-serif;
     }
 
     .finance-wrapper {
-        min-height: 100vh;
+        min-height: 100dvh;
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        background: #ffffff; /* Fundo branco do arquivo */
-        box-sizing: border-box;
-        overflow-x: hidden;
+        overflow-x: clip;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 46%),
+            linear-gradient(180deg, rgba(6, 9, 14, 0.82) 0%, rgba(6, 9, 14, 0.95) 55%, rgba(4, 7, 11, 0.99) 100%),
+            url("https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1080&q=80") center / cover no-repeat;
     }
 
-    /* HEADER TOTALMENTE LIMPO */
-    .finance-header { 
+    /* HEADER */
+    .finance-header {
         width: 100%;
         max-width: 500px;
-        padding: 20px;
-        display: flex; 
-        align-items: center; 
-        justify-content: flex-start; /* Alinha a seta à esquerda sem títulos */
-        box-sizing: border-box;
+        padding: 18px 14px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
     }
 
-    /* SETA DE VOLTAR CORRIGIDA (FINA, ELEGANTE E COM SVG NATIVO) */
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
     .back-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        text-decoration: none; 
-        color: rgba(0, 0, 0, 0.8);
+        text-decoration: none;
+        color: var(--oil-gold);
         width: 40px;
         height: 40px;
-        transition: transform 0.2s, color 0.2s;
+        border-radius: 12px 4px 12px 4px;
+        background: var(--oil-panel);
+        border: 1px solid var(--border-oil);
+        flex-shrink: 0;
+        transition: transform 0.2s ease, background 0.2s ease;
     }
     .back-btn svg {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
         fill: none;
         stroke: currentColor;
-        stroke-width: 2;
+        stroke-width: 2.2;
         stroke-linecap: round;
         stroke-linejoin: round;
     }
-    .back-btn:active { 
-        transform: scale(0.9); 
-        color: #007AFF;
+    .back-btn:active {
+        transform: scale(0.92);
     }
 
-    /* GRADE DE IMAGENS COMPACTA E MISTA */
+    .header-title-wrap {
+        min-width: 0;
+    }
+    .eyebrow {
+        display: block;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        color: var(--oil-amber);
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .finance-header h1 {
+        margin: 2px 0 0;
+        font-size: clamp(16px, 4.4vw, 18.5px);
+        font-weight: 900;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .lang-select {
+        border: 1px solid var(--border-oil);
+        background: var(--oil-panel);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 800;
+        color: #ffffff;
+        outline: none;
+        cursor: pointer;
+        font-family: inherit;
+        flex-shrink: 0;
+    }
+    .lang-select option {
+        background: #0d151f;
+        color: #ffffff;
+    }
+
+    /* COMPACT OIL & GAS FINANCE GALLERY */
     .images-container {
         width: 100%;
-        max-width: 500px; /* Mantém o padrão estrito de ecrãs mobile */
+        max-width: 500px;
         display: flex;
         flex-direction: column;
-        gap: 0; /* Cola as imagens uma na outra eliminando separações */
-        padding: 0 10px 40px 10px; /* Espaçamento sutil apenas nas laterais e fundo */
-        background: #ffffff;
-        box-sizing: border-box;
+        gap: 0;
+        padding: 6px 14px 44px;
+        overflow: hidden;
     }
 
-    /* CONTROLE EXCLUSIVO DE QUALIDADE DAS IMAGENS */
+    .finance-plate {
+        width: 100%;
+        background: var(--oil-panel);
+        border: 1px solid var(--border-oil);
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+    .finance-plate:first-child {
+        border-radius: 20px 6px 0 0;
+    }
+    .finance-plate:last-child {
+        border-radius: 0 0 20px 6px;
+    }
+    .finance-plate + .finance-plate {
+        border-top: none;
+    }
+
     .mixed-image {
         width: 100%;
         height: auto;
         display: block;
-        object-fit: contain; /* Não recorta, não oculta e abre a imagem por completo */
-        image-rendering: -webkit-optimize-contrast; /* Otimiza a nitidez em ecrãs Mobile */
-        background: #ffffff;
+        object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
+        background: #0a1018;
         margin: 0;
         padding: 0;
     }
@@ -86,18 +185,75 @@
 
 <div class="finance-wrapper">
     <header class="finance-header">
-        <a href="{% url 'menu' %}" class="back-btn">
-            <svg viewBox="0 0 24 24">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-        </a>
+        <div class="header-left">
+            <a href="{% url 'menu' %}" id="backBtn" class="back-btn" aria-label="Back to menu">
+                <svg viewBox="0 0 24 24">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+            <div class="header-title-wrap">
+                <span class="eyebrow">SINOPEC • USDT TREASURY</span>
+                <h1 data-i18n="page_heading">Oil & Gas Finance</h1>
+            </div>
+        </div>
+
+        <select id="jsLangSelect" class="lang-select" aria-label="Language">
+            <option value="en" selected>EN</option>
+            <option value="ar">AR</option>
+        </select>
     </header>
 
     <div class="images-container">
-        <img src="{% static 'images/finance_1.png' %}" alt="Image 1" class="mixed-image">
-        <img src="{% static 'images/finance_2.png' %}" alt="Image 2" class="mixed-image">
-        <img src="{% static 'images/finance_3.png' %}" alt="Image 3" class="mixed-image">
+        <div class="finance-plate">
+            <img src="{% static 'images/finance_1.png' %}" alt="Crude & LNG Treasury Overview" class="mixed-image">
+        </div>
+        <div class="finance-plate">
+            <img src="{% static 'images/finance_2.png' %}" alt="Refinery Settlement Breakdown" class="mixed-image">
+        </div>
+        <div class="finance-plate">
+            <img src="{% static 'images/finance_3.png' %}" alt="Global Energy Reserve Report" class="mixed-image">
+        </div>
     </div>
 </div>
+
+<script>
+    const I18N = {
+        en: {
+            page_title: "Finance Desk | Sinopec Global",
+            page_heading: "Oil & Gas Finance",
+            back_aria: "Back to menu"
+        },
+        ar: {
+            page_title: "المالية | سينوبك العالمية",
+            page_heading: "مالية النفط والغاز",
+            back_aria: "العودة إلى القائمة"
+        }
+    };
+
+    function applyLanguage(lang) {
+        const selected = I18N[lang] ? lang : "en";
+        const dict = I18N[selected];
+        const isArabic = selected === "ar";
+
+        document.documentElement.lang = selected;
+        document.documentElement.dir = isArabic ? "rtl" : "ltr";
+        document.body.classList.toggle("rtl-mode", isArabic);
+        document.title = dict.page_title;
+
+        const backBtn = document.getElementById("backBtn");
+        if (backBtn) backBtn.setAttribute("aria-label", dict.back_aria);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (dict[key]) el.textContent = dict[key];
+        });
+    }
+
+    document.getElementById("jsLangSelect").addEventListener("change", function () {
+        applyLanguage(this.value);
+    });
+
+    applyLanguage("en");
+</script>
 {% endblock %}

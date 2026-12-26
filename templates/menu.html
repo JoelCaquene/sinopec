@@ -1,28 +1,40 @@
+
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}ENERGIE SS | Energia e Inovação{% endblock %}
+{% block title %}SINOPEC | Oil & Gas Operations{% endblock %}
 
 {% block content %}
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style>
 :root {
-    --blue:#087ed0;
-    --dark:#092c50;
-    --muted:#668099;
+    --navy:#071624;
+    --navy2:#0c2438;
+    --navy3:#18374f;
+    --gold:#d9a441;
+    --gold2:#f2c66d;
     --white:#fff;
+    --muted:#91a5b5;
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box;}
+
+html {scroll-behavior:smooth;}
 
 body {
     margin:0;
-    font-family:'Manrope',sans-serif!important;
-    color:var(--dark);
-    background:linear-gradient(140deg,#e5f3ff,#f9fcff 50%,#d7eaff)!important;
+    font-family:'Montserrat',sans-serif!important;
+    background:#071624!important;
+    color:#fff;
     overflow-x:hidden;
+}
+
+body.arabic {
+    font-family:'Noto Sans Arabic',sans-serif!important;
 }
 
 .app-light-bg {
@@ -30,63 +42,148 @@ body {
     inset:0;
     z-index:-2;
     background:
-      radial-gradient(circle at 10% 5%,#fff,transparent 35%),
-      radial-gradient(circle at 90% 40%,#b9ddff66,transparent 40%),
-      linear-gradient(140deg,#e1f0ff,#f9fcff,#d6eaff);
+      radial-gradient(ellipse at 15% 5%,#183750,transparent 42%),
+      radial-gradient(ellipse at 90% 60%,#172d3e,transparent 45%),
+      linear-gradient(145deg,#071624,#0a1e2e 55%,#071624);
 }
 
-/* CABEÇALHO */
+/* HEADER */
 
 .stats-top-bar {
     position:fixed;
     top:0;
     left:0;
     width:100%;
-    height:60px;
-    padding:0 16px;
+    height:66px;
+    padding:0 17px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    background:#ffffffed;
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid #d9e9f7;
-    box-shadow:0 5px 20px #164b7510;
+    background:#071624f5;
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid #d9a44155;
+    box-shadow:0 8px 30px #0005;
     z-index:1000;
 }
 
-.app-logo-mini {
-    height:40px;
-    max-width:130px;
-    object-fit:contain;
+.top-bar-brand {
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.brand-name {
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:3px;
+    color:#fff;
+}
+
+.brand-name span {
+    color:var(--gold2);
+}
+
+.brand-caption {
+    color:var(--gold2);
+    font-size:8px;
+    letter-spacing:2px;
+    font-weight:900;
 }
 
 .lang-picker {
-    padding:7px 15px;
-    border:1px solid #d6e6f5;
-    border-radius:20px;
-    background:white;
-    color:var(--dark);
-    font-weight:700;
+    padding:10px 13px;
+    border:1px solid #d9a44175;
+    border-radius:10px;
+    background:#10283c;
+    color:var(--gold2);
+    font-weight:900;
+    font-size:11px;
+    outline:none;
+    cursor:pointer;
+    min-width:98px;
 }
 
 .main-scroll-container {
-    margin-top:60px;
-    height:calc(100vh - 120px);
+    margin-top:66px;
+    height:calc(100vh - 131px);
     width:100%;
     overflow-y:auto;
     overflow-x:hidden;
+    scrollbar-width:thin;
+    scrollbar-color:#d9a441 #071624;
 }
 
-/* IMAGEM PRINCIPAL ÚNICA */
+/* LOADING */
+
+.page-loader {
+    position:fixed;
+    inset:0;
+    z-index:6000;
+    background:#071624;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:opacity .5s ease,visibility .5s ease;
+}
+
+.page-loader.hidden {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.loader-logo {
+    font-size:29px;
+    font-weight:900;
+    letter-spacing:5px;
+    color:white;
+}
+
+.loader-logo span {color:var(--gold);}
+
+.loader-line {
+    width:145px;
+    height:3px;
+    margin-top:24px;
+    background:#263b4c;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.loader-line:after {
+    content:"";
+    display:block;
+    height:100%;
+    width:45%;
+    background:var(--gold);
+    animation:loadingMove 1.1s infinite ease-in-out;
+}
+
+.loader-caption {
+    color:#8298a9;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-top:16px;
+}
+
+@keyframes loadingMove {
+    from {transform:translateX(-110%);}
+    to {transform:translateX(240%);}
+}
+
+/* HERO */
 
 .hero-image-container {
-    margin:0 15px;
-    height:clamp(175px,42vw,285px);
-    border-radius:22px;
+    margin:17px 15px 0;
+    height:clamp(190px,43vw,330px);
+    border-radius:17px;
     overflow:hidden;
     position:relative;
-    background:linear-gradient(135deg,#d7eaff,#eef7ff);
-    box-shadow:0 15px 35px #164b7525;
+    background:#10283c;
+    border:1px solid #d9a44155;
+    box-shadow:0 18px 45px #0006;
     cursor:zoom-in;
 }
 
@@ -95,23 +192,53 @@ body {
     width:100%;
     height:100%;
     object-fit:cover;
-    transition:transform .5s ease;
+    transition:transform .7s ease;
 }
 
 .hero-image-container:hover img {
-    transform:scale(1.025);
+    transform:scale(1.04);
 }
 
 .hero-image-container:after {
     content:"";
     position:absolute;
     inset:0;
-    border:1px solid #ffffff55;
-    border-radius:22px;
+    background:linear-gradient(90deg,#061522df 0%,#06152265 55%,transparent 100%);
     pointer-events:none;
 }
 
-/* VISUALIZADOR DA IMAGEM */
+.hero-overlay-text {
+    position:absolute;
+    z-index:2;
+    left:23px;
+    bottom:24px;
+    max-width:75%;
+    pointer-events:none;
+}
+
+.hero-kicker {
+    color:var(--gold2);
+    font-size:9px;
+    letter-spacing:3px;
+    font-weight:900;
+}
+
+.hero-overlay-text h1 {
+    font-size:clamp(20px,4vw,35px);
+    font-weight:900;
+    line-height:1.2;
+    margin:9px 0;
+    color:white;
+}
+
+.hero-overlay-text p {
+    color:#d4dce2;
+    font-size:10px;
+    line-height:1.6;
+    margin:0;
+}
+
+/* IMAGE VIEWER */
 
 .image-viewer {
     position:fixed;
@@ -121,7 +248,7 @@ body {
     align-items:center;
     justify-content:center;
     padding:22px;
-    background:#04182def;
+    background:#020a12f2;
     backdrop-filter:blur(12px);
 }
 
@@ -137,8 +264,8 @@ body {
     width:auto;
     height:auto;
     object-fit:contain;
-    border-radius:16px;
-    box-shadow:0 25px 80px #0008;
+    border-radius:12px;
+    border:1px solid #d9a44166;
 }
 
 .image-viewer-close {
@@ -147,138 +274,174 @@ body {
     right:18px;
     width:44px;
     height:44px;
-    border:1px solid #ffffff55;
-    border-radius:50%;
-    background:#ffffff20;
+    border:1px solid #d9a44188;
+    border-radius:10px;
+    background:#10283c;
     color:white;
     font-size:27px;
-    line-height:1;
     cursor:pointer;
-    display:grid;
-    place-items:center;
 }
 
-/* BOTÕES SUPERIORES */
+/* FOUR BUTTONS PER ROW */
 
 .action-grid {
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-    padding:20px 15px 25px;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:11px;
+    padding:23px 15px 24px;
 }
 
 .card-link {
     text-decoration:none;
-    color:var(--dark);
+    color:white;
     text-align:center;
+    min-width:0;
 }
 
 .icon-box {
-    width:52px;
-    height:52px;
-    margin:auto auto 7px;
-    border-radius:18px;
+    width:100%;
+    max-width:75px;
+    height:65px;
+    margin:0 auto 9px;
+    border-radius:13px;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:21px;
-    background:linear-gradient(145deg,#fff,#eaf5ff);
-    box-shadow:0 8px 20px #164b7518;
-    border:1px solid white;
-    transition:.2s;
+    font-size:22px;
+    background:linear-gradient(145deg,#18374f,#0d2234);
+    border:1px solid #34516a;
+    box-shadow:0 7px 20px #0004;
+    transition:all .25s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.icon-box:before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:2px;
+    background:var(--gold);
+}
+
+.card-link:hover .icon-box {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+    background:linear-gradient(145deg,#25435a,#102a40);
 }
 
 .card-link:active .icon-box {
-    transform:scale(.91);
+    transform:scale(.94);
 }
 
-.i-blue {color:#087ed0;}
-.i-green {color:#0b9a86;}
-.i-purple {color:#6856d9;}
-.i-orange {color:#e18b28;}
+.i-blue {color:#6db9ed;}
+.i-green {color:#65cba9;}
+.i-purple {color:#b19bff;}
+.i-orange {color:#e6b45d;}
 
 .card-link span {
     display:block;
-    font-size:11px;
+    font-size:10px;
     font-weight:800;
-    color:#254968;
+    color:#d9e3ea;
+    line-height:1.5;
 }
 
-/* SECÇÕES */
+/* SECTIONS */
 
 .energy-section,.industry-section {
     max-width:1100px;
     margin:auto;
-    padding:22px 16px 10px;
+    padding:20px 16px 10px;
+}
+
+.section-kicker {
+    color:var(--gold);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:3px;
+    margin-bottom:9px;
 }
 
 .energy-section-title {
-    font-size:21px;
-    font-weight:800;
-    color:#102f50;
-    margin:7px 0;
+    font-size:clamp(19px,3vw,25px);
+    font-weight:900;
+    color:#fff;
+    margin:7px 0 10px;
 }
 
 .energy-lead {
-    font-size:12px;
-    line-height:1.75;
-    color:var(--muted);
-    margin-bottom:17px;
+    font-size:11px;
+    line-height:1.8;
+    color:#a4b4c1;
+    margin-bottom:19px;
 }
+
+/* PETROLEUM CARDS */
 
 .energy-cards {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
+    gap:13px;
 }
 
 .energy-card {
-    background:white;
-    border:1px solid #dceafa;
-    border-radius:17px;
+    background:linear-gradient(145deg,#142e43,#0d2132);
+    border:1px solid #29465c;
+    border-radius:13px;
     overflow:hidden;
-    box-shadow:0 8px 24px #164b7510;
+    box-shadow:0 8px 25px #0003;
+    transition:transform .25s,border-color .25s;
+}
+
+.energy-card:hover {
+    transform:translateY(-4px);
+    border-color:#d9a441;
 }
 
 .energy-card img {
     width:100%;
-    height:112px;
+    height:125px;
     object-fit:cover;
     display:block;
-    background:linear-gradient(135deg,#07518d,#8bc9f3);
+    background:#18374f;
 }
 
-.energy-card-body {padding:11px;}
+.energy-card-body {padding:13px;}
 
 .energy-tag {
-    color:var(--blue);
+    color:var(--gold2);
     font-size:8px;
-    font-weight:800;
-    letter-spacing:1px;
+    font-weight:900;
+    letter-spacing:1.5px;
 }
 
 .energy-card h3 {
-    font-size:13px;
-    margin:5px 0;
-    font-weight:800;
+    font-size:12px;
+    margin:7px 0;
+    font-weight:900;
+    color:white;
 }
 
 .energy-card p {
     font-size:10px;
-    line-height:1.6;
-    color:var(--muted);
+    line-height:1.7;
+    color:#9eafbd;
     margin:0;
 }
 
-/* INDUSTRIA */
+/* INDUSTRY BANNER */
 
 .industry-banner {
-    height:175px;
-    border-radius:18px;
+    height:190px;
+    border-radius:14px;
     overflow:hidden;
     position:relative;
-    margin:16px 0;
-    background:#07518d;
+    margin:17px 0;
+    background:#10283c;
+    border:1px solid #d9a44155;
 }
 
 .industry-banner img {
@@ -291,75 +454,84 @@ body {
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(90deg,#041d35c9,transparent);
+    background:linear-gradient(90deg,#061522e8,transparent);
 }
 
 .industry-banner>div {
     position:absolute;
-    left:17px;
-    bottom:18px;
+    left:18px;
+    bottom:20px;
     color:white;
     z-index:2;
+    max-width:80%;
 }
 
 .industry-banner h3 {
-    font-size:19px;
-    margin:6px 0;
-    font-weight:800;
+    font-size:clamp(17px,3vw,24px);
+    margin:7px 0;
+    font-weight:900;
 }
 
 .industry-banner span {
+    color:var(--gold2);
     font-size:9px;
-    letter-spacing:1.5px;
-    font-weight:800;
+    letter-spacing:2px;
+    font-weight:900;
 }
+
+/* INDUSTRY ITEMS */
 
 .industry-grid {
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
 }
 
 .industry-item {
     display:flex;
-    gap:10px;
-    padding:12px;
-    border-radius:14px;
-    background:#ffffffed;
-    border:1px solid #dceafa;
+    align-items:flex-start;
+    gap:11px;
+    padding:13px;
+    border-radius:12px;
+    background:#10283c;
+    border:1px solid #29465c;
+    min-width:0;
 }
 
 .industry-symbol {
-    width:32px;
-    height:32px;
+    width:36px;
+    height:36px;
     flex-shrink:0;
-    border-radius:10px;
+    border-radius:9px;
     display:grid;
     place-items:center;
-    background:#e8f4ff;
-    color:var(--blue);
+    background:#d9a44119;
+    color:var(--gold2);
+    border:1px solid #d9a44145;
+    font-size:15px;
 }
 
 .industry-item h3 {
-    font-size:11px;
-    margin:1px 0 4px;
+    font-size:10px;
+    margin:2px 0 5px;
+    color:white;
 }
 
 .industry-item p {
     font-size:9px;
-    color:var(--muted);
-    line-height:1.5;
+    color:#9eafbd;
+    line-height:1.6;
     margin:0;
 }
 
 .industry-disclaimer {
     font-size:9px;
-    line-height:1.6;
-    color:#8295a7;
-    margin:13px 2px;
+    line-height:1.7;
+    color:#71899b;
+    margin:15px 2px;
 }
 
-/* POP-UP */
+/* WELCOME POPUP */
 
 .modal-overlay {
     position:fixed;
@@ -368,118 +540,137 @@ body {
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:20px;
-    background:#052341aa;
-    backdrop-filter:blur(7px);
+    padding:16px;
+    background:#020b14d9;
+    backdrop-filter:blur(9px);
 }
 
 .welcome-card {
     width:100%;
-    max-width:360px;
-    max-height:75vh;
-    background:white;
-    border-radius:25px;
+    max-width:390px;
+    max-height:82vh;
+    background:#0c2133;
+    border:1px solid #d9a44166;
+    border-radius:17px;
     overflow:hidden;
     display:flex;
     flex-direction:column;
-    box-shadow:0 24px 70px #052b4e40;
+    box-shadow:0 25px 80px #0009;
     animation:popupScale .3s ease;
 }
 
 .welcome-header {
-    background:linear-gradient(125deg,#07518d,#078bdc,#65c4ff);
+    background:linear-gradient(120deg,#10283c,#1b4059);
     color:white;
     text-align:center;
-    padding:22px;
+    padding:23px;
+    border-bottom:2px solid var(--gold);
 }
 
 .welcome-header h3 {
     margin:0;
-    font-size:19px;
-    font-weight:800;
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:4px;
 }
 
 .welcome-header p {
-    margin:5px 0 0;
-    font-size:10px;
-    letter-spacing:1px;
+    color:var(--gold2);
+    margin:8px 0 0;
+    font-size:9px;
+    letter-spacing:2px;
+    font-weight:800;
 }
 
 .welcome-body {
-    padding:20px;
+    padding:18px;
     overflow-y:auto;
-    background:#f3f9ff;
+    background:#0c2133;
 }
 
 .info-list {
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:9px;
 }
 
 .info-item {
     display:flex;
     align-items:flex-start;
     gap:12px;
-    background:white;
+    background:#132e43;
     padding:12px;
-    border-radius:14px;
-    border:1px solid #e0edf8;
+    border-radius:10px;
+    border:1px solid #29465c;
 }
 
 .info-item i {
-    color:var(--blue);
+    color:var(--gold2);
     margin-top:3px;
+    min-width:16px;
 }
 
 .info-text {
     margin:0;
-    font-size:12px;
-    line-height:1.5;
-    color:#34495e;
+    font-size:11px;
+    line-height:1.7;
+    color:#d5e0e8;
 }
 
 .section-divider {
-    font-size:11px;
-    font-weight:800;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.5px;
     text-transform:uppercase;
     margin:18px 0 10px;
-    color:#71869a;
+    color:var(--gold2);
 }
 
 .notice-box {
     padding:12px;
-    background:#e9f5ff;
-    border-left:4px solid var(--blue);
-    border-radius:0 12px 12px 0;
-    font-size:12px;
-    color:#526b80;
-    line-height:1.5;
-    margin-bottom:10px;
+    background:#132e43;
+    border-left:3px solid var(--gold);
+    border-radius:0 9px 9px 0;
+    font-size:11px;
+    color:#c3d0da;
+    line-height:1.6;
+    margin-bottom:9px;
+}
+
+.notice-box i {
+    color:var(--gold2);
+    margin-right:6px;
 }
 
 .welcome-footer {
-    padding:15px 20px 20px;
-    background:white;
+    padding:13px 18px 18px;
+    background:#0c2133;
 }
 
 .btn-close-welcome {
     width:100%;
     padding:14px;
     border:0;
-    border-radius:14px;
-    background:linear-gradient(120deg,#0874bd,#19a3ed);
-    color:white;
-    font-weight:800;
+    border-radius:9px;
+    background:linear-gradient(120deg,#b98227,#e6bb62);
+    color:#071624;
+    font-weight:900;
+    letter-spacing:1px;
     cursor:pointer;
+    transition:.2s;
+}
+
+.btn-close-welcome:hover {
+    filter:brightness(1.1);
+    transform:translateY(-2px);
 }
 
 @keyframes popupScale {
-    from {transform:scale(.9);opacity:0;}
+    from {transform:scale(.92);opacity:0;}
     to {transform:scale(1);opacity:1;}
 }
 
-/* MENU INFERIOR */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
     position:fixed;
@@ -488,10 +679,10 @@ body {
     width:100%;
     height:65px;
     display:flex;
-    background:#ffffffed;
-    backdrop-filter:blur(16px);
-    border-top:1px solid #d9e9f7;
-    box-shadow:0 -8px 25px #164b7510;
+    background:#071624f5;
+    backdrop-filter:blur(18px);
+    border-top:1px solid #d9a44145;
+    box-shadow:0 -8px 25px #0005;
     z-index:1000;
 }
 
@@ -503,66 +694,138 @@ body {
     justify-content:center;
     gap:4px;
     text-decoration:none;
-    color:#71869a;
+    color:#8298a9;
+    transition:.2s;
 }
 
 .nav-icon-bg {
-    width:34px;
-    height:34px;
+    width:32px;
+    height:30px;
     display:flex;
     justify-content:center;
     align-items:center;
-    border-radius:12px;
-    background:#f0f5fa;
-    font-size:16px;
+    border-radius:8px;
+    background:#142e43;
+    font-size:15px;
+    border:1px solid #29465c;
 }
 
 .nav-btn span {
-    font-size:10px;
-    font-weight:700;
+    font-size:9px;
+    font-weight:800;
 }
 
-.nav-btn.active {color:var(--blue);}
+.nav-btn.active {color:var(--gold2);}
 
-.nav-btn.active .b-green,
-.nav-btn.active .b-blue {
-    background:#e3f3ff;
-    color:#087ed0;
+.nav-btn.active .nav-icon-bg {
+    background:#d9a44120;
+    color:var(--gold2);
+    border-color:#d9a44180;
 }
 
-.nav-btn.active .b-purple {
-    background:#eeeaff;
-    color:#6856d9;
+/* ARABIC RTL */
+
+body.arabic {
+    direction:rtl;
+    text-align:right;
 }
 
-.nav-btn.active .b-orange {
-    background:#fff2e2;
-    color:#d98420;
+body.arabic .stats-top-bar,
+body.arabic .top-bar-brand {
+    direction:rtl;
 }
+
+body.arabic .hero-overlay-text {
+    left:auto;
+    right:23px;
+}
+
+body.arabic .hero-image-container:after {
+    background:linear-gradient(270deg,#061522df 0%,#06152265 55%,transparent 100%);
+}
+
+body.arabic .industry-banner>div {
+    left:auto;
+    right:18px;
+}
+
+body.arabic .industry-banner:after {
+    background:linear-gradient(270deg,#061522e8,transparent);
+}
+
+body.arabic .notice-box {
+    border-left:0;
+    border-right:3px solid var(--gold);
+    border-radius:9px 0 0 9px;
+}
+
+body.arabic .industry-item,
+body.arabic .info-item {
+    text-align:right;
+}
+
+body.arabic .welcome-header p,
+body.arabic .section-kicker,
+body.arabic .hero-kicker {
+    letter-spacing:0;
+}
+
+body.arabic .hero-overlay-text h1,
+body.arabic .energy-section-title,
+body.arabic .industry-banner h3 {
+    line-height:1.7;
+}
+
+/* DESKTOP */
 
 @media(min-width:700px) {
     .main-scroll-container {
-        max-width:1080px;
-        margin:60px auto 0;
+        max-width:1150px;
+        margin:66px auto 0;
     }
+
+    .hero-image-container {margin-top:24px;}
 
     .energy-cards {
         grid-template-columns:repeat(4,1fr);
     }
 
-    .energy-card img {height:145px;}
+    .energy-card img {height:160px;}
 
     .industry-grid {
         grid-template-columns:repeat(4,1fr);
     }
 
     .action-grid {
-        max-width:620px;
+        max-width:700px;
         margin:auto;
+        gap:20px;
+        padding-top:28px;
     }
+
+    .icon-box {
+        height:76px;
+        max-width:90px;
+        font-size:25px;
+    }
+
+    .card-link span {font-size:11px;}
 }
 
 @media(max-width:380px) {
+    .action-grid {
+        gap:7px;
+        padding-left:10px;
+        padding-right:10px;
+    }
+
+    .icon-box {
+        height:54px;
+        font-size:18px;
+    }
+
+    .card-link span {font-size:9px;}
+
     .energy-cards {grid-template-columns:1fr;}
 
     .energy-card {
@@ -572,21 +835,39 @@ body {
 
     .energy-card img {
         height:100%;
-        min-height:115px;
+        min-height:120px;
+    }
+
+    .hero-overlay-text {
+        left:15px;
+        bottom:15px;
+    }
+
+    body.arabic .hero-overlay-text {
+        left:auto;
+        right:15px;
     }
 }
 </style>
 
 <div class="app-light-bg"></div>
 
-<!-- POP-UP DE BOAS-VINDAS -->
+<!-- LOADING SCREEN -->
+
+<div class="page-loader" id="pageLoader">
+    <div class="loader-logo">SINO<span>PEC</span></div>
+    <div class="loader-line"></div>
+    <div class="loader-caption" data-i18n="loading">OIL & GAS OPERATIONS</div>
+</div>
+
+<!-- WELCOME POPUP -->
 
 <div id="welcomeModal" class="modal-overlay">
     <div class="welcome-card">
 
         <div class="welcome-header">
-            <h3>ENERGIE SS</h3>
-            <p>ENERGIA • TECNOLOGIA • INOVAÇÃO</p>
+            <h3>SINOPEC</h3>
+            <p data-i18n="welcome_subtitle">OIL • GAS • INDUSTRIAL OPERATIONS</p>
         </div>
 
         <div class="welcome-body">
@@ -594,235 +875,287 @@ body {
             <div class="info-list">
 
                 <div class="info-item">
-                    <i class="fas fa-wallet"></i>
+                    <i class="fas fa-coins"></i>
                     <p class="info-text">
-                        <strong>No primeiro  investimento ganha</strong> 1000 Kz a 80.000 Kz:
+                        <strong data-i18n="first_investment">First investment reward:</strong>
+                        <span data-i18n="investment_value">1 $ to 500 $</span>
                     </p>
                 </div>
 
                 <div class="info-item">
-                    <i class="fas fa-hand-holding-usd"></i>
+                    <i class="fas fa-wallet"></i>
                     <p class="info-text">
-                        <strong>Saque mínimo:</strong> 1.000 Kz
+                        <strong data-i18n="minimum_withdrawal">Minimum withdrawal:</strong>
+                        1 $
                     </p>
                 </div>
 
                 <div class="info-item">
                     <i class="fas fa-user-plus"></i>
                     <p class="info-text">
-                        <strong>Subsídio de convite:</strong><br>
-                        Nível 1: 10% | Nível 2: 2% | Nível 3: 1%
+                        <strong data-i18n="invitation_bonus">Invitation bonus:</strong><br>
+                        Level 1: 10% | Level 2: 2% | Level 3: 1%
                     </p>
                 </div>
 
                 <div class="info-item">
-                    <i class="fas fa-tasks"></i>
+                    <i class="fas fa-chart-pie"></i>
                     <p class="info-text">
-                        <strong>Comissão de tarefa dos afiliados:</strong><br>
-                        Nível 1: 5% | Nível 2: 2% | Nível 3: 1%
+                        <strong data-i18n="affiliate_commission">Affiliate task commission:</strong><br>
+                        Level 1: 5% | Level 2: 2% | Level 3: 1%
                     </p>
                 </div>
 
                 <div class="info-item">
-                    <i class="fas fa-graduation-cap"></i>
+                    <i class="fas fa-user-graduate"></i>
                     <p class="info-text">
-                        <strong>Oferta de estágio:</strong>
-                        450 Kz por dia durante 2 dias, totalizando 900 Kz
+                        <strong data-i18n="internship_offer">Internship offer:</strong>
+                        <span data-i18n="internship_value">1 $ per day for 2 days, total 2 $</span>
                     </p>
                 </div>
 
                 <div class="info-item">
-                    <i class="fas fa-gift"></i>
+                    <i class="fas fa-users"></i>
                     <p class="info-text">
-                        <strong>Temos apenas grupo VIP</strong>
-                        Destinado a membros com investimentos activos
+                        <strong data-i18n="vip_group">VIP group only</strong>
+                        <span data-i18n="vip_description">For members with active investments.</span>
                     </p>
                 </div>
 
             </div>
 
-            <div class="section-divider">Apoio e funcionamento</div>
+            <div class="section-divider" data-i18n="support_title">
+                SUPPORT & PLATFORM INFORMATION
+            </div>
 
             <div class="notice-box">
                 <i class="fab fa-whatsapp"></i>
-                Temos assistência pelo WhatsApp
+                <span data-i18n="whatsapp_support">Customer assistance is available through WhatsApp.</span>
             </div>
 
             <div class="notice-box">
-                <i class="fas fa-bolt"></i>
-                A ENERGIE SS apresenta conteúdos e informações sobre energia, tecnologia e soluções industriais.
+                <i class="fas fa-oil-well"></i>
+                <span data-i18n="platform_description">SINOPEC presents information about oil and gas operations, petroleum infrastructure, refining and industrial technology.</span>
             </div>
 
         </div>
 
         <div class="welcome-footer">
-            <button class="btn-close-welcome" onclick="closeModal()">
-                Compreendi
+            <button class="btn-close-welcome" onclick="closeModal()" data-i18n="understood">
+                I UNDERSTAND
             </button>
         </div>
 
     </div>
 </div>
 
-<!-- CABEÇALHO -->
+<!-- HEADER -->
 
 <div class="stats-top-bar">
 
     <div class="top-bar-brand">
-        <img src="{% static 'images/logo.png' %}"
-             alt="ENERGIE SS"
-             class="app-logo-mini">
+        <div class="brand-name">SINO<span>PEC</span></div>
+        <div class="brand-caption">OIL & GAS</div>
     </div>
 
     <select id="langSelect" class="lang-picker" onchange="changeLanguage()">
-        <option value="pt">PT</option>
-        <option value="en">EN</option>
-        <option value="zh">ZH</option>
+        <option value="en" selected>ENGLISH</option>
+        <option value="ar">العربية</option>
     </select>
 
 </div>
 
 <div class="main-scroll-container">
 
-    <!-- IMAGEM PRINCIPAL: SUBSTITUA O FICHEIRO PELA SUA IMAGEM -->
+    <!-- MAIN PETROLEUM IMAGE -->
 
     <div class="hero-image-container"
          onclick="openImageViewer()"
          role="button"
          tabindex="0"
-         aria-label="Abrir imagem em tamanho grande"
+         aria-label="Open main image"
          onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault();openImageViewer();}">
-        <img src="{% static 'images/banner-principal.jpg' %}"
-             alt="Imagem principal ENERGIE SS"
+
+        <img src="https://s.hdnux.com/photos/01/22/54/07/21676506/4/1920x0.jpg"
+             alt="Offshore oil production platform"
              loading="eager">
+
+        <div class="hero-overlay-text">
+            <span class="hero-kicker" data-i18n="hero_kicker">
+                GLOBAL PETROLEUM INDUSTRY
+            </span>
+
+            <h1 data-i18n="hero_title">
+                Oil & Gas Operations
+            </h1>
+
+            <p data-i18n="hero_description">
+                Engineering, exploration and industrial excellence.
+            </p>
+        </div>
+
     </div>
 
-    <!-- IMAGEM AMPLIADA -->
+    <!-- IMAGE VIEWER -->
 
     <div id="imageViewer" class="image-viewer" onclick="closeImageViewer()">
+
         <button type="button"
                 class="image-viewer-close"
                 onclick="event.stopPropagation();closeImageViewer()"
-                aria-label="Fechar imagem">&times;</button>
-        <img src="{% static 'images/banner-principal.jpg' %}"
-             alt="Imagem principal ampliada"
+                aria-label="Close image">&times;</button>
+
+        <img src="https://s.hdnux.com/photos/01/22/54/07/21676506/4/1920x0.jpg"
+             alt="Offshore oil production platform"
              onclick="event.stopPropagation()">
+
     </div>
 
-    <!-- BOTÕES SUPERIORES -->
+    <!-- FOUR MAIN BUTTONS -->
 
     <div class="action-grid">
 
         <a href="{% url 'deposito' %}" class="card-link">
             <div class="icon-box i-blue">
-                <i class="fas fa-coins"></i>
+                <i class="fas fa-money-bill-transfer"></i>
             </div>
-            <span data-i18n="deposito">Recarga</span>
+            <span data-i18n="deposito">Deposit</span>
         </a>
 
         <a href="{% url 'renda' %}" class="card-link">
             <div class="icon-box i-green">
-                <i class="fas fa-chart-line"></i>
+                <i class="fas fa-file-contract"></i>
             </div>
-            <span data-i18n="nav2">Legalidade</span>
+            <span data-i18n="nav2">Income</span>
         </a>
 
         <a href="{% url 'tarefa' %}" class="card-link">
             <div class="icon-box i-purple">
-                <i class="fas fa-solar-panel"></i>
+                <i class="fas fa-oil-well"></i>
             </div>
-            <span data-i18n="avaliar">Energia</span>
+            <span data-i18n="avaliar">Operations</span>
         </a>
 
         <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="card-link">
             <div class="icon-box i-orange">
                 <i class="fas fa-headset"></i>
             </div>
-            <span>Atendimento</span>
+            <span data-i18n="support">Support</span>
         </a>
 
     </div>
 
-    <!-- FONTES DE ENERGIA -->
+    <!-- OIL AND GAS INDUSTRY -->
 
     <section class="energy-section">
 
-        <div class="section-kicker">CONHEÇA O SECTOR</div>
+        <div class="section-kicker" data-i18n="sector_kicker">
+            INDUSTRY OVERVIEW
+        </div>
 
-        <h2 class="energy-section-title">Fontes de energia</h2>
+        <h2 class="energy-section-title" data-i18n="sector_title">
+            Oil & Gas Industry
+        </h2>
 
-        <p class="energy-lead">
-            Diferentes tecnologias transformam recursos naturais em electricidade e potência para casas, cidades e unidades industriais.
+        <p class="energy-lead" data-i18n="sector_description">
+            Discover the essential operations and infrastructure that support the global petroleum industry.
         </p>
 
         <div class="energy-cards">
 
             <article class="energy-card">
-                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85"
-                     alt="Painéis solares" loading="lazy">
+
+                <img src="https://imagenes.elpais.com/resizer/v2/https%3A%2F%2Fep01.epimg.net%2Feconomia%2Fimagenes%2F2016%2F12%2F05%2Factualidad%2F1480977452_393210_1481032132_noticia_fotograma.jpg?auth=92a8aa055ebab286d535bb365ae3283d506435b2f75f2eea2a76a5c0e4d4653b&height=1470&smart=true&width=1960"
+                     alt="Offshore drilling platform"
+                     loading="lazy">
+
                 <div class="energy-card-body">
-                    <span class="energy-tag">RENOVÁVEL</span>
-                    <h3>Energia solar</h3>
-                    <p>Utiliza a radiação do sol através de painéis fotovoltaicos ou sistemas solares térmicos.</p>
+                    <span class="energy-tag" data-i18n="tag_upstream">UPSTREAM</span>
+                    <h3 data-i18n="card_exploration">Oil Exploration</h3>
+                    <p data-i18n="desc_exploration">
+                        Geological surveys, drilling and exploration of petroleum reserves.
+                    </p>
                 </div>
+
             </article>
 
             <article class="energy-card">
-                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=85"
-                     alt="Turbinas eólicas" loading="lazy">
+
+                <img src="https://www.homare-energy.com/large-oil-refinery-complex-with-processing-units.jpg"
+                     alt="Oil refinery complex"
+                     loading="lazy">
+
                 <div class="energy-card-body">
-                    <span class="energy-tag">RENOVÁVEL</span>
-                    <h3>Energia eólica</h3>
-                    <p>Converte a força do vento em electricidade por meio de aerogeradores.</p>
+                    <span class="energy-tag" data-i18n="tag_downstream">DOWNSTREAM</span>
+                    <h3 data-i18n="card_refining">Oil Refining</h3>
+                    <p data-i18n="desc_refining">
+                        Industrial processes that transform crude oil into petroleum products.
+                    </p>
                 </div>
+
             </article>
 
             <article class="energy-card">
-                <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=85"
-                     alt="Água e energia hídrica" loading="lazy">
+
+                <img src="https://eniplenitude.es/content/dam/plenitude-es/images/blog/art%C3%ADculos/Planta%20procesamiento%20gas%20natural.jpg"
+                     alt="Natural gas processing plant"
+                     loading="lazy">
+
                 <div class="energy-card-body">
-                    <span class="energy-tag">RENOVÁVEL</span>
-                    <h3>Energia hídrica</h3>
-                    <p>Aproveita o movimento da água para accionar turbinas e produzir electricidade.</p>
+                    <span class="energy-tag" data-i18n="tag_processing">PROCESSING</span>
+                    <h3 data-i18n="card_gas">Natural Gas</h3>
+                    <p data-i18n="desc_gas">
+                        Gas treatment, processing facilities and industrial distribution systems.
+                    </p>
                 </div>
+
             </article>
 
             <article class="energy-card">
-                <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=85"
-                     alt="Instalação industrial" loading="lazy">
+
+                <img src="https://img2.danews.cc/upload/images/20241231/cb3c5586b7bedfab8fb84523eb8b1a5d.png"
+                     alt="Industrial petroleum pipeline infrastructure"
+                     loading="lazy">
+
                 <div class="energy-card-body">
-                    <span class="energy-tag">TECNOLOGIA</span>
-                    <h3>Energia geotérmica</h3>
-                    <p>Utiliza o calor proveniente do interior da Terra para aquecimento e geração eléctrica.</p>
+                    <span class="energy-tag" data-i18n="tag_transport">MIDSTREAM</span>
+                    <h3 data-i18n="card_pipeline">Pipelines</h3>
+                    <p data-i18n="desc_pipeline">
+                        Transportation infrastructure for crude oil, natural gas and petroleum products.
+                    </p>
                 </div>
+
             </article>
 
         </div>
 
     </section>
 
-    <!-- EMPRESAS INDUSTRIAIS -->
+    <!-- INDUSTRIAL INFRASTRUCTURE -->
 
     <section class="industry-section">
 
-        <div class="section-kicker">ECOSSISTEMA GLOBAL</div>
+        <div class="section-kicker" data-i18n="infrastructure_kicker">
+            INDUSTRIAL INFRASTRUCTURE
+        </div>
 
-        <h2 class="energy-section-title">
-            Empresas e tecnologia industrial
+        <h2 class="energy-section-title" data-i18n="infrastructure_title">
+            Petroleum Engineering & Technology
         </h2>
 
-        <p class="energy-lead">
-            Conheça exemplos de empresas internacionais que desenvolvem equipamentos, redes, automação e soluções para o sector energético.
+        <p class="energy-lead" data-i18n="infrastructure_description">
+            Explore the facilities, engineering systems and technologies used throughout the oil and gas industry.
         </p>
 
         <div class="industry-banner">
 
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
-                 alt="Infraestrutura industrial" loading="lazy">
+            <img src="https://s.hdnux.com/photos/01/22/54/07/21676506/4/1920x0.jpg"
+                 alt="Offshore petroleum infrastructure"
+                 loading="lazy">
 
             <div>
-                <span>INOVAÇÃO INDUSTRIAL</span>
-                <h3>Engenharia que alimenta o progresso</h3>
+                <span data-i18n="banner_kicker">OIL & GAS ENGINEERING</span>
+                <h3 data-i18n="banner_title">Building the Future of Petroleum</h3>
             </div>
 
         </div>
@@ -831,21 +1164,13 @@ body {
 
             <article class="industry-item">
                 <div class="industry-symbol">
-                    <i class="fas fa-gears"></i>
+                    <i class="fas fa-oil-well"></i>
                 </div>
                 <div>
-                    <h3>Siemens Energy</h3>
-                    <p>Tecnologias para geração, transmissão e serviços de energia.</p>
-                </div>
-            </article>
-
-            <article class="industry-item">
-                <div class="industry-symbol">
-                    <i class="fas fa-network-wired"></i>
-                </div>
-                <div>
-                    <h3>Schneider Electric</h3>
-                    <p>Gestão de energia, automação e eficiência eléctrica.</p>
+                    <h3 data-i18n="item_offshore">Offshore Platforms</h3>
+                    <p data-i18n="desc_offshore">
+                        Offshore installations for exploration and petroleum production.
+                    </p>
                 </div>
             </article>
 
@@ -854,25 +1179,41 @@ body {
                     <i class="fas fa-industry"></i>
                 </div>
                 <div>
-                    <h3>GE Vernova</h3>
-                    <p>Soluções e equipamentos para sistemas de energia.</p>
+                    <h3 data-i18n="item_refinery">Refineries</h3>
+                    <p data-i18n="desc_refinery">
+                        Industrial facilities for crude oil processing and refining.
+                    </p>
                 </div>
             </article>
 
             <article class="industry-item">
                 <div class="industry-symbol">
-                    <i class="fas fa-plug"></i>
+                    <i class="fas fa-gas-pump"></i>
                 </div>
                 <div>
-                    <h3>ABB</h3>
-                    <p>Electrificação, automação e tecnologias industriais.</p>
+                    <h3 data-i18n="item_storage">Storage Facilities</h3>
+                    <p data-i18n="desc_storage">
+                        Petroleum storage tanks and industrial distribution facilities.
+                    </p>
+                </div>
+            </article>
+
+            <article class="industry-item">
+                <div class="industry-symbol">
+                    <i class="fas fa-gears"></i>
+                </div>
+                <div>
+                    <h3 data-i18n="item_engineering">Industrial Engineering</h3>
+                    <p data-i18n="desc_engineering">
+                        Advanced machinery, maintenance and petroleum production systems.
+                    </p>
                 </div>
             </article>
 
         </div>
 
-        <p class="industry-disclaimer">
-            Marcas mencionadas apenas para fins informativos. A sua inclusão não indica parceria, patrocínio ou representação pela ENERGIE SS.
+        <p class="industry-disclaimer" data-i18n="disclaimer">
+            Industry information is presented for general informational purposes.
         </p>
 
     </section>
@@ -881,115 +1222,357 @@ body {
 
 </div>
 
-<!-- MENU INFERIOR -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
     <a href="{% url 'sobre' %}" class="nav-btn">
-        <div class="nav-icon-bg b-green">
-            <i class="fas fa-bullhorn"></i>
+        <div class="nav-icon-bg">
+            <i class="fas fa-newspaper"></i>
         </div>
-        <span>Anúncios</span>
+        <span data-i18n="nav_announcements">News</span>
     </a>
 
     <a href="{% url 'nivel' %}" class="nav-btn">
-        <div class="nav-icon-bg b-blue">
-            <i class="fas fa-layer-group"></i>
+        <div class="nav-icon-bg">
+            <i class="fas fa-medal"></i>
         </div>
-        <span data-i18n="nav1">Nível</span>
+        <span data-i18n="nav_level">Level</span>
     </a>
 
     <a href="{% url 'equipa' %}" class="nav-btn">
-        <div class="nav-icon-bg b-purple">
-            <i class="fas fa-users"></i>
+        <div class="nav-icon-bg">
+            <i class="fas fa-user-group"></i>
         </div>
-        <span data-i18n="nav3">Afiliados</span>
+        <span data-i18n="nav_team">Team</span>
     </a>
 
     <a href="{% url 'perfil' %}" class="nav-btn">
-        <div class="nav-icon-bg b-orange">
-            <i class="fas fa-id-badge"></i>
+        <div class="nav-icon-bg">
+            <i class="fas fa-user-gear"></i>
         </div>
-        <span data-i18n="nav4">Contas</span>
+        <span data-i18n="nav_profile">Profile</span>
     </a>
 
 </nav>
 
 <script>
 
-/* TRADUÇÕES */
+/* ALL PLATFORM TRANSLATIONS */
 
 const translations = {
-    pt: {
-        deposito:'Garantia',
-        nav2:'Renda',
-        avaliar:'Energia',
-        nav1:'Nível',
-        nav3:'Equipa',
-        nav4:'Meu'
-    },
+
     en: {
-        deposito:'Deposit',
-        nav2:'Income',
-        avaliar:'Energy',
-        nav1:'Level',
-        nav3:'Team',
-        nav4:'Profile'
+        loading:"OIL & GAS OPERATIONS",
+        welcome_subtitle:"OIL • GAS • INDUSTRIAL OPERATIONS",
+
+        first_investment:"First investment reward:",
+        investment_value:"1 $ to 500 $",
+        minimum_withdrawal:"Minimum withdrawal:",
+        invitation_bonus:"Invitation bonus:",
+        affiliate_commission:"Affiliate task commission:",
+        internship_offer:"Internship offer:",
+        internship_value:"1 $ per day for 2 days, total 2 $",
+        vip_group:"VIP group only",
+        vip_description:"For members with active investments.",
+
+        support_title:"SUPPORT & PLATFORM INFORMATION",
+        whatsapp_support:"Customer assistance is available through WhatsApp.",
+        platform_description:"SINOPEC presents information about oil and gas operations, petroleum infrastructure, refining and industrial technology.",
+        understood:"I UNDERSTAND",
+
+        hero_kicker:"GLOBAL PETROLEUM INDUSTRY",
+        hero_title:"Oil & Gas Operations",
+        hero_description:"Engineering, exploration and industrial excellence.",
+
+        deposito:"Deposit",
+        nav2:"Income",
+        avaliar:"Operations",
+        support:"Support",
+
+        sector_kicker:"INDUSTRY OVERVIEW",
+        sector_title:"Oil & Gas Industry",
+        sector_description:"Discover the essential operations and infrastructure that support the global petroleum industry.",
+
+        tag_upstream:"UPSTREAM",
+        tag_downstream:"DOWNSTREAM",
+        tag_processing:"PROCESSING",
+        tag_transport:"MIDSTREAM",
+
+        card_exploration:"Oil Exploration",
+        desc_exploration:"Geological surveys, drilling and exploration of petroleum reserves.",
+
+        card_refining:"Oil Refining",
+        desc_refining:"Industrial processes that transform crude oil into petroleum products.",
+
+        card_gas:"Natural Gas",
+        desc_gas:"Gas treatment, processing facilities and industrial distribution systems.",
+
+        card_pipeline:"Pipelines",
+        desc_pipeline:"Transportation infrastructure for crude oil, natural gas and petroleum products.",
+
+        infrastructure_kicker:"INDUSTRIAL INFRASTRUCTURE",
+        infrastructure_title:"Petroleum Engineering & Technology",
+        infrastructure_description:"Explore the facilities, engineering systems and technologies used throughout the oil and gas industry.",
+
+        banner_kicker:"OIL & GAS ENGINEERING",
+        banner_title:"Building the Future of Petroleum",
+
+        item_offshore:"Offshore Platforms",
+        desc_offshore:"Offshore installations for exploration and petroleum production.",
+
+        item_refinery:"Refineries",
+        desc_refinery:"Industrial facilities for crude oil processing and refining.",
+
+        item_storage:"Storage Facilities",
+        desc_storage:"Petroleum storage tanks and industrial distribution facilities.",
+
+        item_engineering:"Industrial Engineering",
+        desc_engineering:"Advanced machinery, maintenance and petroleum production systems.",
+
+        disclaimer:"Industry information is presented for general informational purposes.",
+
+        nav_announcements:"News",
+        nav_level:"Level",
+        nav_team:"Team",
+        nav_profile:"Profile"
     },
-    zh: {
-        deposito:'充值',
-        nav2:'收益',
-        avaliar:'能源',
-        nav1:'等级',
-        nav3:'团队',
-        nav4:'我的'
+
+    ar: {
+        loading:"عمليات النفط والغاز",
+        welcome_subtitle:"النفط • الغاز • العمليات الصناعية",
+
+        first_investment:"مكافأة الاستثمار الأول:",
+        investment_value:"من 1 إلى 500 كوانزا",
+        minimum_withdrawal:"الحد الأدنى للسحب:",
+        invitation_bonus:"مكافأة الدعوة:",
+        affiliate_commission:"عمولة مهام الإحالة:",
+        internship_offer:"عرض التدريب:",
+        internship_value:"1 كوانزا يومياً لمدة يومين، بإجمالي 2 كوانزا",
+        vip_group:"مجموعة VIP فقط",
+        vip_description:"مخصصة للأعضاء الذين لديهم استثمارات نشطة.",
+
+        support_title:"الدعم ومعلومات المنصة",
+        whatsapp_support:"خدمة العملاء متاحة عبر واتساب.",
+        platform_description:"تقدم SINOPEC معلومات حول عمليات النفط والغاز والبنية التحتية النفطية والتكرير والتكنولوجيا الصناعية.",
+        understood:"فهمت",
+
+        hero_kicker:"صناعة البترول العالمية",
+        hero_title:"عمليات النفط والغاز",
+        hero_description:"الهندسة والاستكشاف والتميز الصناعي.",
+
+        deposito:"الإيداع",
+        nav2:"الدخل",
+        avaliar:"العمليات",
+        support:"الدعم",
+
+        sector_kicker:"نظرة عامة على الصناعة",
+        sector_title:"صناعة النفط والغاز",
+        sector_description:"اكتشف العمليات والبنية التحتية الأساسية التي تدعم صناعة البترول العالمية.",
+
+        tag_upstream:"الاستكشاف والإنتاج",
+        tag_downstream:"التكرير والتوزيع",
+        tag_processing:"المعالجة",
+        tag_transport:"النقل",
+
+        card_exploration:"استكشاف النفط",
+        desc_exploration:"المسوحات الجيولوجية والحفر واستكشاف احتياطيات البترول.",
+
+        card_refining:"تكرير النفط",
+        desc_refining:"العمليات الصناعية التي تحول النفط الخام إلى منتجات بترولية.",
+
+        card_gas:"الغاز الطبيعي",
+        desc_gas:"معالجة الغاز ومرافق المعالجة وأنظمة التوزيع الصناعي.",
+
+        card_pipeline:"خطوط الأنابيب",
+        desc_pipeline:"بنية تحتية لنقل النفط الخام والغاز الطبيعي والمنتجات البترولية.",
+
+        infrastructure_kicker:"البنية التحتية الصناعية",
+        infrastructure_title:"هندسة وتكنولوجيا البترول",
+        infrastructure_description:"اكتشف المنشآت والأنظمة الهندسية والتقنيات المستخدمة في صناعة النفط والغاز.",
+
+        banner_kicker:"هندسة النفط والغاز",
+        banner_title:"بناء مستقبل صناعة البترول",
+
+        item_offshore:"المنصات البحرية",
+        desc_offshore:"منشآت بحرية لاستكشاف وإنتاج البترول.",
+
+        item_refinery:"المصافي",
+        desc_refinery:"منشآت صناعية لمعالجة النفط الخام وتكريره.",
+
+        item_storage:"مرافق التخزين",
+        desc_storage:"خزانات تخزين البترول ومرافق التوزيع الصناعية.",
+
+        item_engineering:"الهندسة الصناعية",
+        desc_engineering:"المعدات المتطورة والصيانة وأنظمة إنتاج البترول.",
+
+        disclaimer:"تُعرض معلومات الصناعة لأغراض إعلامية عامة.",
+
+        nav_announcements:"الأخبار",
+        nav_level:"المستوى",
+        nav_team:"الفريق",
+        nav_profile:"الملف الشخصي"
     }
+
 };
 
+
+/* CHANGE LANGUAGE */
+
 function changeLanguage() {
-    const lang = document.getElementById('langSelect').value;
+
+    const selector = document.getElementById('langSelect');
+
+    if (!selector) return;
+
+    const lang = selector.value;
+
+    const dictionary = translations[lang];
+
+    if (!dictionary) return;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
+
         const key = el.getAttribute('data-i18n');
 
-        if (translations[lang] && translations[lang][key]) {
-            el.textContent = translations[lang][key];
+        if (dictionary[key] !== undefined) {
+            el.textContent = dictionary[key];
         }
+
     });
+
+    const isArabic = lang === 'ar';
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+
+    document.body.classList.toggle('arabic', isArabic);
+
+    try {
+        localStorage.setItem('sinopec_language', lang);
+    } catch (error) {
+        console.warn('Language preference could not be saved.');
+    }
 }
 
-/* FECHAR POP-UP */
+
+/* DEFAULT LANGUAGE: ENGLISH */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const selector = document.getElementById('langSelect');
+
+    let savedLanguage = 'en';
+
+    try {
+        savedLanguage = localStorage.getItem('sinopec_language') || 'en';
+    } catch (error) {
+        savedLanguage = 'en';
+    }
+
+    if (savedLanguage !== 'ar') {
+        savedLanguage = 'en';
+    }
+
+    if (selector) {
+        selector.value = savedLanguage;
+        changeLanguage();
+    }
+
+});
+
+
+/* CLOSE WELCOME POPUP */
 
 function closeModal() {
+
     const modal = document.getElementById('welcomeModal');
 
     if (modal) {
         modal.style.display = 'none';
     }
+
 }
 
-/* ABRIR E FECHAR A IMAGEM PRINCIPAL */
+
+/* OPEN MAIN IMAGE */
 
 function openImageViewer() {
+
     const viewer = document.getElementById('imageViewer');
+
     if (viewer) {
+
         viewer.classList.add('open');
+
         document.body.style.overflow = 'hidden';
+
     }
+
 }
+
+
+/* CLOSE MAIN IMAGE */
 
 function closeImageViewer() {
+
     const viewer = document.getElementById('imageViewer');
+
     if (viewer) {
+
         viewer.classList.remove('open');
+
         document.body.style.overflow = '';
+
     }
+
 }
 
+
+/* ESCAPE KEY */
+
 document.addEventListener('keydown', function(event) {
+
     if (event.key === 'Escape') {
         closeImageViewer();
     }
+
+});
+
+
+/* LOADING SCREEN */
+
+window.addEventListener('load', function() {
+
+    const loader = document.getElementById('pageLoader');
+
+    if (loader) {
+
+        setTimeout(function() {
+            loader.classList.add('hidden');
+        }, 500);
+
+    }
+
+});
+
+
+/* IMAGE FALLBACK */
+
+document.querySelectorAll('.hero-image-container img, .energy-card img, .industry-banner img').forEach(function(img) {
+
+    img.addEventListener('error', function() {
+
+        this.style.display = 'none';
+
+        const parent = this.parentElement;
+
+        if (parent) {
+            parent.style.background = 'linear-gradient(135deg,#10283c,#25435a)';
+        }
+
+    });
+
 });
 
 </script>

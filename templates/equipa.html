@@ -1,99 +1,145 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Meu Time | energie_ss{% endblock %}
+{% block title %}My Team | Sinopec Oil & Gas{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
 
     :root {
-        --solar-navy: #071324;
-        --solar-panel: rgba(10, 25, 47, 0.88);
-        --solar-gold: #f59e0b;
-        --solar-cyan: #00e5ff;
-        --solar-green: #10b981;
+        --oil-navy: #06101d;
+        --oil-panel: rgba(11, 24, 43, 0.90);
+        --oil-amber: #d97706;
+        --oil-gold: #fbbf24;
+        --oil-steel: #38bdf8;
+        --oil-emerald: #10b981;
         --text-light: #f8fafc;
-        --text-muted: #cbd5e1;
-        --border-solar: rgba(245, 158, 11, 0.28);
+        --text-muted: #94a3b8;
+        --border-oil: rgba(217, 119, 6, 0.32);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html[dir="rtl"] .team-shell,
+    html[dir="rtl"] .team-shell * {
+        font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
     body {
-        background: var(--solar-navy) !important;
+        background: var(--oil-navy) !important;
         color: var(--text-light);
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Inter', sans-serif;
         margin: 0;
         padding-bottom: 60px;
     }
 
-    .container {
+    .team-shell {
         width: 100%;
-        max-width: 500px;
+        max-width: 520px;
         min-height: 100vh;
         margin: 0 auto;
-        padding: 0 0 40px;
+        padding: 0 0 44px;
         position: relative;
         background:
-            linear-gradient(180deg, rgba(7, 19, 36, 0.76) 0%, rgba(7, 19, 36, 0.93) 50%, rgba(4, 11, 22, 0.99) 100%),
-            url("https://static.vecteezy.com/system/resources/thumbnails/058/477/160/small_2x/solar-panels-glistening-under-a-golden-sunset-showcasing-renewable-energy-technology-in-a-serene-outdoor-setting-photo.jpeg") center / cover no-repeat fixed;
+            linear-gradient(180deg, rgba(6, 16, 29, 0.80) 0%, rgba(9, 20, 36, 0.94) 48%, rgba(4, 10, 20, 0.99) 100%),
+            url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80") center / cover no-repeat fixed;
     }
 
     /* TOP NAVBAR */
     .top-navbar {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 10px;
         padding: 16px 18px;
-        background: rgba(7, 19, 36, 0.72);
-        backdrop-filter: blur(10px);
+        background: rgba(6, 16, 29, 0.82);
+        backdrop-filter: blur(12px);
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 20;
     }
-    .top-navbar a {
+    .back-btn {
         width: 38px;
         height: 38px;
-        border-radius: 12px;
+        border-radius: 10px;
         background: rgba(255, 255, 255, 0.08);
-        color: var(--solar-gold);
-        font-size: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--oil-gold);
+        font-size: 15px;
         text-decoration: none;
         display: flex;
         align-items: center;
         justify-content: center;
+        flex-shrink: 0;
     }
     .top-navbar h1 {
         flex: 1;
         text-align: center;
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 1px;
         margin: 0;
-        padding-right: 38px;
         color: #ffffff;
     }
-
-    /* 1. QUADRADO DE ESTATÍSTICAS: APENAS TAMANHO DA EQUIPE E MEMBROS ATIVOS */
-    .summary-banner {
-        background: linear-gradient(135deg, rgba(14, 35, 66, 0.94) 0%, rgba(20, 52, 82, 0.92) 100%);
-        border: 1.5px solid var(--border-solar);
-        margin: 18px 16px 14px;
-        border-radius: 22px;
-        padding: 20px 18px;
+    .lang-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 5px 10px;
+        flex-shrink: 0;
+    }
+    .lang-pill i { color: var(--oil-gold); font-size: 12px; }
+    .lang-pill select {
+        background: transparent;
+        border: none;
         color: #ffffff;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 22px rgba(245, 158, 11, 0.08);
+        font-size: 12px;
+        font-weight: 700;
+        outline: none;
+        cursor: pointer;
+    }
+    .lang-pill select option { background: #0b182b; color: #ffffff; }
+
+    /* EXECUTIVE HERO STATS (TEAM SIZE & ACTIVE MEMBERS) */
+    .summary-banner {
+        background: linear-gradient(145deg, rgba(13, 30, 56, 0.96) 0%, rgba(23, 37, 56, 0.92) 100%);
+        border: 1px solid var(--border-oil);
+        margin: 18px 16px 14px;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .banner-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
     }
     .banner-title {
         font-size: 11px;
         font-weight: 700;
-        color: var(--solar-gold);
+        color: var(--oil-gold);
         text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 14px;
+        letter-spacing: 1.2px;
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
+    }
+    .division-tag {
+        font-size: 10px;
+        font-weight: 700;
+        color: #e2e8f0;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 3px 8px;
+        border-radius: 6px;
+        text-transform: uppercase;
     }
     .banner-grid {
         display: grid;
@@ -101,57 +147,53 @@
         gap: 12px;
     }
     .stat-tile {
-        background: rgba(5, 13, 26, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
+        background: rgba(4, 11, 22, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
         padding: 16px 12px;
         text-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
         gap: 6px;
     }
-    .stat-tile i {
-        font-size: 20px;
+    .stat-tile.team-size i { color: var(--oil-steel); font-size: 19px; }
+    .stat-tile.active-members i { color: var(--oil-emerald); font-size: 19px; }
+    .banner-item-value {
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.05;
+        color: #ffffff;
     }
-    .stat-tile.team-size i { color: var(--solar-cyan); }
-    .stat-tile.active-members i { color: var(--solar-green); }
     .banner-item-label {
         font-size: 11px;
         color: var(--text-muted);
         font-weight: 600;
-        line-height: 1.3;
-    }
-    .banner-item-value {
-        font-size: 26px;
-        font-weight: 800;
-        line-height: 1;
-        color: #ffffff;
     }
 
-    /* LINK DE INDICAÇÃO */
+    /* REFERRAL / INVITE LINK STRIP */
     .floating-invite-strip {
-        margin: 0 16px 18px;
-        background: var(--solar-panel);
-        border: 1px dashed rgba(245, 158, 11, 0.55);
-        border-radius: 16px;
+        margin: 0 16px 16px;
+        background: var(--oil-panel);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-inline-start: 4px solid var(--oil-amber);
+        border-radius: 14px;
         padding: 12px 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
     }
     .invite-text-col {
-        max-width: 72%;
         min-width: 0;
+        flex: 1;
     }
     .invite-text-col label {
         font-size: 10px;
         font-weight: 700;
-        color: var(--solar-gold);
+        color: var(--oil-gold);
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.8px;
         display: block;
         margin-bottom: 3px;
     }
@@ -164,19 +206,21 @@
         text-overflow: ellipsis;
     }
     .btn-action-copy {
-        background: linear-gradient(90deg, #f59e0b, #fbbf24);
-        color: #071324;
+        background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+        color: #ffffff;
         border: none;
         padding: 10px 16px;
-        border-radius: 999px;
+        border-radius: 10px;
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
 
-    /* 2. ABAS DE NÍVEIS COM FUNDOS E ÍCONES DIFERENTES */
+    /* LEVEL TABS WITH DISTINCT OIL & GAS BACKGROUNDS */
     .level-tab-bar {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -184,99 +228,88 @@
         padding: 0 16px 16px;
     }
     .level-tab-btn {
-        border-radius: 18px;
-        padding: 14px 8px;
+        border-radius: 14px;
+        padding: 13px 8px;
         text-align: center;
         cursor: pointer;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        gap: 5px;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         border: 1.5px solid transparent;
+        position: relative;
+        overflow: hidden;
     }
     .level-tab-btn:active { transform: scale(0.97); }
     .level-icon-badge {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 17px;
+        font-size: 16px;
     }
     .level-tab-btn span { font-size: 12px; font-weight: 800; color: #ffffff; }
     .level-tab-btn small { font-size: 10px; color: var(--text-muted); font-weight: 600; }
 
-    /* Nível 1: Dourado Solar */
     .level-tab-btn.lvl-1 {
-        background: linear-gradient(160deg, rgba(245, 158, 11, 0.22), rgba(10, 25, 47, 0.92));
-        border-color: rgba(245, 158, 11, 0.35);
+        background:
+            linear-gradient(165deg, rgba(217, 119, 6, 0.28), rgba(8, 19, 36, 0.95)),
+            url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=500&q=60") center / cover;
+        border-color: rgba(251, 191, 36, 0.35);
     }
-    .level-tab-btn.lvl-1 .level-icon-badge {
-        background: rgba(245, 158, 11, 0.22);
-        color: #fbbf24;
-    }
-    .level-tab-btn.lvl-1.active {
-        border-color: #fbbf24;
-        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
-    }
+    .level-tab-btn.lvl-1 .level-icon-badge { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+    .level-tab-btn.lvl-1.active { border-color: #fbbf24; box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3); }
 
-    /* Nível 2: Ciano Painel Solar */
     .level-tab-btn.lvl-2 {
-        background: linear-gradient(160deg, rgba(0, 229, 255, 0.18), rgba(10, 25, 47, 0.92));
-        border-color: rgba(0, 229, 255, 0.3);
+        background:
+            linear-gradient(165deg, rgba(56, 189, 248, 0.22), rgba(8, 19, 36, 0.95)),
+            url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=500&q=60") center / cover;
+        border-color: rgba(56, 189, 248, 0.3);
     }
-    .level-tab-btn.lvl-2 .level-icon-badge {
-        background: rgba(0, 229, 255, 0.18);
-        color: #00e5ff;
-    }
-    .level-tab-btn.lvl-2.active {
-        border-color: #00e5ff;
-        box-shadow: 0 8px 20px rgba(0, 229, 255, 0.25);
-    }
+    .level-tab-btn.lvl-2 .level-icon-badge { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .level-tab-btn.lvl-2.active { border-color: #38bdf8; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25); }
 
-    /* Nível 3: Esmeralda Energia */
     .level-tab-btn.lvl-3 {
-        background: linear-gradient(160deg, rgba(16, 185, 129, 0.2), rgba(10, 25, 47, 0.92));
+        background:
+            linear-gradient(165deg, rgba(16, 185, 129, 0.22), rgba(8, 19, 36, 0.95)),
+            url("https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=500&q=60") center / cover;
         border-color: rgba(16, 185, 129, 0.32);
     }
-    .level-tab-btn.lvl-3 .level-icon-badge {
-        background: rgba(16, 185, 129, 0.2);
-        color: #34d399;
-    }
-    .level-tab-btn.lvl-3.active {
-        border-color: #34d399;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-    }
+    .level-tab-btn.lvl-3 .level-icon-badge { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .level-tab-btn.lvl-3.active { border-color: #34d399; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
 
-    /* CONTEÚDO DAS LISTAS */
+    /* TEAM LISTS */
     .team-content-area { padding: 0 16px; }
     .tab-view {
         display: none;
-        background: var(--solar-panel);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 20px;
+        background: var(--oil-panel);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 18px;
         padding: 12px 14px;
+        backdrop-filter: blur(10px);
     }
     .tab-view.active { display: block; }
 
     .list-header-row {
         display: grid;
-        grid-template-columns: 1fr 1.2fr 0.7fr;
+        grid-template-columns: 1fr 1.25fr 0.7fr;
         padding: 8px 4px 10px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 700;
-        color: var(--solar-gold);
+        color: var(--oil-gold);
         text-transform: uppercase;
+        letter-spacing: 0.5px;
         margin-bottom: 6px;
     }
-    .list-header-row :nth-child(3) { text-align: right; }
+    .list-header-row :nth-child(3) { text-align: end; }
 
     .user-record-row {
         display: grid;
-        grid-template-columns: 1fr 1.2fr 0.7fr;
+        grid-template-columns: 1fr 1.25fr 0.7fr;
         align-items: center;
         padding: 13px 4px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -314,25 +347,32 @@
     .user-commission-val {
         font-size: 13px;
         font-weight: 800;
-        color: var(--solar-gold);
-        text-align: right;
+        color: var(--oil-gold);
+        text-align: end;
+        display: block;
     }
 
     /* EMPTY STATE */
     .empty-state-box {
         text-align: center;
-        padding: 48px 16px;
+        padding: 44px 16px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 10px;
     }
-    .empty-illustration {
-        width: 110px;
-        height: auto;
-        opacity: 0.35;
-        filter: invert(1);
-        margin-bottom: 14px;
+    .empty-icon-wrap {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        background: rgba(217, 119, 6, 0.14);
+        border: 1px solid rgba(217, 119, 6, 0.35);
+        color: var(--oil-gold);
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     .empty-state-box p {
         margin: 0;
@@ -342,67 +382,83 @@
     }
 </style>
 
-<div class="container">
+<div class="team-shell" id="teamShell" dir="ltr">
     <div class="top-navbar">
-        <a href="{% url 'menu' %}" aria-label="Voltar ao menu"><i class="fas fa-arrow-left"></i></a>
-        <h1>Meu Time Solar</h1>
+        <a href="{% url 'menu' %}" class="back-btn" aria-label="Back to menu">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 id="t-page-title">Oil &amp; Gas Team</h1>
+        <div class="lang-pill">
+            <i class="fas fa-globe"></i>
+            <select id="team-lang-select" onchange="updateTeamLang()">
+                <option value="en" selected>EN</option>
+                <option value="ar">العربية</option>
+            </select>
+        </div>
     </div>
 
-    <!-- 1. APENAS TAMANHO DA EQUIPE E MEMBROS ATIVOS -->
+    <!-- EXECUTIVE SUMMARY: TEAM SIZE & ACTIVE MEMBERS -->
     <div class="summary-banner">
-        <div class="banner-title">
-            <i class="fas fa-solar-panel"></i> Rede de Energia energie_ss
+        <div class="banner-header">
+            <div class="banner-title">
+                <i class="fas fa-oil-well"></i>
+                <span id="t-network-title">Sinopec Petroleum Network</span>
+            </div>
+            <span class="division-tag" id="t-division-tag">Upstream &amp; Refining</span>
         </div>
         <div class="banner-grid">
             <div class="stat-tile team-size">
-                <i class="fas fa-users"></i>
+                <i class="fas fa-users-gear"></i>
                 <div class="banner-item-value">{{ team_count|default:"0" }}</div>
-                <span class="banner-item-label">Tamanho da equipe</span>
+                <span class="banner-item-label" id="t-team-size">Team Size</span>
             </div>
             <div class="stat-tile active-members">
-                <i class="fas fa-bolt"></i>
+                <i class="fas fa-fire-flame-curved"></i>
                 <div class="banner-item-value">{{ level_a_investors|default:"0" }}</div>
-                <span class="banner-item-label">Membros activos</span>
+                <span class="banner-item-label" id="t-active-members">Active Members</span>
             </div>
         </div>
     </div>
 
-    <!-- LINK DE INDICAÇÃO -->
+    <!-- REFERRAL LINK -->
     <div class="floating-invite-strip">
         <div class="invite-text-col">
-            <label>Meu link de indicação</label>
+            <label id="t-invite-label">My Referral Link</label>
             <div class="invite-url-string" id="shareUrlLink">{{ invite_link }}</div>
         </div>
-        <button type="button" class="btn-action-copy" onclick="triggerCopyUrl()">Copiar</button>
+        <button type="button" class="btn-action-copy" onclick="triggerCopyUrl()">
+            <i class="fas fa-copy"></i>
+            <span id="t-copy-btn">Copy</span>
+        </button>
     </div>
 
-    <!-- 2. ABAS DE NÍVEIS COM FUNDOS E ÍCONES DIFERENTES -->
+    <!-- LEVEL TABS -->
     <div class="level-tab-bar">
         <div class="level-tab-btn lvl-1 active" onclick="openLevelTab(event, 'level-a')">
-            <div class="level-icon-badge"><i class="fas fa-sun"></i></div>
-            <span>Nível 1</span>
-            <small>Diretos ({{ level_a_count|default:"0" }})</small>
+            <div class="level-icon-badge"><i class="fas fa-oil-well"></i></div>
+            <span id="t-lvl-1">Level 1</span>
+            <small><span class="t-direct">Direct</span> ({{ level_a_count|default:"0" }})</small>
         </div>
         <div class="level-tab-btn lvl-2" onclick="openLevelTab(event, 'level-b')">
-            <div class="level-icon-badge"><i class="fas fa-solar-panel"></i></div>
-            <span>Nível 2</span>
-            <small>Indiretos ({{ level_b_count|default:"0" }})</small>
+            <div class="level-icon-badge"><i class="fas fa-industry"></i></div>
+            <span id="t-lvl-2">Level 2</span>
+            <small><span class="t-indirect">Indirect</span> ({{ level_b_count|default:"0" }})</small>
         </div>
         <div class="level-tab-btn lvl-3" onclick="openLevelTab(event, 'level-c')">
-            <div class="level-icon-badge"><i class="fas fa-bolt"></i></div>
-            <span>Nível 3</span>
-            <small>Indiretos ({{ level_c_count|default:"0" }})</small>
+            <div class="level-icon-badge"><i class="fas fa-droplet"></i></div>
+            <span id="t-lvl-3">Level 3</span>
+            <small><span class="t-indirect">Indirect</span> ({{ level_c_count|default:"0" }})</small>
         </div>
     </div>
 
-    <!-- LISTAS POR NÍVEL -->
+    <!-- LEVEL LISTS -->
     <div class="team-content-area">
 
         <div id="level-a" class="tab-view active">
             <div class="list-header-row">
-                <span>Hora do registro</span>
-                <span>Número da conta</span>
-                <span>Comissão</span>
+                <span class="t-col-date">Registration Time</span>
+                <span class="t-col-account">Account Number</span>
+                <span class="t-col-comm">Commission</span>
             </div>
 
             {% for guest in level_a_members %}
@@ -414,10 +470,10 @@
                     <span class="user-phone">{{ guest.phone_number }}</span>
                     {% if guest.level_active %}
                         <div class="badge-status status-vip">
-                            {{ guest.nome_do_plano_activo|default:"PLANO ATIVO" }}
+                            {{ guest.nome_do_plano_activo|default:"ACTIVE PLAN" }}
                         </div>
                     {% else %}
-                        <div class="badge-status status-intern">ESTAGIÁRIO</div>
+                        <div class="badge-status status-intern t-intern">TRAINEE</div>
                     {% endif %}
                 </div>
                 <div>
@@ -426,17 +482,17 @@
             </div>
             {% empty %}
             <div class="empty-state-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/5058/5058414.png" class="empty-illustration" alt="Nenhum dado">
-                <p>Nenhum afiliado encontrado neste nível.</p>
+                <div class="empty-icon-wrap"><i class="fas fa-gas-pump"></i></div>
+                <p class="t-empty">No affiliates found at this level.</p>
             </div>
             {% endfor %}
         </div>
 
         <div id="level-b" class="tab-view">
             <div class="list-header-row">
-                <span>Hora do registro</span>
-                <span>Número da conta</span>
-                <span>Comissão</span>
+                <span class="t-col-date">Registration Time</span>
+                <span class="t-col-account">Account Number</span>
+                <span class="t-col-comm">Commission</span>
             </div>
 
             {% for guest in level_b_members %}
@@ -448,10 +504,10 @@
                     <span class="user-phone">{{ guest.phone_number }}</span>
                     {% if guest.level_active %}
                         <div class="badge-status status-vip">
-                            {{ guest.nome_do_plano_activo|default:"PLANO ATIVO" }}
+                            {{ guest.nome_do_plano_activo|default:"ACTIVE PLAN" }}
                         </div>
                     {% else %}
-                        <div class="badge-status status-intern">ESTAGIÁRIO</div>
+                        <div class="badge-status status-intern t-intern">TRAINEE</div>
                     {% endif %}
                 </div>
                 <div>
@@ -460,17 +516,17 @@
             </div>
             {% empty %}
             <div class="empty-state-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/5058/5058414.png" class="empty-illustration" alt="Nenhum dado">
-                <p>Nenhum afiliado encontrado neste nível.</p>
+                <div class="empty-icon-wrap"><i class="fas fa-gas-pump"></i></div>
+                <p class="t-empty">No affiliates found at this level.</p>
             </div>
             {% endfor %}
         </div>
 
         <div id="level-c" class="tab-view">
             <div class="list-header-row">
-                <span>Hora do registro</span>
-                <span>Número da conta</span>
-                <span>Comissão</span>
+                <span class="t-col-date">Registration Time</span>
+                <span class="t-col-account">Account Number</span>
+                <span class="t-col-comm">Commission</span>
             </div>
 
             {% for guest in level_c_members %}
@@ -482,10 +538,10 @@
                     <span class="user-phone">{{ guest.phone_number }}</span>
                     {% if guest.level_active %}
                         <div class="badge-status status-vip">
-                            {{ guest.nome_do_plano_activo|default:"PLANO ATIVO" }}
+                            {{ guest.nome_do_plano_activo|default:"ACTIVE PLAN" }}
                         </div>
                     {% else %}
-                        <div class="badge-status status-intern">ESTAGIÁRIO</div>
+                        <div class="badge-status status-intern t-intern">TRAINEE</div>
                     {% endif %}
                 </div>
                 <div>
@@ -494,8 +550,8 @@
             </div>
             {% empty %}
             <div class="empty-state-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/5058/5058414.png" class="empty-illustration" alt="Nenhum dado">
-                <p>Nenhum afiliado encontrado neste nível.</p>
+                <div class="empty-icon-wrap"><i class="fas fa-gas-pump"></i></div>
+                <p class="t-empty">No affiliates found at this level.</p>
             </div>
             {% endfor %}
         </div>
@@ -504,6 +560,81 @@
 </div>
 
 <script>
+    const teamDict = {
+        en: {
+            dir: "ltr",
+            pageTitle: "Oil & Gas Team",
+            networkTitle: "Sinopec Petroleum Network",
+            divisionTag: "Upstream & Refining",
+            teamSize: "Team Size",
+            activeMembers: "Active Members",
+            inviteLabel: "My Referral Link",
+            copyBtn: "Copy",
+            copiedMsg: "Referral link copied successfully!",
+            copyErrMsg: "Failed to copy link.",
+            lvl1: "Level 1",
+            lvl2: "Level 2",
+            lvl3: "Level 3",
+            direct: "Direct",
+            indirect: "Indirect",
+            colDate: "Registration Time",
+            colAccount: "Account Number",
+            colComm: "Commission",
+            intern: "TRAINEE",
+            empty: "No affiliates found at this level."
+        },
+        ar: {
+            dir: "rtl",
+            pageTitle: "فريق النفط والغاز",
+            networkTitle: "شبكة سينوبك للنفط",
+            divisionTag: "الاستكشاف والتكرير",
+            teamSize: "حجم الفريق",
+            activeMembers: "الأعضاء النشطون",
+            inviteLabel: "رابط الإحالة الخاص بي",
+            copyBtn: "نسخ",
+            copiedMsg: "تم نسخ رابط الدعوة بنجاح!",
+            copyErrMsg: "تعذر نسخ الرابط.",
+            lvl1: "المستوى 1",
+            lvl2: "المستوى 2",
+            lvl3: "المستوى 3",
+            direct: "مباشر",
+            indirect: "غير مباشر",
+            colDate: "وقت التسجيل",
+            colAccount: "رقم الحساب",
+            colComm: "العمولة",
+            intern: "متدرب",
+            empty: "لا يوجد شركاء في هذا المستوى."
+        }
+    };
+
+    function updateTeamLang() {
+        const lang = document.getElementById("team-lang-select").value;
+        const dict = teamDict[lang] || teamDict.en;
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        document.getElementById("teamShell").setAttribute("dir", dict.dir);
+
+        document.getElementById("t-page-title").innerText = dict.pageTitle;
+        document.getElementById("t-network-title").innerText = dict.networkTitle;
+        document.getElementById("t-division-tag").innerText = dict.divisionTag;
+        document.getElementById("t-team-size").innerText = dict.teamSize;
+        document.getElementById("t-active-members").innerText = dict.activeMembers;
+        document.getElementById("t-invite-label").innerText = dict.inviteLabel;
+        document.getElementById("t-copy-btn").innerText = dict.copyBtn;
+        document.getElementById("t-lvl-1").innerText = dict.lvl1;
+        document.getElementById("t-lvl-2").innerText = dict.lvl2;
+        document.getElementById("t-lvl-3").innerText = dict.lvl3;
+
+        document.querySelectorAll(".t-direct").forEach(el => el.innerText = dict.direct);
+        document.querySelectorAll(".t-indirect").forEach(el => el.innerText = dict.indirect);
+        document.querySelectorAll(".t-col-date").forEach(el => el.innerText = dict.colDate);
+        document.querySelectorAll(".t-col-account").forEach(el => el.innerText = dict.colAccount);
+        document.querySelectorAll(".t-col-comm").forEach(el => el.innerText = dict.colComm);
+        document.querySelectorAll(".t-intern").forEach(el => el.innerText = dict.intern);
+        document.querySelectorAll(".t-empty").forEach(el => el.innerText = dict.empty);
+    }
+
     function openLevelTab(evt, levelId) {
         const tabViews = document.getElementsByClassName("tab-view");
         for (let i = 0; i < tabViews.length; i++) {
@@ -520,11 +651,14 @@
     }
 
     function triggerCopyUrl() {
-        const textToCopy = document.getElementById('shareUrlLink').innerText;
+        const lang = document.getElementById("team-lang-select").value;
+        const dict = teamDict[lang] || teamDict.en;
+        const textToCopy = document.getElementById("shareUrlLink").innerText;
+
         navigator.clipboard.writeText(textToCopy).then(() => {
-            alert("Link de convite copiado com sucesso!");
+            alert(dict.copiedMsg);
         }).catch(err => {
-            console.error("Erro ao copiar: ", err);
+            console.error(dict.copyErrMsg, err);
         });
     }
 </script>
