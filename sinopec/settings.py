@@ -165,5 +165,4 @@ if not DEBUG:
     # HSTS (Ativar apenas quando o domínio personalizado e o SSL estiverem 100% ativos no Render)
     SECURE_HSTS_SECONDS = 31536000  # 1 ano
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True~
-    
+    SECURE_HSTS_PRELOAD = True
