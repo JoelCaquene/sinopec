@@ -18,16 +18,23 @@ SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 # ======================================================================
-# CONFIGURAÇÃO DOS HOSTS PERMITIDOS
+# CONFIGURAÇÃO DOS HOSTS PERMITIDOS E CSRF
 # ======================================================================
 
 # 1. Inicializa a lista com os domínios fixos (Locais e Produção)
 ALLOWED_HOSTS = [
-    'www.energie-ss.com',              # O teu domínio principal (com www)
-    'energie-ss.com',                  # Domínio raiz
-    'energie-sss.onrender.com',        # O link padrão do Render (útil para testes)
+    'www.sinopec.sbs',                 # O teu domínio principal (com www)
+    'sinopec.sbs',                     # Domínio raiz
+    'sinopec.onrender.com',            # O link padrão do Render (útil para testes)
     '127.0.0.1',
     'localhost',
+]
+
+# Origens confiáveis para CSRF (essencial para login, /admin/ e formulários em HTTPS)
+CSRF_TRUSTED_ORIGINS = [
+    'https://www.sinopec.sbs',
+    'https://sinopec.sbs',
+    'https://sinopec.onrender.com',
 ]
 
 # 2. Cria a variável CUSTOM_DOMAINS com os mesmos dados para o teu loop não falhar
@@ -158,5 +165,5 @@ if not DEBUG:
     # HSTS (Ativar apenas quando o domínio personalizado e o SSL estiverem 100% ativos no Render)
     SECURE_HSTS_SECONDS = 31536000  # 1 ano
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
+    SECURE_HSTS_PRELOAD = True~
     
