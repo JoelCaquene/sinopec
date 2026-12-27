@@ -928,7 +928,7 @@ body.arabic .industry-banner h3 {
                 SUPPORT & PLATFORM INFORMATION
             </div>
 
-            <div class="notice-box">
+            <div class="notice-box" onclick="openSupportModal()" style="cursor: pointer;">
                 <i class="fab fa-whatsapp"></i>
                 <span data-i18n="whatsapp_support">Customer assistance is available through WhatsApp.</span>
             </div>
@@ -953,6 +953,118 @@ body.arabic .industry-banner h3 {
 
     </div>
 </div>
+
+<!-- MODAL DE ESCOLHA: WHATSAPP OU TELEGRAM -->
+<style>
+  .support-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .support-modal-overlay.active {
+    display: flex;
+  }
+  .support-modal-box {
+    background: #141923;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 340px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    font-family: inherit;
+  }
+  .support-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .support-modal-sub {
+    font-size: 13px;
+    color: #9ca3af;
+    margin: 0 0 20px;
+  }
+  .support-option-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 12px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    box-sizing: border-box;
+  }
+  .support-option-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .support-option-btn i {
+    font-size: 20px;
+  }
+  .support-whatsapp {
+    background: #25D366;
+  }
+  .support-telegram {
+    background: #229ED9;
+  }
+  .support-close-btn {
+    margin-top: 4px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #d1d5db;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    width: 100%;
+  }
+  .support-close-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+</style>
+
+<div id="supportModal" class="support-modal-overlay" onclick="if(event.target === this) closeSupportModal()">
+  <div class="support-modal-box">
+    <h3 class="support-modal-title">Atendimento ao Cliente</h3>
+    <p class="support-modal-sub">Escolha por onde deseja falar conosco:</p>
+
+    <!-- WHATSAPP: substitua apenas o href pela sua rota atual do WhatsApp -->
+    <a href="COLE_AQUI_SUA_ROTA_DO_WHATSAPP" class="support-option-btn support-whatsapp" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- TELEGRAM: fixo direto no HTML (sem precisar editar no Django) -->
+    <a href="https://t.me/celineceliny" class="support-option-btn support-telegram" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-telegram-plane"></i>
+      <span>Telegram (@celineceliny)</span>
+    </a>
+
+    <button type="button" class="support-close-btn" onclick="closeSupportModal()">Fechar</button>
+  </div>
+</div>
+
+<script>
+  function openSupportModal() {
+    document.getElementById('supportModal').classList.add('active');
+  }
+  function closeSupportModal() {
+    document.getElementById('supportModal').classList.remove('active');
+  }
+</script>
 
 <div class="stats-top-bar">
 
