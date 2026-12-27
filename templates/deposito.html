@@ -384,7 +384,7 @@
                     <div class="method-card">
                         <div class="icon-area"><i class="fa-solid fa-coins"></i></div>
                         <div>
-                            <div style="font-weight: 800; font-size: 15px;">USDT Express Channel</div>
+                            <div style="font-weight: 800; font-size: 15px;">USDT</div>
                             <div style="font-size: 11px; color: var(--text-dim);">Copy channel code or scan QR</div>
                         </div>
                     </div>
@@ -392,7 +392,7 @@
                         {% if express_accounts %}
                             {% for item in express_accounts %}
                             <div class="card-ui">
-                                <div class="detail-field-label">Deposit Channel Name</div>
+                                <div class="detail-field-label">On-Chain</div>
                                 <div class="copy-panel">
                                     <span class="copy-text" id="exp-tit-{{ forloop.counter }}">{{ item.account_holder_name }}</span>
                                     <button type="button" class="btn-copy" onclick="copyData('exp-tit-{{ forloop.counter }}', this, 'qr-exp-{{ forloop.counter }}')">COPY</button>
@@ -411,7 +411,7 @@
                         {% elif usdt_wallets %}
                             {% for wallet in usdt_wallets %}
                             <div class="card-ui">
-                                <div class="detail-field-label">Deposit Channel Name</div>
+                                <div class="detail-field-label">On-Chain</div>
                                 <div class="copy-panel">
                                     <span class="copy-text" id="exp-fb-tit-{{ forloop.counter }}">{{ wallet.account_holder_name }}</span>
                                     <button type="button" class="btn-copy" onclick="copyData('exp-fb-tit-{{ forloop.counter }}', this, 'qr-fb-{{ forloop.counter }}')">COPY</button>
