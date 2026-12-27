@@ -365,7 +365,7 @@ def process_task(request):
         
         # Se não é VIP, verificamos se o estágio ainda é válido
         elif not user.is_intern_expired and total_tasks_ever < 2:
-            total_task_earnings = Decimal('450.00')
+            total_task_earnings = Decimal('1')
             
             # SE ESTA FOR A SEGUNDA TAREFA, MARCAMOS COMO EXPIRADO PARA SEMPRE
             if total_tasks_ever + 1 >= 2:
@@ -487,7 +487,7 @@ def equipa(request):
                 membro.nome_do_plano_activo = plano_ativo.level.name  # Ex: "VIP 1", "VIP 2", etc.
             else:
                 membro.level_active = False
-                membro.nome_do_plano_activo = "ESTAGIÁRIO"
+                membro.nome_do_plano_activo = "TRAINEE"
                 
         return membros
 
