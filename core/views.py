@@ -192,12 +192,12 @@ def saque(request):
     # --- CONFIGURAÇÕES DE REGRAS DE NEGÓCIO ---
     MIN_WITHDRAWAL_USD = Decimal('3')
     TAXA_SAQUE = Decimal('0.10')
-    CAMBIO_BRL_WISE = Decimal('0.0065') # Câmbio aplicado sobre o valor em $
+    CAMBIO_BRL_WISE = Decimal('0.0065')  # Câmbio aplicado sobre o valor em $
 
     # Define o fuso horário de Luanda para validação de dia/limite diário
     luanda_tz = pytz.timezone('Africa/Luanda')
     now_luanda = timezone.now().astimezone(luanda_tz)
-    current_weekday = now_luanda.weekday() # 0=Segunda, 5=Sábado, 6=Domingo
+    current_weekday = now_luanda.weekday()  # 0=Segunda, 5=Sábado, 6=Domingo
 
     # Verifica se é dia de saque (Segunda a Sábado: 0 a 5)
     is_working_day = current_weekday <= 5
@@ -223,6 +223,7 @@ def saque(request):
     ).count()
 
     can_withdraw_today = withdrawals_today_count == 0
+    has_withdrawn_today = not can_withdraw_today
 
     # --- PROCESSAMENTO DO POST ---
     if request.method == 'POST':
@@ -252,20 +253,22 @@ def saque(request):
                 request.user.available_balance -= amount_bruto
                 request.user.save()
 
-                messages.success(request, f'Saque de {valor_liquido:.2f} $ (aprox. $ {valor_em_reais:.2f}) solicitado! Processamento em até 5h.')
+                messages.success(
+                    request,
+                    f'Saque de {valor_liquido:.2f} $ (aprox. $ {valor_em_reais:.2f}) solicitado! Processamento em até 5h.'
+                )
                 return redirect('saque')
     else:
         form = WithdrawalForm()
 
     context = {
+        'form': form,
         'withdrawal_instruction': withdrawal_instruction,
         'withdrawal_records': withdrawal_records,
-        'form': form,
         'has_bank_details': has_bank_details,
-        'is_time_to_withdraw': is_time_to_withdraw,
-        'MIN_WITHDRAWAL_AMOUNT': MIN_WITHDRAWAL_USD,
-        'has_withdrawn_today': not can_withdraw_today, 
-        'CAMBIO_BRL': CAMBIO_BRL_WISE,
+        'has_withdrawn_today': has_withdrawn_today,
+        'can_withdraw_today': can_withdraw_today,
+        'is_working_day': is_working_day,
     }
     return render(request, 'saque.html', context)
 
