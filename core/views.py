@@ -191,29 +191,22 @@ def approve_deposit(request, deposit_id):
 def saque(request):
     # --- CONFIGURAÇÕES DE REGRAS DE NEGÓCIO ---
     MIN_WITHDRAWAL_USD = Decimal('3')
-    TAXA_SAQUE = Decimal('0.10')  
+    TAXA_SAQUE = Decimal('0.10')
     CAMBIO_BRL_WISE = Decimal('0.0065') # Câmbio aplicado sobre o valor em $
-    
-    # Horário de Luanda (UTC+1) - Ajustado para 09:00 às 20:00
-    START_TIME = time(9, 0, 0)
-    END_TIME = time(17, 0, 0)
-    
-    # Define o fuso horário de Luanda para a validação
+
+    # Define o fuso horário de Luanda para validação de dia/limite diário
     luanda_tz = pytz.timezone('Africa/Luanda')
     now_luanda = timezone.now().astimezone(luanda_tz)
-    current_time = now_luanda.time()
     current_weekday = now_luanda.weekday() # 0=Segunda, 5=Sábado, 6=Domingo
-    
+
     # Verifica se é dia de saque (Segunda a Sábado: 0 a 5)
     is_working_day = current_weekday <= 5
-    # Verifica se está no horário (09:00 às 20:00)
-    is_time_to_withdraw = is_working_day and (START_TIME <= current_time <= END_TIME)
 
     # --- DADOS DA PLATAFORMA ---
     settings = PlatformSettings.objects.first()
     withdrawal_instruction = settings.withdrawal_instruction if settings else ''
     withdrawal_records = Withdrawal.objects.filter(user=request.user).order_by('-created_at')
-    
+
     # Cálculo para histórico na tela
     for record in withdrawal_records:
         valor_liquido_usd = record.amount * (Decimal('1') - TAXA_SAQUE)
@@ -222,25 +215,23 @@ def saque(request):
 
     has_bank_details = BankDetails.objects.filter(user=request.user).exists()
     today = now_luanda.date()
-    
+
     # Limite de 1 saque por dia (Verifica se já existe saque hoje)
     withdrawals_today_count = Withdrawal.objects.filter(
-        user=request.user, 
+        user=request.user,
         created_at__date=today
     ).count()
-    
+
     can_withdraw_today = withdrawals_today_count == 0
-    
+
     # --- PROCESSAMENTO DO POST ---
     if request.method == 'POST':
         form = WithdrawalForm(request.POST)
         if form.is_valid():
             amount_bruto = Decimal(str(form.cleaned_data['amount']))
-            
+
             if not is_working_day:
                 messages.error(request, 'Saques disponíveis apenas de Segunda a Sábado.')
-            elif not is_time_to_withdraw:
-                messages.error(request, 'Fora do horário de saque (Luanda: 09:00 às 17:00).')
             elif not can_withdraw_today:
                 messages.error(request, 'Você já realizou uma solicitação hoje. Limite: 1 por dia.')
             elif not has_bank_details:
@@ -253,14 +244,14 @@ def saque(request):
                 # Cálculo do valor líquido para registro/mensagem
                 valor_liquido = amount_bruto * (Decimal('1') - TAXA_SAQUE)
                 valor_em_reais = valor_liquido * CAMBIO_BRL_WISE
-                
+
                 # Criar registro
                 Withdrawal.objects.create(user=request.user, amount=amount_bruto)
-                
+
                 # Atualizar saldo do usuário
                 request.user.available_balance -= amount_bruto
                 request.user.save()
-                
+
                 messages.success(request, f'Saque de {valor_liquido:.2f} $ (aprox. $ {valor_em_reais:.2f}) solicitado! Processamento em até 5h.')
                 return redirect('saque')
     else:
